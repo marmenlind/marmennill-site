@@ -1,0 +1,178 @@
+---
+import "../styles/main.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  currentPath?: string;
+}
+
+const {
+  title,
+  description = "Marmennill is a Crystal language server with built-in MCP and CLI query modes.",
+  currentPath = "/",
+} = Astro.props;
+
+const siteUrl = "https://marmennill.com";
+const canonical = new URL(currentPath, siteUrl).toString();
+const ogImage = new URL("/assets/img/marmennill.jpg", siteUrl).toString();
+const ogType = currentPath === "/" ? "website" : "article";
+
+const fontPreloads = [
+  "/assets/fonts/noto-sans-subset/NotoSans-Regular.woff2",
+  "/assets/fonts/noto-sans-subset/NotoSans-Italic.woff2",
+  "/assets/fonts/noto-sans-subset/NotoSans-Medium.woff2",
+  "/assets/fonts/noto-sans-subset/NotoSans-SemiBold.woff2",
+  "/assets/fonts/noto-sans-subset/NotoSans-Bold.woff2",
+  "/assets/fonts/noto-sans-subset/NotoSansMono-Regular.woff2",
+  "/assets/fonts/material-symbols/material-symbols-outlined.woff2",
+];
+
+const navLinks = [
+  { href: "/", label: "Overview", external: false },
+  { href: "/why/", label: "Why", external: false },
+  { href: "https://github.com/marmenlind/marmennill/tree/main/docs", label: "Docs", external: true },
+  { href: "/benchmarks/", label: "Benchmarks", external: false },
+  { href: "https://github.com/marmenlind/marmennill", label: "GitHub", external: true },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Olle Marmenlind" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Marmennill" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1017" />
+    <meta property="og:image:height" content="1260" />
+    <meta property="og:image:alt" content="Public-domain woodcut of a marmennill" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content="Public-domain woodcut of a marmennill" />
+    {
+      fontPreloads.map((href) => (
+        <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />
+      ))
+    }
+  </head>
+  <body class="type-body flex min-h-screen flex-col bg-white text-ink antialiased selection:bg-mark selection:text-ink">
+    <header class="border-b border-neutral-300 bg-white">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-8">
+        <a href="/" class="flex items-center gap-2 text-ink no-underline">
+          <img
+            src="/assets/img/mark.svg"
+            alt=""
+            aria-hidden="true"
+            width="28"
+            height="28"
+            class="h-7 w-7 shrink-0"
+          />
+          <span class="flex items-baseline gap-2.5">
+            <span class="type-title font-semibold tracking-tight">Marmennill</span>
+            <span class="type-meta font-mono text-neutral-600">0.21.0</span>
+          </span>
+        </a>
+
+        <nav aria-label="Primary" class="flex flex-wrap items-center gap-5">
+          {
+            navLinks.map((link) => {
+              const active =
+                !link.external &&
+                (link.href === "/"
+                  ? currentPath === "/"
+                  : currentPath.startsWith(link.href));
+              return (
+                <a
+                  href={link.href}
+                  target={link.external ? "_blank" : undefined}
+                  rel={link.external ? "noopener noreferrer" : undefined}
+                  aria-current={active ? "page" : undefined}
+                  class={
+                    active
+                      ? "type-meta group inline-flex items-center gap-1 font-semibold text-ink"
+                      : "type-meta group inline-flex items-center gap-1 text-neutral-700 hover:text-ink"
+                  }
+                >
+                  <span
+                    class={
+                      active
+                        ? "underline decoration-ink underline-offset-4"
+                        : "underline-offset-4 group-hover:underline"
+                    }
+                  >
+                    {link.label}
+                  </span>
+                  {link.external && (
+                    <>
+                      <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
+                        open_in_new
+                      </span>
+                      <span class="sr-only"> (opens in new tab)</span>
+                    </>
+                  )}
+                </a>
+              );
+            })
+          }
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="border-t border-neutral-300 bg-white">
+      <div class="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <p class="type-meta text-neutral-600">
+          Marmennill — Crystal language server, MCP server, and CLI query tool. MIT License.
+        </p>
+        <div class="flex flex-wrap items-center gap-5">
+          <a href="/why/" class="type-meta text-neutral-700 hover:text-ink hover:underline underline-offset-4">
+            Why Marmennill
+          </a>
+          <a
+            href="https://github.com/marmenlind/marmennill/tree/main/docs"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="type-meta group inline-flex items-center gap-1 text-neutral-700 hover:text-ink"
+          >
+            <span class="underline-offset-4 group-hover:underline">Documentation</span>
+            <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
+              open_in_new
+            </span>
+            <span class="sr-only"> (opens in new tab)</span>
+          </a>
+          <a
+            href="https://github.com/marmenlind/marmennill/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="type-meta group inline-flex items-center gap-1 text-neutral-700 hover:text-ink"
+          >
+            <span class="underline-offset-4 group-hover:underline">Releases</span>
+            <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
+              open_in_new
+            </span>
+            <span class="sr-only"> (opens in new tab)</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "marmennill-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.9.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "pnpm run lint:css && astro build",
+    "preview": "astro preview",
+    "lint:css": "node scripts/lint-tailwind.mjs",
+    "lint:css:strict": "node scripts/lint-tailwind.mjs --strict",
+    "check": "astro check && pnpm run lint:css:strict"
+  },
+  "dependencies": {
+    "astro": "^5.7.10"
+  },
+  "devDependencies": {
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.1.7",
+    "tailwindcss": "^4.1.7"
+  }
+}

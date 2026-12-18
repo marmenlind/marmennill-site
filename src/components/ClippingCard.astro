@@ -1,0 +1,42 @@
+---
+export interface QuoteItem {
+  year: number;
+  platform: string;
+  topic: string;
+  excerpt: string;
+  highlight: string;
+  featured: boolean;
+}
+
+interface Props {
+  quote: QuoteItem;
+  index?: number;
+}
+
+const { quote, index = 0 } = Astro.props;
+
+// Deterministic gentle paper tilt (-1.2deg to +1.2deg)
+const tilts = [-1.1, 0.75, -0.45, 1.05, -0.85, 0.4, 1.2, -0.65, 0.9];
+const tapeTilts = [-2.2, 1.6, -1.1, 2.4, -1.8, 0.9, -2.5, 1.4, -0.8];
+const rot = tilts[index % tilts.length];
+const tapeRot = tapeTilts[(index * 3 + 1) % tapeTilts.length];
+
+const idx = quote.excerpt.indexOf(quote.highlight);
+const before = idx >= 0 ? quote.excerpt.slice(0, idx) : quote.excerpt;
+const marked = idx >= 0 ? quote.highlight : "";
+const after = idx >= 0 ? quote.excerpt.slice(idx + quote.highlight.length) : "";
+---
+
+<figure
+  style={`--clip-rot: ${rot}deg; --tape-rot: ${tapeRot}deg;`}
+  class="clipping-card flex w-full flex-col gap-3 rounded-xs p-5 py-6 text-left text-ink"
+>
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 pb-2">
+    <span class="type-meta font-mono text-neutral-600">{quote.year}</span>
+    <span class="type-meta text-neutral-600">{quote.platform}</span>
+  </div>
+
+  <blockquote class="type-body text-ink">
+    “{before}{marked && <mark class="clipping-mark">{marked}</mark>}{after}”
+  </blockquote>
+</figure>

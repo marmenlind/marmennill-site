@@ -1,0 +1,74 @@
+[
+  {
+    "year": 2024,
+    "platform": "Hacker News",
+    "topic": "Adoption",
+    "excerpt": "I love Crystal, but the lack of a proper LSP and tooling makes it hard to just jump in and adopt for bigger projects.",
+    "highlight": "hard to just jump in and adopt for bigger projects",
+    "featured": true
+  },
+  {
+    "year": 2025,
+    "platform": "Hacker News",
+    "topic": "Editor tooling",
+    "excerpt": "I really like Crystal, but I am too dependent on LSPs and such for productivity, and the Crystal LSP leaves a lot to be desired, even though it is fantastic work for what it is.",
+    "highlight": "too dependent on LSPs and such for productivity",
+    "featured": true
+  },
+  {
+    "year": 2026,
+    "platform": "Reddit",
+    "topic": "Adoption",
+    "excerpt": "I’ve been wanting to try Crystal for a while, but I’ve been a bit hesitant because I’ve heard the LSP and tooling aren’t great. That’s the impression I got from older threads here.",
+    "highlight": "hesitant because I’ve heard the LSP and tooling aren’t great",
+    "featured": true
+  },
+  {
+    "year": 2022,
+    "platform": "Hacker News",
+    "topic": "Whole-program analysis",
+    "excerpt": "The technical challenge is that a Crystal program needs to be inspected as a whole. Simplified, changes in location A can have effects on some completely unrelated location B. That makes it hard to cache intermediary results and a semantic analysis needs to cover the entire program (including the standard library), not just the files that were changed since the last time.",
+    "highlight": "hard to cache intermediary results",
+    "featured": false
+  },
+  {
+    "year": 2022,
+    "platform": "Crystal Forum",
+    "topic": "Trade-offs",
+    "excerpt": "Okay, then choose one: crystal simplicity but no IDE and slow compilation, or crystal like Go/Java/C# with good IDE and fast compilation.",
+    "highlight": "choose one: crystal simplicity but no IDE",
+    "featured": false
+  },
+  {
+    "year": 2022,
+    "platform": "Hacker News",
+    "topic": "Navigation",
+    "excerpt": "No language server (apparently it's just impossible due to the way the language works). Tbh, I'd be happy with just \"Go to definition\" but alas, no-can-do!",
+    "highlight": "apparently it's just impossible due to the way the language works",
+    "featured": false
+  },
+  {
+    "year": 2024,
+    "platform": "Reddit",
+    "topic": "Refactoring",
+    "excerpt": "I honestly love Crystal, but I wish it had better IDE support. You can get syntax highlighting, but you can't really get refactoring support that I know of.",
+    "highlight": "can't really get refactoring support",
+    "featured": false
+  },
+  {
+    "year": 2025,
+    "platform": "Reddit",
+    "topic": "AI tooling",
+    "excerpt": "Personally what put me off a few years ago was the lack of a good IDE. And nowadays I prefer languages that my AI assistant is fluent in.",
+    "highlight": "prefer languages that my AI assistant is fluent in",
+    "featured": false
+  },
+  {
+    "year": 2020,
+    "platform": "GitHub",
+    "topic": "Windows",
+    "excerpt": "With the basic windows compiler done for Crystal, we should now look at actually being able to use the language on that platform.",
+    "highlight": "actually being able to use the language on that platform",
+    "featured": false
+  }
+]

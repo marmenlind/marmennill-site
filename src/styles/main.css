@@ -1,0 +1,265 @@
+@import "tailwindcss" source(none);
+@plugin "@tailwindcss/typography";
+@source "../pages";
+@source "../components";
+@source "../layouts";
+
+@font-face { font-family: "Noto Sans"; src: url("/assets/fonts/noto-sans-subset/NotoSans-Regular.woff2") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Noto Sans"; src: url("/assets/fonts/noto-sans-subset/NotoSans-Italic.woff2") format("woff2"); font-style: italic; font-weight: 400; font-display: block; }
+@font-face { font-family: "Noto Sans"; src: url("/assets/fonts/noto-sans-subset/NotoSans-Medium.woff2") format("woff2"); font-weight: 500; font-display: block; }
+@font-face { font-family: "Noto Sans"; src: url("/assets/fonts/noto-sans-subset/NotoSans-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: block; }
+@font-face { font-family: "Noto Sans"; src: url("/assets/fonts/noto-sans-subset/NotoSans-Bold.woff2") format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: "Noto Sans Mono"; src: url("/assets/fonts/noto-sans-subset/NotoSansMono-Regular.woff2") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Material Symbols Outlined"; src: url("/assets/fonts/material-symbols/material-symbols-outlined.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+
+@layer components {
+  .material-symbols-outlined {
+    font-family: "Material Symbols Outlined";
+    font-weight: normal;
+    font-style: normal;
+    font-size: 1.5rem;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    font-feature-settings: "liga";
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer base {
+  /* Scale all rem-based typography and spacing from the same 16–18px range. */
+  html {
+    font-size: clamp(1rem, calc(0.9375rem + 0.15625vw), 1.125rem);
+  }
+
+  :root {
+    --type-page-size: 2.4rem;
+    --type-page-leading: 1.15;
+    --type-heading-leading: 1.25;
+    --type-code-leading: 1.5;
+    --type-table-leading: 1.4;
+    --type-body-size: 1rem;
+    --type-body-leading: 1.5;
+    --type-intro-size: 1.25rem;
+    --type-intro-leading: 1.35;
+    --type-title-size: 1.125rem;
+    --type-title-leading: 1.3;
+    --type-subsection-size: 1.0625rem;
+    --type-subsection-leading: 1.3;
+    --type-section-size: 1.0625rem;
+    --type-section-leading: 1.25;
+    --type-meta-size: 0.875rem;
+    --type-meta-leading: 1.35;
+  }
+
+  .type-body {
+    font-family: var(--font-body);
+    font-size: var(--type-body-size);
+    font-kerning: normal;
+    font-synthesis: none;
+    font-variant-ligatures: common-ligatures;
+    line-height: var(--type-body-leading);
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Grid items must shrink to their tracks rather than their content widths. */
+  .grid > * {
+    min-width: 0;
+  }
+
+  main {
+    overflow-wrap: anywhere;
+  }
+
+  .prose {
+    min-width: 0;
+  }
+
+  /* Preserve code formatting and keep its scrolling inside the article. */
+  .prose pre {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-wrap: normal;
+  }
+
+  .type-page {
+    font-family: var(--font-heading);
+    font-size: var(--type-page-size);
+    line-height: var(--type-page-leading);
+  }
+
+  .type-intro {
+    font-family: var(--font-heading);
+    font-size: var(--type-intro-size);
+    line-height: var(--type-intro-leading);
+  }
+
+  .type-title {
+    font-family: var(--font-heading);
+    font-size: var(--type-title-size);
+    font-weight: 400;
+    line-height: var(--type-title-leading);
+  }
+
+  .type-subsection {
+    font-family: var(--font-heading);
+    font-size: var(--type-subsection-size);
+    font-weight: 400;
+    line-height: var(--type-subsection-leading);
+  }
+
+  .type-section {
+    font-family: var(--font-heading);
+    font-size: var(--type-section-size);
+    font-style: italic;
+    font-weight: 400;
+    line-height: var(--type-section-leading);
+  }
+
+  .type-meta {
+    font-family: var(--font-body);
+    font-size: var(--type-meta-size);
+    font-variant-numeric: lining-nums proportional-nums;
+    line-height: var(--type-meta-leading);
+  }
+
+  .type-mono {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    line-height: var(--type-code-leading);
+  }
+
+  .prose table {
+    display: block;
+    max-width: 100%;
+    min-width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    width: max-content;
+    font-size: 1rem;
+  }
+
+  .prose table th,
+  .prose table td {
+    font-size: 1rem;
+  }
+}
+
+@theme {
+  --color-ink: #171513;
+  --color-paper: #f7f5ef;
+  --color-clipping: #fcfbf7;
+  --color-mark: #efe09a;
+  --font-display: "Noto Sans", Arial, sans-serif;
+  --font-body: "Noto Sans", Arial, sans-serif;
+  --font-heading: "Noto Sans", Arial, sans-serif;
+  --font-sans: var(--font-display);
+  --font-serif: var(--font-body);
+  --font-deck: var(--font-heading);
+  --font-mono: "Noto Sans Mono", ui-monospace, monospace;
+}
+
+/* Extend the plugin in its own layer so its defaults cannot override our leading. */
+@utility prose {
+  line-height: var(--type-body-leading);
+
+  :where(h1):not(:where(.not-prose, .not-prose *)) {
+    font-size: var(--type-page-size);
+    line-height: var(--type-page-leading);
+  }
+
+  :where(h2):not(:where(.not-prose, .not-prose *)) {
+    line-height: var(--type-heading-leading);
+  }
+
+  :where(h3, h4):not(:where(.not-prose, .not-prose *)) {
+    line-height: var(--type-subsection-leading);
+  }
+
+  :where(pre):not(:where(.not-prose, .not-prose *)) {
+    line-height: var(--type-code-leading);
+  }
+
+  :where(code):not(:where(.not-prose, .not-prose *))::before,
+  :where(code):not(:where(.not-prose, .not-prose *))::after {
+    content: none;
+  }
+
+  :where(blockquote p:first-of-type):not(:where(.not-prose, .not-prose *))::before,
+  :where(blockquote p:last-of-type):not(:where(.not-prose, .not-prose *))::after {
+    content: none;
+  }
+
+  :where(:not(pre) > code):not(:where(.not-prose, .not-prose *)) {
+    background-color: #f3f3f1;
+    border-radius: 0.25rem;
+    font-size: 0.875em;
+    font-weight: 400;
+    padding: 0.125em 0.35em;
+  }
+
+  :where(table):not(:where(.not-prose, .not-prose *)) {
+    font-size: 1rem;
+    line-height: var(--type-table-leading);
+  }
+
+  :where(figcaption):not(:where(.not-prose, .not-prose *)) {
+    line-height: var(--type-meta-leading);
+  }
+}
+
+.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-block: 2rem;
+}
+
+/* Analog tactile surfaces and clippings */
+.analog-surface {
+  background-color: var(--color-paper);
+  background-image: radial-gradient(rgba(23, 21, 19, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.clipping-card {
+  position: relative;
+  background-color: var(--color-clipping);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(244, 241, 232, 0.45));
+  border: 1px solid rgba(23, 21, 19, 0.16);
+  box-shadow:
+    0 1px 1px rgba(23, 21, 19, 0.06),
+    0 6px 14px -8px rgba(23, 21, 19, 0.22);
+  transform: rotate(var(--clip-rot, 0deg));
+}
+
+.clipping-card::before {
+  content: "";
+  position: absolute;
+  top: -0.45rem;
+  left: 50%;
+  width: 3.5rem;
+  height: 0.9rem;
+  transform: translateX(-50%) rotate(var(--tape-rot, -1.5deg));
+  background: rgba(235, 230, 212, 0.72);
+  border-inline: 1px solid rgba(23, 21, 19, 0.08);
+  box-shadow: 0 1px 2px rgba(23, 21, 19, 0.08);
+  pointer-events: none;
+}
+
+.clipping-mark {
+  background: linear-gradient(
+    102deg,
+    rgba(239, 224, 154, 0) 0%,
+    var(--color-mark) 3%,
+    var(--color-mark) 96%,
+    rgba(239, 224, 154, 0) 100%
+  );
+  padding: 0.04em 0.2em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  color: inherit;
+}

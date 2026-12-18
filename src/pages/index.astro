@@ -1,0 +1,427 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import ClippingCard, { type QuoteItem } from "../components/ClippingCard.astro";
+import allQuotes from "../data/quotes.json";
+
+const featuredQuotes = (allQuotes as QuoteItem[]).filter((q) => q.featured);
+
+const installCommands = {
+  unix: `curl -fsSL https://raw.githubusercontent.com/marmenlind/marmennill/v0.21.0/scripts/install.sh -o install.sh\nsh install.sh --version v0.21.0`,
+  windows: `Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/marmenlind/marmennill/v0.21.0/scripts/install.ps1 -OutFile install.ps1\n.\\install.ps1 -Version v0.21.0`,
+};
+
+// Measured on 0.21.0+ec27825 (17 Dec 2026); refresh alongside benchmarks/RESULTS.md.
+const metrics = [
+  {
+    value: "6 / 8",
+    label: "LavinMQ categories at 100%",
+    detail: "Definition, type def, hover, completion, inlay hints, dirty edits; 90% refs, 73.3% rename.",
+  },
+  {
+    value: "16.8 ms",
+    label: "Median steady latency",
+    detail: "50.8 ms p95 on LavinMQ (37.2k LOC), counted on correct replies only.",
+  },
+  {
+    value: "324 ms",
+    label: "Disk-cache reopen",
+    detail: "90 ms on Kemal and 93 ms on crystal-db before background refresh finishes.",
+  },
+  {
+    value: "423 MB",
+    label: "Steady parent RAM",
+    detail: "Peak tree reaches 1.67–1.98 GB during --analyze, then returns to the OS on exit.",
+  },
+];
+
+// TODO: rewrite headlines/body copy in your own voice (keep claims factual).
+const capabilities = [
+  {
+    title: "Editor navigation & refactoring",
+    body: "Definition, type definition, hover, cross-file references, completion, signature help, inlay hints, multi-file rename, semantic tokens, code actions, and formatting.",
+  },
+  {
+    title: "Subprocess compiler isolation",
+    body: "Full semantic analysis runs in a short-lived --analyze worker that writes an MPRJ v6 snapshot and exits. Unsaved edits reuse verified snapshot sites and seed edited method bodies from compiler specializations.",
+  },
+  {
+    title: "Built-in MCP & one-shot CLI",
+    body: "Run marmennill --mcp for coding agents or marmennill query for one-shot shell lookups reusing the same disk snapshot cache.",
+  },
+  {
+    title: "Linux, macOS, and Windows",
+    body: "Prebuilt archives for Linux x64, macOS Apple silicon, and Windows x64 (bundled with companion DLLs), plus setups for VS Code, Neovim, Zed, Sublime Text, and standard --stdio.",
+  },
+];
+---
+
+<SiteLayout
+  title="Marmennill — Crystal Language Server, MCP & CLI"
+  description="A Crystal language server with subprocess compiler isolation, disk snapshot caching, and built-in MCP and CLI query modes."
+  currentPath="/"
+>
+  <section class="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+    <div class="grid items-center gap-8 lg:grid-cols-12">
+      <div class="space-y-6 lg:col-span-8">
+        <!-- TODO: replace hero headline and intro paragraph with your own phrasing -->
+        <h1 class="type-page font-semibold tracking-tight text-ink">
+          A Crystal language server built around the real compiler.
+        </h1>
+        <p class="type-intro text-neutral-700">
+          Marmennill runs semantic analysis in a short-lived subprocess, caches a compact snapshot
+          to disk, and serves navigation, types, completions, references, and renames on Linux,
+          macOS, and Windows.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a
+            href="/benchmarks/"
+            class="type-meta inline-flex items-center gap-1.5 rounded-xs border border-ink bg-ink px-4 py-2.5 font-medium text-white hover:bg-neutral-800"
+          >
+            <span>Benchmarks</span>
+            <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
+              arrow_forward
+            </span>
+          </a>
+          <a
+            href="https://github.com/marmenlind/marmennill/tree/main/docs"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="type-meta inline-flex items-center gap-1.5 rounded-xs border border-neutral-300 bg-white px-4 py-2.5 font-medium text-ink hover:border-ink"
+          >
+            <span>Docs</span>
+            <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
+              open_in_new
+            </span>
+            <span class="sr-only"> (opens in new tab)</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4">
+        <figure class="m-0 w-64 sm:w-72 lg:w-full">
+          <img
+            src="/assets/img/marmennill.jpg"
+            alt="Public-domain 16th-century woodcut of a marmennill"
+            width="1017"
+            height="1260"
+            class="h-auto w-full rounded-xs border border-neutral-300"
+          />
+          <!-- TODO: swap in your preferred folklore or adapted quote -->
+          <figcaption class="type-meta mt-3 text-neutral-600">
+            <span class="italic">
+              “If you live until tomorrow, you will be an old man.”
+            </span>
+            <span class="mt-1 block text-neutral-500">
+              —{" "}
+              <a
+                href="https://helgelandmuseum.no/aktuelt/marmaelen-den-lille-hjelperen-fra-havet/"
+                hreflang="no"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 hover:text-ink"
+              >
+                <span class="underline underline-offset-4">Norwegian marmæle legend</span>
+                <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
+                  open_in_new
+                </span>
+                <span class="sr-only"> (in Norwegian, opens in new tab)</span>
+              </a>{" "}
+              (in Norwegian)
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div id="install" class="mt-14 border-t border-neutral-200 pt-10">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-6">
+          <h2 class="type-title font-semibold text-ink">Install</h2>
+          <div class="flex items-center gap-4" role="tablist" aria-label="Operating system">
+            <button
+              type="button"
+              role="tab"
+              id="tab-unix"
+              aria-selected="true"
+              aria-controls="panel-unix"
+              data-install-tab="unix"
+              class="type-meta cursor-pointer border-b-2 border-ink pb-1 font-medium text-ink"
+            >
+              Linux / macOS
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-windows"
+              aria-selected="false"
+              aria-controls="panel-windows"
+              data-install-tab="windows"
+              class="type-meta cursor-pointer border-b-2 border-transparent pb-1 text-neutral-600 hover:text-ink"
+            >
+              Windows
+            </button>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="copy-install"
+          class="type-meta inline-flex cursor-pointer items-center gap-1.5 rounded-xs border border-neutral-300 bg-white px-3 py-1.5 font-medium text-ink hover:border-ink"
+        >
+          <svg
+            id="copy-install-icon"
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="9" y="9" width="13" height="13" rx="1" />
+            <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
+          </svg>
+          <span id="copy-install-label">Copy</span>
+        </button>
+      </div>
+
+      <div id="panel-unix" role="tabpanel" aria-labelledby="tab-unix" data-install-panel="unix" class="mt-4">
+        <pre class="type-meta overflow-x-auto rounded-xs border border-neutral-300 bg-neutral-50 p-4 font-mono text-ink"><code>{installCommands.unix}</code></pre>
+      </div>
+      <div id="panel-windows" role="tabpanel" aria-labelledby="tab-windows" data-install-panel="windows" class="mt-4 hidden">
+        <pre class="type-meta overflow-x-auto rounded-xs border border-neutral-300 bg-neutral-50 p-4 font-mono text-ink"><code>{installCommands.windows}</code></pre>
+      </div>
+
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-4">
+        <p class="type-meta text-neutral-600">
+          Prebuilt binaries for Linux x64, macOS Apple silicon, and Windows x64 (with companion DLLs). No LLVM build required.
+        </p>
+        <div class="flex flex-wrap items-center gap-5">
+          <a
+            href="https://github.com/marmenlind/marmennill/blob/main/editors/README.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="type-meta inline-flex items-center gap-1 text-ink hover:text-neutral-700"
+          >
+            <span class="underline underline-offset-4">Editors &amp; offline installs</span>
+            <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
+              open_in_new
+            </span>
+            <span class="sr-only"> (opens in new tab)</span>
+          </a>
+          <a
+            href="https://github.com/marmenlind/marmennill#build-from-source"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="type-meta inline-flex items-center gap-1 text-ink hover:text-neutral-700"
+          >
+            <span class="underline underline-offset-4">Build from source</span>
+            <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
+              open_in_new
+            </span>
+            <span class="sr-only"> (opens in new tab)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-14 pt-2">
+      <dl class="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          metrics.map((m) => (
+            <div class="border-t border-neutral-300 pt-4">
+              <dt>
+                <span class="type-intro block font-semibold text-ink">{m.value}</span>
+                <span class="type-meta mt-1 block font-medium text-ink">{m.label}</span>
+              </dt>
+              <dd class="type-meta mt-1.5 text-neutral-600">{m.detail}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="type-meta mt-6 text-neutral-600">
+        Measured on 0.21.0 (17 Dec 2026) across 760 compiler-verified probes.
+        <a
+          href="https://github.com/marmenlind/marmennill/blob/main/benchmarks/RESULTS.md"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ml-1 inline-flex items-center gap-1 text-ink hover:text-neutral-700"
+        >
+          <span class="underline underline-offset-4">Crystal report</span>
+          <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
+            open_in_new
+          </span>
+          <span class="sr-only"> (opens in new tab)</span>
+        </a>
+        and
+        <a
+          href="https://github.com/marmenlind/marmennill/blob/main/benchmarks/CROSS_LANGUAGE.md"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ml-1 inline-flex items-center gap-1 text-ink hover:text-neutral-700"
+        >
+          <span class="underline underline-offset-4">cross-language comparison</span>
+          <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
+            open_in_new
+          </span>
+          <span class="sr-only"> (opens in new tab)</span>
+        </a>.
+      </p>
+    </div>
+  </section>
+
+  <section
+    aria-labelledby="why-preview-heading"
+    class="analog-surface border-y border-neutral-300 py-16 sm:py-20"
+  >
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div class="max-w-2xl space-y-2">
+          <!-- TODO: tweak copy in your own voice -->
+          <h2 id="why-preview-heading" class="type-page font-semibold tracking-tight text-ink">
+            What people kept asking for.
+          </h2>
+          <p class="type-body text-neutral-800">
+            Marmennill builds on Crystalline and Crystal's own compiler to tackle the tooling gaps
+            developers keep bringing up when taking Crystal beyond small scripts.
+          </p>
+        </div>
+
+        <a
+          href="/why/"
+          class="type-meta inline-flex shrink-0 items-center gap-1.5 rounded-xs border border-ink bg-white px-4 py-2.5 font-medium text-ink hover:bg-ink hover:text-white"
+        >
+          <span>Read why I built it</span>
+          <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
+            arrow_forward
+          </span>
+        </a>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {
+          featuredQuotes.map((quote, idx) => (
+            <ClippingCard quote={quote} index={idx} />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+    <!-- TODO: rewrite section heading in your own voice -->
+    <h2 class="type-intro font-semibold text-ink">How it works</h2>
+
+    <div class="mt-8 grid gap-x-12 gap-y-8 md:grid-cols-2">
+      {
+        capabilities.map((cap) => (
+          <div class="border-t border-neutral-200 pt-5">
+            <h3 class="type-title font-semibold text-ink">{cap.title}</h3>
+            <p class="type-body mt-2 text-neutral-700">{cap.body}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-10 flex flex-wrap items-center gap-6 border-t border-neutral-200 pt-6">
+      <a
+        href="https://github.com/marmenlind/marmennill/blob/main/docs/ARCHITECTURE.md"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="type-meta inline-flex items-center gap-1 font-medium text-ink hover:text-neutral-700"
+      >
+        <span class="underline underline-offset-4">Architecture overview</span>
+        <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
+          open_in_new
+        </span>
+        <span class="sr-only"> (opens in new tab)</span>
+      </a>
+      <a
+        href="https://github.com/marmenlind/marmennill/blob/main/docs/MCP.md"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="type-meta inline-flex items-center gap-1 font-medium text-ink hover:text-neutral-700"
+      >
+        <span class="underline underline-offset-4">MCP &amp; CLI reference</span>
+        <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
+          open_in_new
+        </span>
+        <span class="sr-only"> (opens in new tab)</span>
+      </a>
+      <a
+        href="https://github.com/marmenlind/marmennill/blob/main/benchmarks/RESULTS.md"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="type-meta inline-flex items-center gap-1 font-medium text-ink hover:text-neutral-700"
+      >
+        <span class="underline underline-offset-4">760-probe benchmark report</span>
+        <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
+          open_in_new
+        </span>
+        <span class="sr-only"> (opens in new tab)</span>
+      </a>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const tabs = [...document.querySelectorAll("[data-install-tab]")];
+      const panels = [...document.querySelectorAll("[data-install-panel]")];
+      const copyBtn = document.getElementById("copy-install");
+      const copyIcon = document.getElementById("copy-install-icon");
+      const copyLabel = document.getElementById("copy-install-label");
+      let active = "unix";
+      let timer;
+
+      function select(id) {
+        active = id;
+        for (const tab of tabs) {
+          const isSelected = tab.getAttribute("data-install-tab") === id;
+          tab.setAttribute("aria-selected", String(isSelected));
+          tab.className = isSelected
+            ? "type-meta cursor-pointer border-b-2 border-ink pb-1 font-medium text-ink"
+            : "type-meta cursor-pointer border-b-2 border-transparent pb-1 text-neutral-600 hover:text-ink";
+        }
+        for (const panel of panels) {
+          panel.classList.toggle("hidden", panel.getAttribute("data-install-panel") !== id);
+        }
+      }
+
+      for (const tab of tabs) {
+        tab.addEventListener("click", () => {
+          const id = tab.getAttribute("data-install-tab");
+          if (id) select(id);
+        });
+      }
+
+      copyBtn?.addEventListener("click", async () => {
+        const code = document.querySelector(`[data-install-panel="${active}"] code`)?.textContent ?? "";
+        if (!code) return;
+        try {
+          await navigator.clipboard.writeText(code);
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = code;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        const copySvg = '<rect x="9" y="9" width="13" height="13" rx="1" /><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />';
+        const checkSvg = '<polyline points="20 6 9 17 4 12" />';
+        if (copyIcon) copyIcon.innerHTML = checkSvg;
+        if (copyLabel) copyLabel.textContent = "Copied";
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          if (copyIcon) copyIcon.innerHTML = copySvg;
+          if (copyLabel) copyLabel.textContent = "Copy";
+        }, 1600);
+      });
+    })();
+  </script>
+</SiteLayout>

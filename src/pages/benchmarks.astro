@@ -1,0 +1,83 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+---
+
+<SiteLayout
+  title="Benchmarks — Marmennill"
+  description="Compiler-verified 760-probe Crystal LSP benchmarks and cross-language startup, latency, and memory comparisons for Marmennill."
+  currentPath="/benchmarks/"
+>
+  <section class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+    <div class="max-w-3xl space-y-5">
+      <h1 class="type-page font-semibold tracking-tight text-ink">Benchmarks</h1>
+      <p class="type-intro text-neutral-700">
+        Dedicated benchmark page with scorecards, methodology, and raw numbers is coming here.
+      </p>
+
+      <!--
+        TODO: embed the light/dark SVGs (crystal-lavinmq-scorecard, crystal-scorecard,
+        cross-language-scorecard) and tables once refreshed for release, plus your own
+        "where Marmennill loses" summary.
+      -->
+      <div class="space-y-3 rounded-xs border border-dashed border-neutral-300 bg-clipping p-6 text-neutral-700">
+        <p class="type-body text-ink">
+          In the meantime, the full reports and raw JSON traces (0.21.0+ec27825, 17 Dec 2026) live
+          in the repository:
+        </p>
+        <ul class="type-meta list-disc space-y-2 pl-5">
+          <li>
+            <a
+              href="https://github.com/marmenlind/marmennill/blob/main/benchmarks/RESULTS.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 font-medium text-ink hover:text-neutral-700"
+            >
+              <span class="underline underline-offset-4">Crystal LSP comparison (760 compiler-verified probes)</span>
+              <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
+                open_in_new
+              </span>
+              <span class="sr-only"> (opens in new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://github.com/marmenlind/marmennill/blob/main/benchmarks/CROSS_LANGUAGE.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 font-medium text-ink hover:text-neutral-700"
+            >
+              <span class="underline underline-offset-4">Cross-language comparison (6 languages, 7 projects)</span>
+              <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
+                open_in_new
+              </span>
+              <span class="sr-only"> (opens in new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://github.com/marmenlind/marmennill/blob/main/benchmarks/README.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 font-medium text-ink hover:text-neutral-700"
+            >
+              <span class="underline underline-offset-4">Reproduction steps and scoring rules</span>
+              <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
+                open_in_new
+              </span>
+              <span class="sr-only"> (opens in new tab)</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <p class="type-meta pt-2">
+        <a
+          href="/"
+          class="inline-flex items-center gap-1 font-medium text-neutral-700 underline underline-offset-4 hover:text-ink"
+        >
+          <span>Back to overview</span>
+        </a>
+      </p>
+    </div>
+  </section>
+</SiteLayout>
