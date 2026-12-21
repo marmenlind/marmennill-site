@@ -11,9 +11,12 @@ export interface QuoteItem {
 interface Props {
   quote: QuoteItem;
   index?: number;
+  number?: number;
+  compact?: boolean;
+  sidenoteId?: string;
 }
 
-const { quote, index = 0 } = Astro.props;
+const { quote, index = 0, number, compact = false, sidenoteId } = Astro.props;
 
 // Deterministic gentle paper tilt (-1.2deg to +1.2deg)
 const tilts = [-1.1, 0.75, -0.45, 1.05, -0.85, 0.4, 1.2, -0.65, 0.9];
@@ -28,15 +31,30 @@ const after = idx >= 0 ? quote.excerpt.slice(idx + quote.highlight.length) : "";
 ---
 
 <figure
+  id={sidenoteId}
+  data-sidenote-card={number !== undefined ? String(number) : undefined}
   style={`--clip-rot: ${rot}deg; --tape-rot: ${tapeRot}deg;`}
-  class="clipping-card flex w-full flex-col gap-3 rounded-xs p-5 py-6 text-left text-ink"
+  class={
+    compact
+      ? "clipping-card flex w-full flex-col gap-2.5 rounded-xs p-4 py-5 text-left text-ink transition-shadow"
+      : "clipping-card flex w-full flex-col gap-3 rounded-xs p-5 py-6 text-left text-ink"
+  }
 >
   <div class="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 pb-2">
-    <span class="type-meta font-mono text-neutral-600">{quote.year}</span>
+    <div class="flex items-center gap-2">
+      {
+        number !== undefined && (
+          <span class="type-meta inline-flex items-center justify-center rounded-xs bg-mark px-1.5 font-mono text-ink">
+            {number}
+          </span>
+        )
+      }
+      <span class="type-meta font-mono text-neutral-600">{quote.year}</span>
+    </div>
     <span class="type-meta text-neutral-600">{quote.platform}</span>
   </div>
 
-  <blockquote class="type-body text-ink">
+  <blockquote class={compact ? "type-meta text-ink" : "type-body text-ink"}>
     “{before}{marked && <mark class="clipping-mark">{marked}</mark>}{after}”
   </blockquote>
 </figure>

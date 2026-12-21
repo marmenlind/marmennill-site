@@ -1,0 +1,216 @@
+---
+---
+
+<figure class="m-0 w-full">
+  <div
+    data-woodcut-frame
+    class="relative overflow-hidden rounded-xs border border-neutral-300"
+  >
+    <picture>
+      <source
+        media="(max-width: 1023px)"
+        srcset="/assets/img/marmennill-wide.jpg"
+        width="1344"
+        height="756"
+      />
+      <img
+        src="/assets/img/marmennill.jpg"
+        alt="Public-domain 16th-century woodcut of a marmennill"
+        width="1017"
+        height="1260"
+        class="block h-auto w-full"
+      />
+    </picture>
+
+    <svg
+      data-woodcut-svg="portrait"
+      viewBox="0 0 1017 1260"
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 hidden h-full w-full opacity-0 transition-opacity duration-150 lg:block"
+    >
+      <defs>
+        <clipPath id="marmennill-portrait-box">
+          <rect x="516" y="232" width="120" height="42" />
+        </clipPath>
+      </defs>
+      <g clip-path="url(#marmennill-portrait-box)">
+        <image href="/assets/img/eyes/portrait-sclera.png?v=3" x="516" y="232" width="120" height="42" />
+        <g data-eye-pupil="l" transform="translate(550.9 255.7)">
+          <image href="/assets/img/eyes/portrait-pupil.png?v=3" x="-10.5" y="-11" width="21" height="22" />
+        </g>
+        <g data-eye-pupil="r" transform="translate(613.9 247.9)">
+          <image href="/assets/img/eyes/portrait-pupil.png?v=3" x="-10.5" y="-11" width="21" height="22" />
+        </g>
+        <image href="/assets/img/eyes/portrait-lids.png?v=3" x="516" y="232" width="120" height="42" />
+      </g>
+    </svg>
+
+    <svg
+      data-woodcut-svg="wide"
+      viewBox="0 0 1344 756"
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 block h-full w-full opacity-0 transition-opacity duration-150 lg:hidden"
+    >
+      <defs>
+        <clipPath id="marmennill-wide-box">
+          <rect x="684" y="134" width="82" height="32" />
+        </clipPath>
+      </defs>
+      <g clip-path="url(#marmennill-wide-box)">
+        <image href="/assets/img/eyes/wide-sclera.png?v=3" x="684" y="134" width="82" height="32" />
+        <g data-eye-pupil="l" transform="translate(709.0 152.7)">
+          <image href="/assets/img/eyes/wide-pupil.png?v=3" x="-8.5" y="-9" width="17" height="18" />
+        </g>
+        <g data-eye-pupil="r" transform="translate(748.0 147.2)">
+          <image href="/assets/img/eyes/wide-pupil.png?v=3" x="-8.5" y="-9" width="17" height="18" />
+        </g>
+        <image href="/assets/img/eyes/wide-lids.png?v=3" x="684" y="134" width="82" height="32" />
+      </g>
+    </svg>
+  </div>
+
+  <figcaption class="type-meta mt-3 text-neutral-600">
+    <span class="italic">
+      “If you live until tomorrow, you will be an old man.”
+    </span>
+    <span class="mt-1 block text-neutral-500">
+      —{" "}
+      <a
+        href="https://helgelandmuseum.no/aktuelt/marmaelen-den-lille-hjelperen-fra-havet/"
+        hreflang="no"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1 hover:text-ink"
+      >
+        <span class="underline underline-offset-4">Norwegian marmæle legend</span>
+        <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
+          open_in_new
+        </span>
+        <span class="sr-only"> (in Norwegian, opens in new tab)</span>
+      </a>{" "}
+      (in Norwegian)
+    </span>
+  </figcaption>
+</figure>
+
+<script is:inline>
+  (() => {
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !window.matchMedia("(pointer: fine)").matches
+    ) {
+      return;
+    }
+
+    const frame = document.querySelector("[data-woodcut-frame]");
+    if (!frame) return;
+
+    const specs = {
+      portrait: {
+        svg: frame.querySelector('[data-woodcut-svg="portrait"]'),
+        w: 1017,
+        h: 1260,
+        mid: { x: 577, y: 252 },
+        l: { cx: 545.2, cy: 256.8, rx: 6.0, ry: 2.2, tilt: 1.1 },
+        r: { cx: 608.0, cy: 248.4, rx: 6.2, ry: 2.2, tilt: 0.4 },
+      },
+      wide: {
+        svg: frame.querySelector('[data-woodcut-svg="wide"]'),
+        w: 1344,
+        h: 756,
+        mid: { x: 724.5, y: 150.5 },
+        l: { cx: 705.0, cy: 153.5, rx: 4.2, ry: 1.6, tilt: 0.8 },
+        r: { cx: 743.8, cy: 147.3, rx: 4.4, ry: 1.6, tilt: 0.3 },
+      },
+    };
+
+    const REST_X = 0.95;
+    const REST_Y = -0.05;
+
+    let curX = REST_X;
+    let curY = REST_Y;
+    let targetX = REST_X;
+    let targetY = REST_Y;
+    let activated = false;
+    let rafId = 0;
+
+    function getActiveSpec() {
+      return window.innerWidth >= 1024 ? specs.portrait : specs.wide;
+    }
+
+    function applyPose(spec, nx, ny) {
+      if (!spec.svg) return;
+      const elL = spec.svg.querySelector('[data-eye-pupil="l"]');
+      const elR = spec.svg.querySelector('[data-eye-pupil="r"]');
+      if (elL) {
+        const px = spec.l.cx + nx * spec.l.rx;
+        const py = spec.l.cy + ny * spec.l.ry - nx * spec.l.tilt;
+        elL.setAttribute("transform", `translate(${px.toFixed(2)} ${py.toFixed(2)})`);
+      }
+      if (elR) {
+        const px = spec.r.cx + nx * spec.r.rx;
+        const py = spec.r.cy + ny * spec.r.ry - nx * spec.r.tilt;
+        elR.setAttribute("transform", `translate(${px.toFixed(2)} ${py.toFixed(2)})`);
+      }
+    }
+
+    function tick() {
+      rafId = 0;
+      const dx = targetX - curX;
+      const dy = targetY - curY;
+      if (Math.abs(dx) < 0.008 && Math.abs(dy) < 0.008) {
+        curX = targetX;
+        curY = targetY;
+      } else {
+        curX += dx * 0.2;
+        curY += dy * 0.2;
+        rafId = requestAnimationFrame(tick);
+      }
+      applyPose(specs.portrait, curX, curY);
+      applyPose(specs.wide, curX, curY);
+    }
+
+    function schedule() {
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    }
+
+    function activate() {
+      if (activated) return;
+      activated = true;
+      specs.portrait.svg?.classList.remove("opacity-0");
+      specs.wide.svg?.classList.remove("opacity-0");
+    }
+
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+        const rect = frame.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+
+        const spec = getActiveSpec();
+        const eyeClientX = rect.left + (spec.mid.x / spec.w) * rect.width;
+        const eyeClientY = rect.top + (spec.mid.y / spec.h) * rect.height;
+
+        const vx = e.clientX - eyeClientX;
+        const vy = e.clientY - eyeClientY;
+        const dist = Math.hypot(vx, vy);
+        const mag = dist > 0.001 ? Math.tanh(dist / 240) : 0;
+
+        targetX = dist > 0.001 ? (vx / dist) * mag : 0;
+        targetY = dist > 0.001 ? (vy / dist) * mag : 0;
+
+        activate();
+        schedule();
+      },
+      { passive: true },
+    );
+
+    document.documentElement.addEventListener("mouseleave", () => {
+      if (!activated) return;
+      targetX = REST_X;
+      targetY = REST_Y;
+      schedule();
+    });
+  })();
+</script>

@@ -263,3 +263,116 @@
   -webkit-box-decoration-break: clone;
   color: inherit;
 }
+
+.sidenote-ref {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35em;
+  padding: 0.02em 0.32em;
+  margin-inline: 0.1em;
+  border: 1px solid rgba(23, 21, 19, 0.22);
+  border-radius: 0.125rem;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 0.78em;
+  line-height: 1.25;
+  vertical-align: 0.2em;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.sidenote-ref:hover,
+.sidenote-ref:focus-visible,
+.sidenote-ref.is-active {
+  background-color: var(--color-mark);
+  border-color: var(--color-ink);
+  outline: none;
+}
+
+.sidenote-ref--inline {
+  vertical-align: baseline;
+  font-size: 0.85em;
+}
+
+.clipping-card.is-active {
+  border-color: var(--color-ink);
+  box-shadow:
+    0 0 0 1px var(--color-ink),
+    0 10px 22px -10px rgba(23, 21, 19, 0.32);
+}
+
+.sidenote-dialog {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: min(26rem, calc(100vw - 2rem));
+  width: 100%;
+  overflow: visible;
+}
+
+.sidenote-dialog::backdrop {
+  background: rgba(23, 21, 19, 0.48);
+}
+
+.inline-code {
+  background-color: #f3f3f1;
+  border-radius: 0.25rem;
+  padding: 0.1em 0.35em;
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
+.bar-track {
+  background-color: #ffffff;
+  border: 1px solid #d4cfc4;
+}
+
+.bar-peak-primary {
+  background-color: #cfc9bc;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(23, 21, 19, 0.24) 0,
+    rgba(23, 21, 19, 0.24) 2px,
+    transparent 2px,
+    transparent 5px
+  );
+  border-right: 1px solid #171513;
+}
+
+.bar-peak-peer {
+  background-color: #e2ddd2;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(23, 21, 19, 0.16) 0,
+    rgba(23, 21, 19, 0.16) 2px,
+    transparent 2px,
+    transparent 5px
+  );
+  border-right: 1px solid #737373;
+}
+
+.cap-chevron {
+  display: inline-block;
+  width: 0.42rem;
+  height: 0.42rem;
+  margin-right: 0.125rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-0.04rem) rotate(-45deg);
+  transition: transform 120ms ease;
+}
+
+[aria-expanded="true"] .cap-chevron {
+  transform: translateY(-0.12rem) rotate(45deg);
+}
+
+.cap-head-open {
+  box-shadow: inset 3px 0 0 0 var(--color-ink);
+}
+
+.cap-child-rail {
+  box-shadow: inset 3px 0 0 0 #a3a3a3;
+}

@@ -1,0 +1,1447 @@
+{
+  "meta": {
+    "version": "0.21.0",
+    "commit": "3301877",
+    "date": "18 Dec 2026",
+    "crystal": "1.22.3",
+    "seed": 20261217,
+    "suite_version": "v1",
+    "probes_total": 760,
+    "probes_per_project": 190,
+    "steady_per_project": 170
+  },
+  "crystal": [
+    {
+      "id": "lavinmq",
+      "title": "LavinMQ",
+      "loc": "33.4k LOC",
+      "kind": "Application",
+      "sessions": [
+        {
+          "label": "marmennill (lightweight)",
+          "server": "marmennill",
+          "mode": "lightweight",
+          "isMarmennill": true,
+          "analysis_s": null,
+          "reopen_ms": null,
+          "cold_under_200": 0,
+          "cold_total": 20,
+          "steady_under_200": 137,
+          "steady_total": 170,
+          "steady_p50": 6.64,
+          "steady_p95": 98.5,
+          "dirty_p50": 61.14,
+          "dirty_p95": 90.51,
+          "parent_mb": 430.0,
+          "peak_tree_mb": 468.3,
+          "accuracy": {
+            "definition": {
+              "hits": 33,
+              "total": 35
+            },
+            "typeDefinition": {
+              "hits": 19,
+              "total": 25
+            },
+            "hover": {
+              "hits": 30,
+              "total": 35
+            },
+            "references": {
+              "hits": 16,
+              "total": 20
+            },
+            "completion": {
+              "hits": 21,
+              "total": 25
+            },
+            "rename": {
+              "hits": 11,
+              "total": 15
+            },
+            "inlayHint": {
+              "hits": 9,
+              "total": 15
+            },
+            "dirty": {
+              "hits": 15,
+              "total": 20
+            }
+          }
+        },
+        {
+          "label": "marmennill (cold compile)",
+          "server": "marmennill",
+          "mode": "cold_compile",
+          "isMarmennill": true,
+          "analysis_s": 22.642,
+          "reopen_ms": null,
+          "cold_under_200": 0,
+          "cold_total": 20,
+          "steady_under_200": 164,
+          "steady_total": 170,
+          "steady_p50": 18.59,
+          "steady_p95": 51.24,
+          "dirty_p50": 42.82,
+          "dirty_p95": 99.0,
+          "parent_mb": 404.2,
+          "peak_tree_mb": 1961.2,
+          "accuracy": {
+            "definition": {
+              "hits": 35,
+              "total": 35
+            },
+            "typeDefinition": {
+              "hits": 25,
+              "total": 25
+            },
+            "hover": {
+              "hits": 35,
+              "total": 35
+            },
+            "references": {
+              "hits": 18,
+              "total": 20
+            },
+            "completion": {
+              "hits": 25,
+              "total": 25
+            },
+            "rename": {
+              "hits": 11,
+              "total": 15
+            },
+            "inlayHint": {
+              "hits": 15,
+              "total": 15
+            },
+            "dirty": {
+              "hits": 20,
+              "total": 20
+            }
+          }
+        },
+        {
+          "label": "marmennill (disk cache)",
+          "server": "marmennill",
+          "mode": "disk_cache",
+          "isMarmennill": true,
+          "analysis_s": 10.855,
+          "reopen_ms": 364.95,
+          "cold_under_200": 6,
+          "cold_total": 20,
+          "steady_under_200": 164,
+          "steady_total": 170,
+          "steady_p50": 18.11,
+          "steady_p95": 49.79,
+          "dirty_p50": 42.66,
+          "dirty_p95": 91.35,
+          "parent_mb": 413.1,
+          "peak_tree_mb": 1637.9,
+          "accuracy": {
+            "definition": {
+              "hits": 35,
+              "total": 35
+            },
+            "typeDefinition": {
+              "hits": 25,
+              "total": 25
+            },
+            "hover": {
+              "hits": 35,
+              "total": 35
+            },
+            "references": {
+              "hits": 18,
+              "total": 20
+            },
+            "completion": {
+              "hits": 25,
+              "total": 25
+            },
+            "rename": {
+              "hits": 11,
+              "total": 15
+            },
+            "inlayHint": {
+              "hits": 15,
+              "total": 15
+            },
+            "dirty": {
+              "hits": 20,
+              "total": 20
+            }
+          }
+        },
+        {
+          "label": "microlite",
+          "server": "microlite",
+          "mode": null,
+          "isMarmennill": false,
+          "analysis_s": 4.721,
+          "reopen_ms": null,
+          "cold_under_200": 0,
+          "cold_total": 20,
+          "steady_under_200": 122,
+          "steady_total": 170,
+          "steady_p50": 1.35,
+          "steady_p95": 11.54,
+          "dirty_p50": 12.96,
+          "dirty_p95": 43.22,
+          "parent_mb": 169.2,
+          "peak_tree_mb": 169.3,
+          "accuracy": {
+            "definition": {
+              "hits": 29,
+              "total": 35
+            },
+            "typeDefinition": {
+              "hits": 17,
+              "total": 25
+            },
+            "hover": {
+              "hits": 22,
+              "total": 35
+            },
+            "references": {
+              "hits": 13,
+              "total": 20
+            },
+            "completion": {
+              "hits": 22,
+              "total": 25
+            },
+            "rename": {
+              "hits": 9,
+              "total": 15
+            },
+            "inlayHint": {
+              "hits": 10,
+              "total": 15
+            },
+            "dirty": {
+              "hits": 13,
+              "total": 20
+            }
+          }
+        },
+        {
+          "label": "crystalline",
+          "server": "crystalline",
+          "mode": null,
+          "isMarmennill": false,
+          "analysis_s": 6.436,
+          "reopen_ms": null,
+          "cold_under_200": 7,
+          "cold_total": 20,
+          "steady_under_200": 44,
+          "steady_total": 170,
+          "steady_p50": 84.06,
+          "steady_p95": 503.25,
+          "dirty_p50": 419.6,
+          "dirty_p95": 982.36,
+          "parent_mb": 1652.2,
+          "peak_tree_mb": 1652.4,
+          "accuracy": {
+            "definition": {
+              "hits": 28,
+              "total": 35
+            },
+            "hover": {
+              "hits": 18,
+              "total": 35
+            },
+            "completion": {
+              "hits": 22,
+              "total": 25
+            },
+            "dirty": {
+              "hits": 13,
+              "total": 20
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "marmennill",
+      "title": "Marmennill",
+      "loc": "32.4k LOC",
+      "kind": "Application",
+      "sessions": [
+        {
+          "label": "marmennill (lightweight)",
+          "server": "marmennill",
+          "mode": "lightweight",
+          "isMarmennill": true,
+          "analysis_s": null,
+          "reopen_ms": null,
+          "cold_under_200": 0,
+          "cold_total": 20,
+          "steady_under_200": 136,
+          "steady_total": 170,
+          "steady_p50": 11.14,
+          "steady_p95": 126.78,
+          "dirty_p50": 80.49,
+          "dirty_p95": 168.37,
+          "parent_mb": 414.3,
+          "peak_tree_mb": 432.2,
+          "accuracy": {
+            "definition": {
+              "hits": 29,
+              "total": 35
+            },
+            "typeDefinition": {
+              "hits": 21,
+              "total": 25
+            },
+            "hover": {
+              "hits": 31,
+              "total": 35
+            },
+            "references": {
+              "hits": 14,
+              "total": 20
+            },
+            "completion": {
+              "hits": 18,
+              "total": 25
+            },
+            "rename": {
+              "hits": 12,
+              "total": 15
+            },
+            "inlayHint": {
+              "hits": 12,
+              "total": 15
+            },
+            "dirty": {
+              "hits": 14,
+              "total": 20
+            }
+          }
+        },
+        {
+          "label": "marmennill (cold compile)",
+          "server": "marmennill",
+          "mode": "cold_compile",
+          "isMarmennill": true,
+          "analysis_s": 26.613,
+          "reopen_ms": null,
+          "cold_under_200": 0,
+          "cold_total": 20,
+          "steady_under_200": 161,
+          "steady_total": 170,
+          "steady_p50": 26.24,
+          "steady_p95": 66.47,
+          "dirty_p50": 62.74,
+          "dirty_p95": 192.96,
+          "parent_mb": 504.8,
+          "peak_tree_mb": 3307.4,
+          "accuracy": {
+            "definition": {
+              "hits": 35,
+              "total": 35
+            },
+            "typeDefinition": {
+              "hits": 25,
+              "total": 25
+            },
+            "hover": {
+              "hits": 35,
+              "total": 35
+            },
+            "references": {
+              "hits": 14,
+              "total": 20
+            },
+            "completion": {
+              "hits": 25,
+              "total": 25
+            },
+            "rename": {
+              "hits": 13,
+              "total": 15
+            },
+            "inlayHint": {
+              "hits": 15,
+              "total": 15
+            },
+            "dirty": {
+              "hits": 19,
+              "total": 20
+            }
+          }
+        },
+        {
+          "label": "marmennill (disk cache)",
+          "server": "marmennill",
+          "mode": "disk_cache",
+          "isMarmennill": true,
+          "analysis_s": 25.261,
+          "reopen_ms": 445.58,
+          "cold_under_200": 2,
+          "cold_total": 20,
+          "steady_under_200": 162,
+          "steady_total": 170,
+          "steady_p50": 26.99,
+          "steady_p95": 63.56,
+          "dirty_p50": 61.76,
+          "dirty_p95": 393.91,
+          "parent_mb": 546.4,
+          "peak_tree_mb": 3386.4,
+          "accuracy": {
+            "definition": {
+              "hits": 35,
+              "total": 35
+            },
+            "typeDefinition": {
+              "hits": 25,
+              "total": 25
+            },
+            "hover": {
+              "hits": 35,
+              "total": 35
+            },
+            "references": {
+              "hits": 14,
+              "total": 20
+            },
+            "completion": {
+              "hits": 25,
+              "total": 25
+            },
+            "rename": {
+              "hits": 13,
+              "total": 15
+            },
+            "inlayHint": {
+              "hits": 15,
+              "total": 15
+            },
+            "dirty": {
+              "hits": 19,
+              "total": 20
+            }
+          }
+        },
+        {
+          "label": "microlite",
+          "server": "microlite",
+          "mode": null,
+          "isMarmennill": false,
+          "analysis_s": 4.266,
+          "reopen_ms": null,
+          "cold_under_200": 0,
+          "cold_total": 20,
+          "steady_under_200": 135,
+          "steady_total": 170,
+          "steady_p50": 1.59,
+          "steady_p95": 12.22,
+          "dirty_p50": 8.14,
+          "dirty_p95": 91.13,
+          "parent_mb": 175.1,
+          "peak_tree_mb": 178.4,
+          "accuracy": {
+            "definition": {
+              "hits": 32,
+              "total": 35
+            },
+            "typeDefinition": {
+              "hits": 23,
+              "total": 25
+            },
+            "hover": {
+              "hits": 27,
+              "total": 35
+            },
+            "references": {
+              "hits": 14,
+              "total": 20
+            },
+            "completion": {
+              "hits": 22,
+              "total": 25
+            },
+            "rename": {
+              "hits": 11,
+              "total": 15
+            },
+            "inlayHint": {
+              "hits": 6,
+              "total": 15
+            },
+            "dirty": {
+              "hits": 15,
+              "total": 20
+            }
+          }
+        },
+        {
+          "label": "crystalline",
+          "server": "crystalline",
+          "mode": null,
+          "isMarmennill": false,
+          "analysis_s": 16.925,
+          "reopen_ms": null,
+          "cold_under_200": 1,
+          "cold_total": 20,
+          "steady_under_200": 52,
+          "steady_total": 170,
+          "steady_p50": 129.97,
+          "steady_p95": 1946.2,
+          "dirty_p50": 119.96,
+          "dirty_p95": 1171.01,
+          "parent_mb": 4640.6,
+          "peak_tree_mb": 4640.8,
+          "accuracy": {
+            "definition": {
+              "hits": 34,
+              "total": 35
+            },
+            "hover": {
+              "hits": 30,
+              "total": 35
+            },
+            "completion": {
+              "hits": 24,
+              "total": 25
+            },
+            "dirty": {
+              "hits": 17,
+              "total": 20
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "kemal",
+      "title": "Kemal",
+      "loc": "1.8k LOC",
+      "kind": "Library",
+      "sessions": [
+        {
+          "label": "marmennill (lightweight)",
+          "server": "marmennill",
+          "mode": "lightweight",
+          "isMarmennill": true,
+          "analysis_s": null,
+          "reopen_ms": null,
+          "cold_under_200": 0,
+          "cold_total": 20,
+          "steady_under_200": 125,
+          "steady_total": 170,
+          "steady_p50": 1.0,
+          "steady_p95": 5.2,
+          "dirty_p50": 7.94,
+          "dirty_p95": 16.81,
+          "parent_mb": 113.2,
+          "peak_tree_mb": 123.6,
+          "accuracy": {
+            "definition": {
+              "hits": 29,
+              "total": 35
+            },
+            "typeDefinition": {
+              "hits": 19,
+              "total": 25
+            },
+            "hover": {
+              "hits": 24,
+              "total": 35
+            },
+            "references": {
+              "hits": 15,
+              "total": 20
+            },
+            "completion": {
+              "hits": 19,
+              "total": 25
+            },
+            "rename": {
+              "hits": 11,
+              "total": 15
+            },
+            "inlayHint": {
+              "hits": 8,
+              "total": 15
+            },
+            "dirty": {
+              "hits": 17,
+              "total": 20
+            }
+          }
+        },
+        {
+          "label": "marmennill (cold compile)",
+          "server": "marmennill",
+          "mode": "cold_compile",
+          "isMarmennill": true,
+          "analysis_s": 5.51,
+          "reopen_ms": null,
+          "cold_under_200": 0,
+          "cold_total": 20,
+          "steady_under_200": 140,
+          "steady_total": 170,
+          "steady_p50": 13.68,
+          "steady_p95": 23.34,
+          "dirty_p50": 23.92,
+          "dirty_p95": 34.51,
+          "parent_mb": 204.9,
+          "peak_tree_mb": 630.7,
+          "accuracy": {
+            "definition": {
+              "hits": 33,
+              "total": 35
+            },
+            "typeDefinition": {
+              "hits": 20,
+              "total": 25
+            },
+            "hover": {
+              "hits": 29,
+              "total": 35
+            },
+            "references": {
+              "hits": 15,
+              "total": 20
+            },
+            "completion": {
+              "hits": 21,
+              "total": 25
+            },
+            "rename": {
+              "hits": 11,
+              "total": 15
+            },
+            "inlayHint": {
+              "hits": 11,
+              "total": 15
+            },
+            "dirty": {
+              "hits": 20,
+              "total": 20
+            }
+          }
+        },
+        {
+          "label": "marmennill (disk cache)",
+          "server": "marmennill",
+          "mode": "disk_cache",
+          "isMarmennill": true,
+          "analysis_s": 2.527,
+          "reopen_ms": 91.27,
+          "cold_under_200": 6,
+          "cold_total": 20,
+          "steady_under_200": 140,
+          "steady_total": 170,
+          "steady_p50": 13.51,
+          "steady_p95": 23.45,
+          "dirty_p50": 22.12,
+          "dirty_p95": 38.24,
+          "parent_mb": 210.2,
+          "peak_tree_mb": 606.5,
+          "accuracy": {
+            "definition": {
+              "hits": 33,
+              "total": 35
+            },
+            "typeDefinition": {
+              "hits": 20,
+              "total": 25
+            },
+            "hover": {
+              "hits": 29,
+              "total": 35
+            },
+            "references": {
+              "hits": 15,
+              "total": 20
+            },
+            "completion": {
+              "hits": 21,
+              "total": 25
+            },
+            "rename": {
+              "hits": 11,
+              "total": 15
+            },
+            "inlayHint": {
+              "hits": 11,
+              "total": 15
+            },
+            "dirty": {
+              "hits": 20,
+              "total": 20
+            }
+          }
+        },
+        {
+          "label": "microlite",
+          "server": "microlite",
+          "mode": null,
+          "isMarmennill": false,
+          "analysis_s": 2.689,
+          "reopen_ms": null,
+          "cold_under_200": 0,
+          "cold_total": 20,
+          "steady_under_200": 130,
+          "steady_total": 170,
+          "steady_p50": 0.82,
+          "steady_p95": 3.42,
+          "dirty_p50": 3.01,
+          "dirty_p95": 3.66,
+          "parent_mb": 100.0,
+          "peak_tree_mb": 100.0,
+          "accuracy": {
+            "definition": {
+              "hits": 32,
+              "total": 35
+            },
+            "typeDefinition": {
+              "hits": 20,
+              "total": 25
+            },
+            "hover": {
+              "hits": 21,
+              "total": 35
+            },
+            "references": {
+              "hits": 16,
+              "total": 20
+            },
+            "completion": {
+              "hits": 23,
+              "total": 25
+            },
+            "rename": {
+              "hits": 11,
+              "total": 15
+            },
+            "inlayHint": {
+              "hits": 7,
+              "total": 15
+            },
+            "dirty": {
+              "hits": 17,
+              "total": 20
+            }
+          }
+        },
+        {
+          "label": "crystalline",
+          "server": "crystalline",
+          "mode": null,
+          "isMarmennill": false,
+          "analysis_s": null,
+          "reopen_ms": null,
+          "cold_under_200": 7,
+          "cold_total": 20,
+          "steady_under_200": 31,
+          "steady_total": 170,
+          "steady_p50": 0.45,
+          "steady_p95": 8.0,
+          "dirty_p50": 49.06,
+          "dirty_p95": 195.31,
+          "parent_mb": 301.3,
+          "peak_tree_mb": 301.9,
+          "accuracy": {
+            "definition": {
+              "hits": 15,
+              "total": 35
+            },
+            "hover": {
+              "hits": 10,
+              "total": 35
+            },
+            "completion": {
+              "hits": 6,
+              "total": 25
+            },
+            "dirty": {
+              "hits": 13,
+              "total": 20
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "crystal-db",
+      "title": "crystal-db",
+      "loc": "2.4k LOC",
+      "kind": "Targetless library",
+      "sessions": [
+        {
+          "label": "marmennill (lightweight)",
+          "server": "marmennill",
+          "mode": "lightweight",
+          "isMarmennill": true,
+          "analysis_s": null,
+          "reopen_ms": null,
+          "cold_under_200": 0,
+          "cold_total": 20,
+          "steady_under_200": 139,
+          "steady_total": 170,
+          "steady_p50": 1.27,
+          "steady_p95": 5.23,
+          "dirty_p50": 6.09,
+          "dirty_p95": 24.79,
+          "parent_mb": 122.9,
+          "peak_tree_mb": 123.7,
+          "accuracy": {
+            "definition": {
+              "hits": 33,
+              "total": 35
+            },
+            "typeDefinition": {
+              "hits": 24,
+              "total": 25
+            },
+            "hover": {
+              "hits": 24,
+              "total": 35
+            },
+            "references": {
+              "hits": 16,
+              "total": 20
+            },
+            "completion": {
+              "hits": 25,
+              "total": 25
+            },
+            "rename": {
+              "hits": 10,
+              "total": 15
+            },
+            "inlayHint": {
+              "hits": 7,
+              "total": 15
+            },
+            "dirty": {
+              "hits": 18,
+              "total": 20
+            }
+          }
+        },
+        {
+          "label": "marmennill (cold compile)",
+          "server": "marmennill",
+          "mode": "cold_compile",
+          "isMarmennill": true,
+          "analysis_s": 4.476,
+          "reopen_ms": null,
+          "cold_under_200": 0,
+          "cold_total": 20,
+          "steady_under_200": 141,
+          "steady_total": 170,
+          "steady_p50": 9.02,
+          "steady_p95": 17.8,
+          "dirty_p50": 14.07,
+          "dirty_p95": 42.03,
+          "parent_mb": 198.7,
+          "peak_tree_mb": 545.1,
+          "accuracy": {
+            "definition": {
+              "hits": 34,
+              "total": 35
+            },
+            "typeDefinition": {
+              "hits": 24,
+              "total": 25
+            },
+            "hover": {
+              "hits": 25,
+              "total": 35
+            },
+            "references": {
+              "hits": 16,
+              "total": 20
+            },
+            "completion": {
+              "hits": 25,
+              "total": 25
+            },
+            "rename": {
+              "hits": 10,
+              "total": 15
+            },
+            "inlayHint": {
+              "hits": 7,
+              "total": 15
+            },
+            "dirty": {
+              "hits": 18,
+              "total": 20
+            }
+          }
+        },
+        {
+          "label": "marmennill (disk cache)",
+          "server": "marmennill",
+          "mode": "disk_cache",
+          "isMarmennill": true,
+          "analysis_s": null,
+          "reopen_ms": 93.83,
+          "cold_under_200": 11,
+          "cold_total": 20,
+          "steady_under_200": 141,
+          "steady_total": 170,
+          "steady_p50": 8.96,
+          "steady_p95": 16.59,
+          "dirty_p50": 13.98,
+          "dirty_p95": 43.53,
+          "parent_mb": 171.8,
+          "peak_tree_mb": 207.6,
+          "accuracy": {
+            "definition": {
+              "hits": 34,
+              "total": 35
+            },
+            "typeDefinition": {
+              "hits": 24,
+              "total": 25
+            },
+            "hover": {
+              "hits": 25,
+              "total": 35
+            },
+            "references": {
+              "hits": 16,
+              "total": 20
+            },
+            "completion": {
+              "hits": 25,
+              "total": 25
+            },
+            "rename": {
+              "hits": 10,
+              "total": 15
+            },
+            "inlayHint": {
+              "hits": 7,
+              "total": 15
+            },
+            "dirty": {
+              "hits": 18,
+              "total": 20
+            }
+          }
+        },
+        {
+          "label": "microlite",
+          "server": "microlite",
+          "mode": null,
+          "isMarmennill": false,
+          "analysis_s": 2.654,
+          "reopen_ms": null,
+          "cold_under_200": 0,
+          "cold_total": 20,
+          "steady_under_200": 30,
+          "steady_total": 170,
+          "steady_p50": 16.68,
+          "steady_p95": 556.03,
+          "dirty_p50": 530.89,
+          "dirty_p95": 541.77,
+          "parent_mb": 112.2,
+          "peak_tree_mb": 113.0,
+          "accuracy": {
+            "definition": {
+              "hits": 14,
+              "total": 35
+            },
+            "typeDefinition": {
+              "hits": 3,
+              "total": 25
+            },
+            "hover": {
+              "hits": 11,
+              "total": 35
+            },
+            "references": {
+              "hits": 10,
+              "total": 20
+            },
+            "completion": {
+              "hits": 8,
+              "total": 25
+            },
+            "rename": {
+              "hits": 7,
+              "total": 15
+            },
+            "inlayHint": {
+              "hits": 1,
+              "total": 15
+            },
+            "dirty": {
+              "hits": 4,
+              "total": 20
+            }
+          }
+        },
+        {
+          "label": "microlite (src/db.cr)",
+          "server": "microlite",
+          "mode": "configured",
+          "isMarmennill": false,
+          "analysis_s": 2.656,
+          "reopen_ms": null,
+          "cold_under_200": 0,
+          "cold_total": 20,
+          "steady_under_200": 110,
+          "steady_total": 170,
+          "steady_p50": 0.67,
+          "steady_p95": 1.79,
+          "dirty_p50": 2.34,
+          "dirty_p95": 13.62,
+          "parent_mb": 100.9,
+          "peak_tree_mb": 101.0,
+          "accuracy": {
+            "definition": {
+              "hits": 28,
+              "total": 35
+            },
+            "typeDefinition": {
+              "hits": 18,
+              "total": 25
+            },
+            "hover": {
+              "hits": 18,
+              "total": 35
+            },
+            "references": {
+              "hits": 13,
+              "total": 20
+            },
+            "completion": {
+              "hits": 20,
+              "total": 25
+            },
+            "rename": {
+              "hits": 10,
+              "total": 15
+            },
+            "inlayHint": {
+              "hits": 3,
+              "total": 15
+            },
+            "dirty": {
+              "hits": 12,
+              "total": 20
+            }
+          }
+        },
+        {
+          "label": "crystalline",
+          "server": "crystalline",
+          "mode": null,
+          "isMarmennill": false,
+          "analysis_s": null,
+          "reopen_ms": null,
+          "cold_under_200": 4,
+          "cold_total": 20,
+          "steady_under_200": 29,
+          "steady_total": 170,
+          "steady_p50": 0.48,
+          "steady_p95": 0.86,
+          "dirty_p50": 4.74,
+          "dirty_p95": 185.72,
+          "parent_mb": 291.5,
+          "peak_tree_mb": 300.2,
+          "accuracy": {
+            "definition": {
+              "hits": 9,
+              "total": 35
+            },
+            "hover": {
+              "hits": 8,
+              "total": 35
+            },
+            "completion": {
+              "hits": 12,
+              "total": 25
+            },
+            "dirty": {
+              "hits": 8,
+              "total": 20
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "crossLanguage": [
+    {
+      "id": "crystal",
+      "language": "Crystal",
+      "server": "marmennill",
+      "fullServer": "marmennill",
+      "project": "lavinmq",
+      "isMarmennill": true,
+      "nonblank_loc": 33363,
+      "total_loc": 37245,
+      "cold_first_ms": 402.29,
+      "cold_analysis_s": 21.192,
+      "warm_first_ms": 236.76,
+      "warm_ready_ms": 173.58,
+      "steady_p50": 17.0,
+      "steady_p95": 57.68,
+      "dirty_p50": 75.21,
+      "dirty_p95": 101.58,
+      "parent_mb": 364.6,
+      "peak_tree_mb": 1956.9,
+      "hits": 30,
+      "total_checks": 30,
+      "tree_mb": 364.6,
+      "projectLabel": "lavinmq"
+    },
+    {
+      "id": "crystal_marmennill",
+      "language": "Crystal",
+      "server": "marmennill",
+      "fullServer": "marmennill",
+      "project": "marmennill",
+      "isMarmennill": true,
+      "nonblank_loc": 32431,
+      "total_loc": 35744,
+      "cold_first_ms": 617.46,
+      "cold_analysis_s": 28.058,
+      "warm_first_ms": 338.35,
+      "warm_ready_ms": 237.77,
+      "steady_p50": 24.99,
+      "steady_p95": 92.41,
+      "dirty_p50": 113.39,
+      "dirty_p95": 202.88,
+      "parent_mb": 475.8,
+      "peak_tree_mb": 3308.5,
+      "hits": 30,
+      "total_checks": 30,
+      "tree_mb": 475.8,
+      "projectLabel": "self"
+    },
+    {
+      "id": "go",
+      "language": "Go",
+      "server": "gopls",
+      "fullServer": "gopls",
+      "project": "coredns",
+      "isMarmennill": false,
+      "nonblank_loc": 38461,
+      "total_loc": 44162,
+      "cold_first_ms": 7718.85,
+      "cold_analysis_s": 12.45,
+      "warm_first_ms": 824.23,
+      "warm_ready_ms": 893.47,
+      "steady_p50": 0.39,
+      "steady_p95": 3.26,
+      "dirty_p50": 13.35,
+      "dirty_p95": 15.53,
+      "parent_mb": 3563.1,
+      "peak_tree_mb": 3593.9,
+      "hits": 30,
+      "total_checks": 30,
+      "tree_mb": 3593.9,
+      "projectLabel": "coredns"
+    },
+    {
+      "id": "rust",
+      "language": "Rust",
+      "server": "rust-analyzer",
+      "fullServer": "rust-analyzer",
+      "project": "rumqtt",
+      "isMarmennill": false,
+      "nonblank_loc": 21602,
+      "total_loc": 25097,
+      "cold_first_ms": 13514.81,
+      "cold_analysis_s": 39.461,
+      "warm_first_ms": 4309.15,
+      "warm_ready_ms": 4795.83,
+      "steady_p50": 10.34,
+      "steady_p95": 155.01,
+      "dirty_p50": 89.33,
+      "dirty_p95": 183.89,
+      "parent_mb": 1644.8,
+      "peak_tree_mb": 3713.7,
+      "hits": 30,
+      "total_checks": 30,
+      "tree_mb": 1770.7,
+      "projectLabel": "rumqtt"
+    },
+    {
+      "id": "zig",
+      "language": "Zig",
+      "server": "zls",
+      "fullServer": "zls",
+      "project": "zls",
+      "isMarmennill": false,
+      "nonblank_loc": 27469,
+      "total_loc": 31297,
+      "cold_first_ms": 15403.7,
+      "cold_analysis_s": 15.352,
+      "warm_first_ms": 170.32,
+      "warm_ready_ms": 71.5,
+      "steady_p50": 0.48,
+      "steady_p95": 5.04,
+      "dirty_p50": 15.14,
+      "dirty_p95": 27.48,
+      "parent_mb": 25.6,
+      "peak_tree_mb": 922.0,
+      "hits": 25,
+      "total_checks": 30,
+      "tree_mb": 242.1,
+      "projectLabel": "self"
+    },
+    {
+      "id": "typescript",
+      "language": "TypeScript",
+      "server": "tsserver",
+      "fullServer": "typescript-language-server",
+      "project": "hono",
+      "isMarmennill": false,
+      "nonblank_loc": 23360,
+      "total_loc": 25528,
+      "cold_first_ms": 2124.81,
+      "cold_analysis_s": 2.294,
+      "warm_first_ms": 2170.4,
+      "warm_ready_ms": 2340.44,
+      "steady_p50": 1.54,
+      "steady_p95": 43.18,
+      "dirty_p50": 16.98,
+      "dirty_p95": 21.15,
+      "parent_mb": 69.1,
+      "peak_tree_mb": 1089.1,
+      "hits": 30,
+      "total_checks": 30,
+      "tree_mb": 1089.1,
+      "projectLabel": "hono"
+    },
+    {
+      "id": "python",
+      "language": "Python",
+      "server": "pyright",
+      "fullServer": "pyright",
+      "project": "aiohttp",
+      "isMarmennill": false,
+      "nonblank_loc": 22931,
+      "total_loc": 27214,
+      "cold_first_ms": 1257.46,
+      "cold_analysis_s": 2.386,
+      "warm_first_ms": 1344.1,
+      "warm_ready_ms": 2382.1,
+      "steady_p50": 0.48,
+      "steady_p95": 34.09,
+      "dirty_p50": 56.23,
+      "dirty_p95": 77.15,
+      "parent_mb": 336.7,
+      "peak_tree_mb": 336.7,
+      "hits": 30,
+      "total_checks": 30,
+      "tree_mb": 336.7,
+      "projectLabel": "aiohttp"
+    }
+  ],
+  "cli": [
+    {
+      "project": "lavinmq",
+      "cursor": "src/lavinmq/amqp/exchange/topic.cr:130:38",
+      "cache": "warm_stale",
+      "hover_ms": 276.33,
+      "context_ms": 14104.3,
+      "ratio": 51.04
+    },
+    {
+      "project": "marmennill",
+      "cursor": "src/marmennill/lightweight/summary.cr:310:10",
+      "cache": "warm_stale",
+      "hover_ms": 359.41,
+      "context_ms": 11266.4,
+      "ratio": 31.35
+    },
+    {
+      "project": "kemal",
+      "cursor": "src/kemal/param_parser.cr:27:22",
+      "cache": "warm_stale",
+      "hover_ms": 129.16,
+      "context_ms": 1088.65,
+      "ratio": 8.43
+    },
+    {
+      "project": "crystal-db",
+      "cursor": "src/db/connection.cr:156:49",
+      "cache": "exact",
+      "hover_ms": 133.66,
+      "context_ms": null,
+      "ratio": null
+    }
+  ],
+  "capabilities": [
+    {
+      "server": "marmennill",
+      "fullServer": "marmennill",
+      "language": "Crystal",
+      "version": "0.21.0+3301877 (Crystal 1.22.3)",
+      "isMarmennill": true,
+      "providers": [
+        "codeAction",
+        "completion",
+        "definition",
+        "documentFormatting",
+        "documentHighlight",
+        "documentRangeFormatting",
+        "documentSymbol",
+        "foldingRange",
+        "hover",
+        "inlayHint",
+        "references",
+        "rename",
+        "selectionRange",
+        "semanticTokens",
+        "signatureHelp",
+        "typeDefinition",
+        "workspaceSymbol"
+      ]
+    },
+    {
+      "server": "gopls",
+      "fullServer": "gopls",
+      "language": "Go",
+      "version": "golang.org/x/tools/gopls v0.25.0",
+      "isMarmennill": false,
+      "providers": [
+        "callHierarchy",
+        "codeAction",
+        "codeLens",
+        "completion",
+        "definition",
+        "documentFormatting",
+        "documentHighlight",
+        "documentLink",
+        "documentSymbol",
+        "executeCommand",
+        "foldingRange",
+        "hover",
+        "implementation",
+        "inlayHint",
+        "references",
+        "rename",
+        "selectionRange",
+        "semanticTokens",
+        "signatureHelp",
+        "typeDefinition",
+        "typeHierarchy",
+        "workspaceSymbol"
+      ]
+    },
+    {
+      "server": "rust-analyzer",
+      "fullServer": "rust-analyzer",
+      "language": "Rust",
+      "version": "rust-analyzer 0.3.3154-standalone",
+      "isMarmennill": false,
+      "providers": [
+        "callHierarchy",
+        "codeAction",
+        "codeLens",
+        "completion",
+        "declaration",
+        "definition",
+        "diagnostic",
+        "documentFormatting",
+        "documentHighlight",
+        "documentOnTypeFormatting",
+        "documentSymbol",
+        "foldingRange",
+        "hover",
+        "implementation",
+        "inlayHint",
+        "references",
+        "rename",
+        "selectionRange",
+        "semanticTokens",
+        "signatureHelp",
+        "typeDefinition",
+        "workspaceSymbol"
+      ]
+    },
+    {
+      "server": "zls",
+      "fullServer": "zls",
+      "language": "Zig",
+      "version": "0.14.0",
+      "isMarmennill": false,
+      "providers": [
+        "codeAction",
+        "completion",
+        "declaration",
+        "definition",
+        "documentFormatting",
+        "documentHighlight",
+        "documentSymbol",
+        "foldingRange",
+        "hover",
+        "inlayHint",
+        "references",
+        "rename",
+        "selectionRange",
+        "semanticTokens",
+        "signatureHelp",
+        "typeDefinition"
+      ]
+    },
+    {
+      "server": "tsserver",
+      "fullServer": "typescript-language-server",
+      "language": "TypeScript",
+      "version": "typescript-language-server 6.1.0",
+      "isMarmennill": false,
+      "providers": [
+        "callHierarchy",
+        "codeAction",
+        "codeLens",
+        "completion",
+        "definition",
+        "documentFormatting",
+        "documentHighlight",
+        "documentRangeFormatting",
+        "documentSymbol",
+        "executeCommand",
+        "foldingRange",
+        "hover",
+        "implementation",
+        "inlayHint",
+        "references",
+        "rename",
+        "selectionRange",
+        "semanticTokens",
+        "signatureHelp",
+        "typeDefinition",
+        "workspaceSymbol"
+      ]
+    },
+    {
+      "server": "pyright",
+      "fullServer": "pyright",
+      "language": "Python",
+      "version": "pyright 1.1.414",
+      "isMarmennill": false,
+      "providers": [
+        "callHierarchy",
+        "codeAction",
+        "completion",
+        "declaration",
+        "definition",
+        "documentHighlight",
+        "documentSymbol",
+        "executeCommand",
+        "hover",
+        "references",
+        "rename",
+        "signatureHelp",
+        "typeDefinition",
+        "workspaceSymbol"
+      ]
+    }
+  ]
+}

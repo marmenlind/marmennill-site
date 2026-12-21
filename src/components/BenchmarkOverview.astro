@@ -1,0 +1,279 @@
+---
+import { benchmarks, fmtLoc, fmtMs, fmtPct, fmtRam, pct } from "../lib/benchmarks";
+
+const maxColdMs = Math.max(...benchmarks.crossLanguage.map((r) => r.cold_first_ms));
+const maxPeakMb = Math.max(...benchmarks.crossLanguage.map((r) => r.peak_tree_mb));
+
+function pickCrystalOverviewRows(project: (typeof benchmarks.crystal)[number]) {
+  const byLabel = new Map(project.sessions.map((s) => [s.label, s]));
+  const compiled = byLabel.get("marmennill (cold compile)");
+  const lightweight = byLabel.get("marmennill (lightweight)");
+  const microCfg = byLabel.get("microlite (src/db.cr)");
+  const microRaw = byLabel.get("microlite");
+  const micro = microCfg ?? microRaw;
+  const crystalline = byLabel.get("crystalline");
+
+  const rows: Array<{
+    name: string;
+    note?: string;
+    valuePct: number;
+    label: string;
+    barClass: string;
+    emphasize: boolean;
+  }> = [];
+
+  if (compiled) {
+    rows.push({
+      name: "marmennill (compiled)",
+      valuePct: pct(compiled.steady_under_200, compiled.steady_total),
+      label: fmtPct(compiled.steady_under_200, compiled.steady_total),
+      barClass: "bg-ink",
+      emphasize: true,
+    });
+  }
+  if (lightweight) {
+    rows.push({
+      name: "marmennill (AST)",
+      valuePct: pct(lightweight.steady_under_200, lightweight.steady_total),
+      label: fmtPct(lightweight.steady_under_200, lightweight.steady_total),
+      barClass: "bg-neutral-700",
+      emphasize: false,
+    });
+  }
+  if (micro) {
+    rows.push({
+      name: microCfg ? "microlite (cfg)" : "microlite",
+      note:
+        microCfg && microRaw
+          ? `${fmtPct(microRaw.steady_under_200, microRaw.steady_total)} default`
+          : undefined,
+      valuePct: pct(micro.steady_under_200, micro.steady_total),
+      label: fmtPct(micro.steady_under_200, micro.steady_total),
+      barClass: "bg-neutral-500",
+      emphasize: false,
+    });
+  }
+  if (crystalline) {
+    rows.push({
+      name: "crystalline",
+      valuePct: pct(crystalline.steady_under_200, crystalline.steady_total),
+      label: fmtPct(crystalline.steady_under_200, crystalline.steady_total),
+      barClass: "bg-neutral-400",
+      emphasize: false,
+    });
+  }
+
+  return rows;
+}
+---
+
+<div class="mx-auto max-w-6xl px-5 sm:px-8">
+  <div class="flex flex-wrap items-baseline justify-between gap-4 border-t border-neutral-200 pt-10">
+    <div class="space-y-1">
+      <h2 id="benchmarks-heading" class="type-title font-semibold text-ink">Benchmarks</h2>
+      <p class="type-meta text-neutral-600">
+        {benchmarks.meta.version} ({benchmarks.meta.date}) — {benchmarks.meta.probes_total} randomly
+        sampled compiler-verified Crystal probes (seed {benchmarks.meta.seed}), plus 6-language
+        startup and memory runs.
+      </p>
+    </div>
+    <a
+      href="/benchmarks/"
+      class="type-meta inline-flex items-center gap-1 font-medium text-ink hover:text-neutral-700"
+    >
+      <span class="underline underline-offset-4">Full benchmark report</span>
+      <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
+        arrow_forward
+      </span>
+    </a>
+  </div>
+
+  <div class="mt-8 space-y-10">
+    <div class="space-y-3">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 class="type-subsection font-semibold text-ink">
+          Crystal LSPs — Steady correct &lt; 200 ms
+        </h3>
+        <span class="type-meta text-neutral-600">170 steady queries per repo</span>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-2">
+        {
+          benchmarks.crystal.map((proj) => {
+            const rows = pickCrystalOverviewRows(proj);
+            return (
+              <div class="rounded-xs border border-neutral-300 bg-paper p-5">
+                <div class="flex items-baseline justify-between gap-2 border-b border-neutral-300 pb-2.5">
+                  <span class="type-meta font-semibold text-ink">
+                    {proj.title}{" "}
+                    <span class="font-normal text-neutral-600">({proj.loc})</span>
+                  </span>
+                  <span class="type-meta text-neutral-600">{proj.kind}</span>
+                </div>
+                <div class="mt-3.5 space-y-2">
+                  {rows.map((row) => (
+                    <div class="grid grid-cols-[minmax(0,12rem)_minmax(0,1fr)_3.5rem] items-center gap-3">
+                      <span
+                        class="type-meta truncate font-mono text-ink"
+                        title={row.note ? `${row.name} (${row.note})` : row.name}
+                      >
+                        {row.name}
+                      </span>
+                      <div class="bar-track h-2.5 w-full overflow-hidden rounded-xs">
+                        <div
+                          class={`h-full ${row.barClass}`}
+                          style={`width: ${row.valuePct.toFixed(1)}%`}
+                        />
+                      </div>
+                      <span
+                        class={
+                          row.emphasize
+                            ? "type-meta text-right font-semibold tabular-nums text-ink"
+                            : "type-meta text-right tabular-nums text-ink"
+                        }
+                      >
+                        {row.label}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })
+        }
+      </div>
+
+      <p class="type-meta text-neutral-600">
+        Wrong, empty, slow (&gt;= 200 ms), and unadvertised features all count against the
+        170-query denominator.
+      </p>
+    </div>
+
+    <div class="space-y-3">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 class="type-subsection font-semibold text-ink">
+          Cross-language — Startup &amp; memory
+        </h3>
+        <span class="type-meta text-neutral-600">6 languages, 7 repos</span>
+      </div>
+
+      <div class="grid gap-5 lg:grid-cols-2">
+        <div class="rounded-xs border border-neutral-300 bg-paper p-5">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-neutral-300 pb-2.5">
+            <h4 class="type-meta font-semibold text-ink">Cold first navigation</h4>
+            <span class="type-meta text-neutral-600">First correct jump (lower is better)</span>
+          </div>
+          <div class="mt-4 space-y-2.5">
+            {
+              benchmarks.crossLanguage.map((row) => {
+                const coldPct = Math.max(1.5, (100 * row.cold_first_ms) / maxColdMs);
+                return (
+                  <div class="space-y-1">
+                    <div class="flex items-baseline justify-between gap-3">
+                      <span
+                        class="type-meta truncate text-ink"
+                        title={`${row.fullServer} on ${row.project} (${row.language}, ${fmtLoc(row.nonblank_loc)} nonblank LOC)`}
+                      >
+                        <span class="font-mono text-ink">{row.server}</span>{" "}
+                        <span class="text-neutral-600">
+                          ({row.projectLabel}, {fmtLoc(row.nonblank_loc)})
+                        </span>
+                      </span>
+                      <span
+                        class={
+                          row.isMarmennill
+                            ? "type-meta shrink-0 font-semibold tabular-nums text-ink"
+                            : "type-meta shrink-0 tabular-nums text-ink"
+                        }
+                      >
+                        {fmtMs(row.cold_first_ms)}
+                      </span>
+                    </div>
+                    <div class="bar-track h-2 w-full overflow-hidden rounded-xs">
+                      <div
+                        class={row.isMarmennill ? "h-full bg-ink" : "h-full bg-neutral-500"}
+                        style={`width: ${coldPct.toFixed(1)}%`}
+                      />
+                    </div>
+                  </div>
+                );
+              })
+            }
+          </div>
+        </div>
+
+        <div class="rounded-xs border border-neutral-300 bg-paper p-5">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-neutral-300 pb-2.5">
+            <h4 class="type-meta font-semibold text-ink">Process-tree memory</h4>
+            <span class="type-meta text-neutral-600">Solid = steady, striped = peak</span>
+          </div>
+          <div class="mt-4 space-y-2.5">
+            {
+              benchmarks.crossLanguage.map((row) => {
+                const steadyPct = Math.max(1.5, (100 * row.tree_mb) / maxPeakMb);
+                const peakPct = Math.max(steadyPct, (100 * row.peak_tree_mb) / maxPeakMb);
+                return (
+                  <div class="space-y-1">
+                    <div class="flex items-baseline justify-between gap-3">
+                      <span
+                        class="type-meta truncate text-ink"
+                        title={`${row.fullServer} on ${row.project} (${row.language}, ${fmtLoc(row.nonblank_loc)} nonblank LOC)`}
+                      >
+                        <span class="font-mono text-ink">{row.server}</span>{" "}
+                        <span class="text-neutral-600">
+                          ({row.projectLabel}, {fmtLoc(row.nonblank_loc)})
+                        </span>
+                      </span>
+                      <span
+                        class={
+                          row.isMarmennill
+                            ? "type-meta shrink-0 font-semibold tabular-nums text-ink"
+                            : "type-meta shrink-0 tabular-nums text-ink"
+                        }
+                      >
+                        {fmtRam(row.tree_mb)} / {fmtRam(row.peak_tree_mb)}
+                      </span>
+                    </div>
+                    <div class="bar-track relative h-2 w-full overflow-hidden rounded-xs">
+                      <div
+                        class={
+                          row.isMarmennill
+                            ? "bar-peak-primary absolute inset-y-0 left-0"
+                            : "bar-peak-peer absolute inset-y-0 left-0"
+                        }
+                        style={`width: ${peakPct.toFixed(1)}%`}
+                      />
+                      <div
+                        class={
+                          row.isMarmennill
+                            ? "absolute inset-y-0 left-0 bg-ink"
+                            : "absolute inset-y-0 left-0 bg-neutral-600"
+                        }
+                        style={`width: ${steadyPct.toFixed(1)}%`}
+                      />
+                    </div>
+                  </div>
+                );
+              })
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <span class="type-meta text-neutral-600">
+          Timed requests are verified against real cross-file targets.
+        </span>
+        <a
+          href="/benchmarks/#cross-language"
+          class="type-meta inline-flex items-center gap-1 font-medium text-ink hover:text-neutral-700"
+        >
+          <span class="underline underline-offset-4">Full table</span>
+          <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
+            arrow_forward
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

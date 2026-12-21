@@ -3,103 +3,447 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import ClippingCard, { type QuoteItem } from "../components/ClippingCard.astro";
 import allQuotes from "../data/quotes.json";
 
-const quotes = allQuotes as QuoteItem[];
+const rawQuotes = allQuotes as QuoteItem[];
+
+interface SidenoteEntry {
+  number: number;
+  side: "left" | "right";
+  quoteIndex: number;
+  quote: QuoteItem;
+}
+
+// Ordered in reading sequence (1–9), alternating along the left and right margins on desktop.
+const sidenoteOrder: Array<{ side: "left" | "right"; quoteIndex: number }> = [
+  { side: "left", quoteIndex: 4 },  // 1: Crystal Forum — crystal simplicity vs Go/Java/C# IDE
+  { side: "right", quoteIndex: 1 }, // 2: HN — dependent on LSPs; fantastic work for what it is
+  { side: "left", quoteIndex: 3 },  // 3: HN — whole-program analysis, hard to cache
+  { side: "right", quoteIndex: 5 }, // 4: HN — apparently impossible due to how the language works
+  { side: "left", quoteIndex: 6 },  // 5: Reddit — syntax highlighting, no refactoring support
+  { side: "right", quoteIndex: 8 }, // 6: GitHub — using Crystal on Windows
+  { side: "left", quoteIndex: 0 },  // 7: HN — hard to jump in and adopt for bigger projects
+  { side: "right", quoteIndex: 2 }, // 8: Reddit — hesitant because LSP/tooling aren't great
+  { side: "left", quoteIndex: 7 },  // 9: Reddit — lack of IDE; prefer languages AI is fluent in
+];
+
+const sidenotes: SidenoteEntry[] = sidenoteOrder.map((entry, idx) => ({
+  number: idx + 1,
+  side: entry.side,
+  quoteIndex: entry.quoteIndex,
+  quote: rawQuotes[entry.quoteIndex],
+}));
+
+const leftNotes = sidenotes.filter((n) => n.side === "left");
+const rightNotes = sidenotes.filter((n) => n.side === "right");
 ---
 
 <SiteLayout
-  title="Why Marmennill Exists"
-  description="Why I built Marmennill, thanking the Crystal tooling maintainers who came before it, and the recurring community requests behind it."
+  title="Why I Built Marmennill"
+  description="How trying to read LavinMQ without an LSP turned into Marmennill, thanking Crystalline and prior Crystal tooling maintainers, and why an LSP still matters."
   currentPath="/why/"
 >
-  <section class="mx-auto max-w-6xl px-5 pt-12 pb-14 sm:px-8 sm:pt-16">
-    <article class="max-w-3xl space-y-5">
-      <h1 class="type-page font-semibold tracking-tight text-ink">
-        Why I built Marmennill.
-      </h1>
-
-      <!--
-        TODO (your personal essay):
-        1. Why you started working on a Crystal LSP (the trade-off you ran into on real projects like LavinMQ).
-        2. Direct shout-out and thanks to elbywan (Crystalline), Scry, and everyone else who has worked on Crystal tooling.
-           Make it clear Marmennill started from Crystalline and this page is not a dunk on earlier projects.
-        3. The core idea in plain English (short-lived --analyze worker + disk snapshot + lightweight fallback)
-           and who you hope it helps (both newcomers trying Crystal and experienced devs on larger repos).
-        4. Brief honesty about what it is today (early 0.x, personal project, sharp edges still expected).
-        Reference: docs/writing-reference/MITCHELL_HASHIMOTO.md in the marmennill repo.
-      -->
-      <div class="space-y-4 rounded-xs border border-dashed border-neutral-300 bg-clipping p-6 text-neutral-700">
-        <p class="type-intro text-ink">
-          [Draft placeholder — personal essay goes here.]
-        </p>
-        <p class="type-body">
-          Open <code>src/pages/why.astro</code> to write your intro: the motivation behind
-          Marmennill, credit and thanks to elbywan (Crystalline), Scry, and Crystal tooling
-          contributors, and what you hope this helps with.
-        </p>
-      </div>
-    </article>
-  </section>
-
-  <section
-    aria-labelledby="clippings-heading"
-    class="analog-surface border-y border-neutral-300 py-14 sm:py-20"
-  >
-    <div class="mx-auto max-w-6xl px-5 sm:px-8">
-      <div class="max-w-2xl space-y-2">
-        <!-- TODO: tweak heading/subtitle to match your voice -->
-        <h2 id="clippings-heading" class="type-intro font-semibold text-ink">
-          What people kept asking for
-        </h2>
-        <p class="type-body text-neutral-700">
-          A small sample of public comments from Crystal forums, GitHub, Reddit, and Hacker News
-          (2020–2026) describing the same gaps and trade-offs.
-        </p>
-      </div>
-
-      <div class="mt-10 columns-1 gap-6 md:columns-2 lg:columns-3">
+  <section class="mx-auto max-w-7xl px-5 pt-12 pb-16 sm:px-8 sm:pt-16">
+    <div
+      id="sidenote-layout"
+      class="mx-auto grid max-w-2xl grid-cols-1 items-start gap-y-8 xl:max-w-none xl:grid-cols-[15.5rem_minmax(0,39rem)_15.5rem] xl:justify-center xl:gap-x-8"
+    >
+      <aside aria-label="Margin clippings (left)" class="hidden pt-2 xl:block" data-sidenote-column="left">
         {
-          quotes.map((quote, idx) => (
-            <div class="mb-6 break-inside-avoid px-1 pt-3">
-              <ClippingCard quote={quote} index={idx} />
+          leftNotes.map((note) => (
+            <div data-sidenote-slot={String(note.number)} class="px-1 pt-2">
+              <ClippingCard
+                quote={note.quote}
+                index={note.quoteIndex}
+                number={note.number}
+                compact={true}
+                sidenoteId={`sidenote-${note.number}`}
+              />
             </div>
           ))
         }
-      </div>
+      </aside>
+
+      <article class="space-y-6">
+        <header class="space-y-3">
+          <h1 class="type-page font-semibold tracking-tight text-ink">
+            Why I built Marmennill.
+          </h1>
+          <p class="type-meta text-neutral-600 xl:hidden">
+            Numbered markers open public Crystal community comments from 2020–2026.
+          </p>
+        </header>
+
+        <div class="space-y-5 text-ink">
+          <p class="type-body">
+            First of all, I want to thank Julien Elbaz (elbywan) for{" "}
+            <a
+              href="https://github.com/elbywan/crystalline"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-baseline gap-0.5 text-ink hover:text-neutral-700"
+            >
+              <span class="underline underline-offset-4">Crystalline</span>
+              <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
+                open_in_new
+              </span>
+              <span class="sr-only"> (opens in new tab)</span>
+            </a>{" "}
+            and all the other tooling maintainers for the previous work they’ve done.
+          </p>
+
+          <p class="type-body">
+            Seems incidental now, but not too long ago I found myself trying to learn the{" "}
+            <a
+              href="https://github.com/cloudamqp/lavinmq"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-baseline gap-0.5 text-ink hover:text-neutral-700"
+            >
+              <span class="underline underline-offset-4">LavinMQ</span>
+              <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
+                open_in_new
+              </span>
+              <span class="sr-only"> (opens in new tab)</span>
+            </a>{" "}
+            codebase in an attempt to land a few PRs while also making an honest attempt to better
+            myself at programming in Crystal without the need for LLMs. Up until this point I had
+            only used Crystal for very small tutorial-sized examples and had not yet experienced
+            what it was like to use it in large codebases. I also come from the world of Java where
+            everything, in comparison, is extremely explicit and verbose. This is also something I
+            personally <em>enjoy</em>, so adjusting to the simplicity and conciseness of Crystal
+            has been quite a{" "}
+            <span class="whitespace-nowrap">challenge.<button
+              type="button"
+              class="sidenote-ref"
+              data-sidenote-ref="1"
+              aria-controls="sidenote-1"
+              aria-label="Show clipping 1 (2022, Crystal Forum)"
+            >1</button></span>{" "}
+            The Crystal extension I tried didn’t help much either — go-to-definition usually stalled
+            and types stayed{" "}
+            <span class="whitespace-nowrap">invisible.<button
+              type="button"
+              class="sidenote-ref"
+              data-sidenote-ref="2"
+              aria-controls="sidenote-2"
+              aria-label="Show clipping 2 (2025, Hacker News)"
+            >2</button></span>
+          </p>
+
+          <p class="type-body">
+            I then started to investigate why the state of tooling was like this and often ran into
+            statements like{" "}
+            <button
+              type="button"
+              class="sidenote-ref sidenote-ref--inline"
+              data-sidenote-ref="3"
+              aria-controls="sidenote-3"
+              aria-label="Show clipping 3 (2022, Hacker News)"
+            >3</button>{" "}
+            and{" "}
+            <span class="whitespace-nowrap"><button
+              type="button"
+              class="sidenote-ref sidenote-ref--inline"
+              data-sidenote-ref="4"
+              aria-controls="sidenote-4"
+              aria-label="Show clipping 4 (2022, Hacker News)"
+            >4</button>,</span>{" "}
+            which made me wonder if it really was impossible or if it was due to a lack of
+            engineering hours and investment that up until this point had been mostly carried by a
+            handful of developers. The question of “If coding agents are porting compilers and
+            tackling hard math problems, surely something could be done for this?” eventually
+            crossed my mind. Since I had some leftover compute wasting away, I set out to find the
+            answer for myself.
+          </p>
+
+          <p class="type-body">
+            Fortunately, problems like these are straightforward to verify with the use of the
+            compiler as an oracle, and as long as you provide a structure for agents to iterate on
+            a solution with architectural guidance from a human in the loop, you could practically
+            go on forever.
+          </p>
+
+          <p class="type-body">
+            The result of this process is Marmennill. It’s an LSP that performs full semantic
+            analysis with high accuracy while remaining fast with low steady-state memory. It
+            inherits the lightweight AST index and compiler duo from Crystalline but decouples the
+            compiler by making it a disposable process and saves the project cache to disk. The
+            result of this is that after the compiler subprocess exits, it returns its memory to the
+            OS, and because the snapshot is saved to disk, you can reopen a repo and receive
+            compiler-verified answers almost immediately. The lightweight engine inherited from
+            Crystalline has also been extended to be very accurate (~94% go-to-definition on
+            LavinMQ) without the need for compilation. It also handles inferred call chains, macros,
+            and targetless libraries with no entrypoint, reaching 94% go-to-definition and 96% type
+            definition on <code class="inline-code">crystal-db</code> without compiling. Beyond
+            navigation, it adds cross-file references, inlay hints, go-to-implementation, and
+            multi-file{" "}
+            <span class="whitespace-nowrap">rename<button
+              type="button"
+              class="sidenote-ref"
+              data-sidenote-ref="5"
+              aria-controls="sidenote-5"
+              aria-label="Show clipping 5 (2024, Reddit)"
+            >5</button>,</span>{" "}
+            and ships natively on Windows alongside Linux and{" "}
+            <span class="whitespace-nowrap">macOS.<button
+              type="button"
+              class="sidenote-ref"
+              data-sidenote-ref="6"
+              aria-controls="sidenote-6"
+              aria-label="Show clipping 6 (2020, GitHub)"
+            >6</button></span>
+          </p>
+
+          <p class="type-body">
+            Besides my own need for it, I noticed the lack of a good LSP is something that
+            constantly appears in discussions about the{" "}
+            <span class="whitespace-nowrap">language.<button
+              type="button"
+              class="sidenote-ref"
+              data-sidenote-ref="7"
+              aria-controls="sidenote-7"
+              aria-label="Show clipping 7 (2024, Hacker News)"
+            >7</button><button
+              type="button"
+              class="sidenote-ref"
+              data-sidenote-ref="8"
+              aria-controls="sidenote-8"
+              aria-label="Show clipping 8 (2026, Reddit)"
+            >8</button></span>{" "}
+            My goal here isn’t to be some savior of the community, but I do sincerely hope at least
+            someone finds use of this and has a better experience with Crystal.
+          </p>
+
+          <h2 class="type-intro pt-4 font-semibold tracking-tight text-ink">
+            Why build a Crystal language server now when we have AI?
+          </h2>
+
+          <p class="type-body">
+            Fair question. It is almost 2027 with agents solving the Riemann Hypothesis with just
+            ripgrep, and I’m unsure if it would help agents even with an MCP or{" "}
+            <span class="whitespace-nowrap">CLI.<button
+              type="button"
+              class="sidenote-ref"
+              data-sidenote-ref="9"
+              aria-controls="sidenote-9"
+              aria-label="Show clipping 9 (2025, Reddit)"
+            >9</button></span>{" "}
+            Personally, I’m still interested in being able to read and navigate code inside an IDE
+            without friction. With the nature of Crystal’s whole-program type inference, it might be
+            the case that an LSP helps agents more than it would in, let’s say, Java, but I can’t
+            give you an objective and satisfying answer to that (yet).
+          </p>
+        </div>
+
+        <footer class="flex flex-wrap items-center gap-6 border-t border-neutral-200 pt-8">
+          <a
+            href="https://github.com/marmenlind/marmennill/blob/main/docs/ARCHITECTURE.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="type-meta inline-flex items-center gap-1 font-medium text-ink hover:text-neutral-700"
+          >
+            <span class="underline underline-offset-4">How it works (architecture)</span>
+            <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
+              open_in_new
+            </span>
+            <span class="sr-only"> (opens in new tab)</span>
+          </a>
+          <a
+            href="/benchmarks/"
+            class="type-meta inline-flex items-center gap-1 font-medium text-ink hover:text-neutral-700"
+          >
+            <span class="underline underline-offset-4">Benchmarks</span>
+            <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
+              arrow_forward
+            </span>
+          </a>
+          <a
+            href="/"
+            class="type-meta inline-flex items-center gap-1 font-medium text-neutral-700 underline underline-offset-4 hover:text-ink"
+          >
+            <span>Back to overview</span>
+          </a>
+        </footer>
+      </article>
+
+      <aside aria-label="Margin clippings (right)" class="hidden pt-2 xl:block" data-sidenote-column="right">
+        {
+          rightNotes.map((note) => (
+            <div data-sidenote-slot={String(note.number)} class="px-1 pt-2">
+              <ClippingCard
+                quote={note.quote}
+                index={note.quoteIndex}
+                number={note.number}
+                compact={true}
+                sidenoteId={`sidenote-${note.number}`}
+              />
+            </div>
+          ))
+        }
+      </aside>
     </div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-5 py-12 sm:px-8">
-    <div class="flex flex-wrap items-center gap-6">
-      <a
-        href="https://github.com/marmenlind/marmennill/blob/main/docs/ARCHITECTURE.md"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="type-meta inline-flex items-center gap-1 font-medium text-ink hover:text-neutral-700"
-      >
-        <span class="underline underline-offset-4">How it works (architecture)</span>
-        <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
-          open_in_new
-        </span>
-        <span class="sr-only"> (opens in new tab)</span>
-      </a>
-      <a
-        href="https://github.com/marmenlind/marmennill/blob/main/benchmarks/RESULTS.md"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="type-meta inline-flex items-center gap-1 font-medium text-ink hover:text-neutral-700"
-      >
-        <span class="underline underline-offset-4">760-probe benchmark report</span>
-        <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
-          open_in_new
-        </span>
-        <span class="sr-only"> (opens in new tab)</span>
-      </a>
-      <a
-        href="/"
-        class="type-meta inline-flex items-center gap-1 font-medium text-neutral-700 underline underline-offset-4 hover:text-ink"
-      >
-        <span>Back to overview</span>
-      </a>
+  <dialog id="sidenote-dialog" class="sidenote-dialog" aria-label="Community clipping">
+    <div class="space-y-3">
+      <div id="sidenote-dialog-body"></div>
+      <div class="flex items-center justify-between gap-2 rounded-xs border border-neutral-300 bg-white px-3 py-2">
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="sidenote-prev"
+            class="type-meta inline-flex cursor-pointer items-center gap-1 rounded-xs border border-neutral-300 bg-white px-2.5 py-1 text-ink hover:border-ink"
+            aria-label="Previous clipping"
+          >
+            <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
+              arrow_back
+            </span>
+            <span>Prev</span>
+          </button>
+          <button
+            type="button"
+            id="sidenote-next"
+            class="type-meta inline-flex cursor-pointer items-center gap-1 rounded-xs border border-neutral-300 bg-white px-2.5 py-1 text-ink hover:border-ink"
+            aria-label="Next clipping"
+          >
+            <span>Next</span>
+            <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
+              arrow_forward
+            </span>
+          </button>
+        </div>
+        <button
+          type="button"
+          id="sidenote-close"
+          class="type-meta cursor-pointer rounded-xs border border-ink bg-ink px-3 py-1 font-medium text-white hover:bg-neutral-800"
+        >
+          Close
+        </button>
+      </div>
     </div>
-  </section>
+  </dialog>
+
+  <script>
+    const layout = document.getElementById("sidenote-layout");
+    const dialog = document.getElementById("sidenote-dialog") as HTMLDialogElement | null;
+    const dialogBody = document.getElementById("sidenote-dialog-body");
+    const prevBtn = document.getElementById("sidenote-prev") as HTMLButtonElement | null;
+    const nextBtn = document.getElementById("sidenote-next") as HTMLButtonElement | null;
+    const closeBtn = document.getElementById("sidenote-close") as HTMLButtonElement | null;
+    const desktopMedia = window.matchMedia("(min-width: 80rem)");
+
+    const refs = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-sidenote-ref]"));
+    const cards = new Map<string, HTMLElement>();
+    document.querySelectorAll<HTMLElement>("[data-sidenote-card]").forEach((el) => {
+      const id = el.dataset.sidenoteCard;
+      if (id) cards.set(id, el);
+    });
+
+    const totalNotes = cards.size;
+    let activeModalId = 1;
+    let clearTimer: number | undefined;
+
+    function setActivePair(id: string | null) {
+      refs.forEach((btn) => btn.classList.toggle("is-active", id !== null && btn.dataset.sidenoteRef === id));
+      cards.forEach((card, key) => card.classList.toggle("is-active", id !== null && key === id));
+    }
+
+    function positionMarginNotes() {
+      if (!layout) return;
+      const columns = layout.querySelectorAll<HTMLElement>("[data-sidenote-column]");
+      if (!desktopMedia.matches) {
+        columns.forEach((col) => {
+          col.querySelectorAll<HTMLElement>("[data-sidenote-slot]").forEach((slot) => {
+            slot.style.marginTop = "";
+          });
+        });
+        return;
+      }
+
+      const layoutTop = layout.getBoundingClientRect().top;
+      const minGap = 16;
+
+      columns.forEach((col) => {
+        const slots = Array.from(col.querySelectorAll<HTMLElement>("[data-sidenote-slot]"));
+        slots.forEach((slot) => {
+          slot.style.marginTop = "0px";
+        });
+
+        let cursorY = 0;
+        slots.forEach((slot, idx) => {
+          const id = slot.dataset.sidenoteSlot;
+          const ref = refs.find((r) => r.dataset.sidenoteRef === id);
+          const slotHeight = slot.getBoundingClientRect().height;
+          const desiredTop = ref
+            ? Math.max(0, ref.getBoundingClientRect().top - layoutTop - slotHeight * 0.45)
+            : cursorY;
+          const minTop = idx === 0 ? 0 : cursorY + minGap;
+          const actualTop = Math.max(desiredTop, minTop);
+          const margin = idx === 0 ? actualTop : actualTop - cursorY;
+          slot.style.marginTop = `${Math.round(margin)}px`;
+          cursorY = actualTop + slotHeight;
+        });
+      });
+    }
+
+    function openModal(idNum: number) {
+      if (!dialog || !dialogBody) return;
+      const clamped = ((idNum - 1 + totalNotes) % totalNotes) + 1;
+      activeModalId = clamped;
+      const source = cards.get(String(clamped));
+      if (!source) return;
+      const clone = source.cloneNode(true) as HTMLElement;
+      clone.removeAttribute("id");
+      clone.classList.remove("is-active");
+      dialogBody.replaceChildren(clone);
+      if (!dialog.open) dialog.showModal();
+    }
+
+    refs.forEach((btn) => {
+      const id = btn.dataset.sidenoteRef;
+      if (!id) return;
+
+      btn.addEventListener("mouseenter", () => {
+        if (desktopMedia.matches) setActivePair(id);
+      });
+      btn.addEventListener("mouseleave", () => {
+        if (desktopMedia.matches) setActivePair(null);
+      });
+      btn.addEventListener("click", () => {
+        if (desktopMedia.matches) {
+          const card = cards.get(id);
+          if (card) {
+            setActivePair(id);
+            card.scrollIntoView({ behavior: "smooth", block: "center" });
+            window.clearTimeout(clearTimer);
+            clearTimer = window.setTimeout(() => setActivePair(null), 1800);
+          }
+        } else {
+          openModal(Number(id));
+        }
+      });
+    });
+
+    cards.forEach((card, id) => {
+      card.addEventListener("mouseenter", () => {
+        if (desktopMedia.matches) setActivePair(id);
+      });
+      card.addEventListener("mouseleave", () => {
+        if (desktopMedia.matches) setActivePair(null);
+      });
+    });
+
+    prevBtn?.addEventListener("click", () => openModal(activeModalId - 1));
+    nextBtn?.addEventListener("click", () => openModal(activeModalId + 1));
+    closeBtn?.addEventListener("click", () => dialog?.close());
+    dialog?.addEventListener("click", (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+
+    window.addEventListener("load", positionMarginNotes);
+    window.addEventListener("resize", positionMarginNotes);
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(positionMarginNotes);
+    }
+    positionMarginNotes();
+  </script>
 </SiteLayout>

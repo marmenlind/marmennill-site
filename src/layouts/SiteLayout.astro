@@ -47,8 +47,8 @@ const navLinks = [
     <meta name="author" content="Olle Marmenlind" />
     <meta name="theme-color" content="#ffffff" />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
-    <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.svg?v=2" sizes="any" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Marmennill" />
@@ -140,8 +140,16 @@ const navLinks = [
 
     <footer class="border-t border-neutral-300 bg-white">
       <div class="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <p class="type-meta text-neutral-600">
-          Marmennill — Crystal language server, MCP server, and CLI query tool. MIT License.
+        <p class="type-meta flex items-center gap-2 text-neutral-600">
+          <img
+            src="/assets/img/mark.svg"
+            alt=""
+            aria-hidden="true"
+            width="20"
+            height="20"
+            class="h-5 w-5 shrink-0"
+          />
+          <span>Marmennill — Crystal language server, MCP server, and CLI query tool. MIT License.</span>
         </p>
         <div class="flex flex-wrap items-center gap-5">
           <a href="/why/" class="type-meta text-neutral-700 hover:text-ink hover:underline underline-offset-4">
