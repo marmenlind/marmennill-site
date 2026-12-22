@@ -87,6 +87,9 @@ const tableMinW = columns.length >= 6 ? "min-w-[58rem]" : "min-w-[48rem]";
                 class={`type-meta px-2 py-2.5 text-center font-normal whitespace-nowrap text-ink ${col.isMarmennill ? "bg-paper" : ""} ${col.groupStart ? "border-l-2 border-neutral-300" : ""}`}
               >
                 <span class="block font-mono text-ink">{col.title}</span>
+                {col.version && (
+                  <span class="block font-mono text-neutral-600">{col.version}</span>
+                )}
                 <span class="block text-neutral-600">{col.modeLabel}</span>
               </th>
             ))

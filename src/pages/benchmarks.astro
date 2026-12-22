@@ -10,6 +10,7 @@ import {
   buildConfigFlagGroups,
   buildCrystalColumns,
   cellHighlight,
+  crystalServerVersion,
   fmtLoc,
   fmtMs,
   fmtPct,
@@ -18,6 +19,7 @@ import {
   formatCliCacheNote,
   pct,
   resolveCrystalSession,
+  serverWithVersion,
   shortFailure,
   type CrystalSession,
 } from "../lib/benchmarks";
@@ -26,7 +28,6 @@ const crystalColumns = buildCrystalColumns(benchmarks.crystal);
 const cacheReopenGroups = buildCacheReopenGroups(benchmarks.crystal);
 const configFlagGroups = buildConfigFlagGroups(benchmarks.crystal);
 const maxCliMs = Math.max(...benchmarks.cli.map((r) => r.context_ms ?? r.hover_ms), 1);
-const crystalCapsComplete = benchmarks.crystalCapabilities.every((s) => s.complete);
 
 const xlang = benchmarks.crossLanguage;
 const maxXlangCold = Math.max(...xlang.map((r) => r.cold_first_ms));
@@ -187,7 +188,7 @@ const pageDescription = `Compiler-verified ${benchmarks.meta.probes_total.toLoca
         <div class="flex flex-wrap items-center gap-4">
           <span class="type-meta inline-flex items-center gap-1.5 text-neutral-700">
             <span class="inline-block h-3.5 w-3.5 rounded-xs border border-neutral-400 bg-mark" aria-hidden="true"></span>
-            Marmennill best
+            Marmennill {benchmarks.meta.version} best
           </span>
           <span class="type-meta inline-flex items-center gap-1.5 text-neutral-700">
             <span class="inline-block h-3.5 w-3.5 rounded-xs border border-neutral-400 bg-neutral-200" aria-hidden="true"></span>
@@ -334,7 +335,7 @@ const pageDescription = `Compiler-verified ${benchmarks.meta.probes_total.toLoca
           <div class="rounded-xs border border-neutral-300 bg-paper p-5">
             <div class="space-y-0.5 border-b border-neutral-300 pb-2.5">
               <h3 class="type-meta font-semibold text-ink">
-                First open vs. cached reopen (Marmennill)
+                First open vs. cached reopen (Marmennill {benchmarks.meta.version})
               </h3>
               <p class="type-meta text-neutral-600">
                 Empty cache vs. reopening with a saved disk snapshot.
@@ -389,7 +390,8 @@ const pageDescription = `Compiler-verified ${benchmarks.meta.probes_total.toLoca
                 Library configs and optional flags
               </h3>
               <p class="type-meta text-neutral-600">
-                Setting an entry point in libraries with no shard.yml target, or enabling Microlite’s --macros flag.
+                Setting an entry point in libraries with no shard.yml target, or enabling Microlite{" "}
+                {crystalServerVersion("microlite")}’s --macros flag.
               </p>
             </div>
             <div class="mt-4 divide-y divide-neutral-200">
@@ -558,7 +560,7 @@ const pageDescription = `Compiler-verified ${benchmarks.meta.probes_total.toLoca
                         fail
                           ? `${col.shortLabel} (${fail})`
                           : session.mode === "configured"
-                            ? `${col.title} (${session.label.match(/\(([^)]+)\)/)?.[1] ?? "cfg"})`
+                            ? `${serverWithVersion(col.title, col.version)} (${session.label.match(/\(([^)]+)\)/)?.[1] ?? "cfg"})`
                             : col.shortLabel;
                       return (
                         <div class="space-y-1">
@@ -838,8 +840,8 @@ const pageDescription = `Compiler-verified ${benchmarks.meta.probes_total.toLoca
                 return (
                   <div class="space-y-1">
                     <div class="flex items-baseline justify-between gap-3">
-                      <span class="type-meta truncate text-ink" title={`${row.fullServer} on ${row.repo} (${row.language}, ${fmtLoc(row.nonblank_loc)} nonblank LOC)`}>
-                        <span class="font-mono">{row.server}</span>{" "}
+                      <span class="type-meta truncate text-ink" title={`${row.fullServer} ${row.fullVersion} on ${row.repo} (${row.language}, ${fmtLoc(row.nonblank_loc)} nonblank LOC)`}>
+                        <span class="font-mono">{serverWithVersion(row.server, row.version)}</span>{" "}
                         <span class="text-neutral-600">({row.projectLabel}, {fmtLoc(row.nonblank_loc)})</span>
                       </span>
                       <span
@@ -878,8 +880,8 @@ const pageDescription = `Compiler-verified ${benchmarks.meta.probes_total.toLoca
                 return (
                   <div class="space-y-1">
                     <div class="flex items-baseline justify-between gap-3">
-                      <span class="type-meta truncate text-ink" title={`${row.fullServer} on ${row.repo} (${row.language}, ${fmtLoc(row.nonblank_loc)} nonblank LOC)`}>
-                        <span class="font-mono">{row.server}</span>{" "}
+                      <span class="type-meta truncate text-ink" title={`${row.fullServer} ${row.fullVersion} on ${row.repo} (${row.language}, ${fmtLoc(row.nonblank_loc)} nonblank LOC)`}>
+                        <span class="font-mono">{serverWithVersion(row.server, row.version)}</span>{" "}
                         <span class="text-neutral-600">({row.projectLabel}, {fmtLoc(row.nonblank_loc)})</span>
                       </span>
                       <span
@@ -939,8 +941,8 @@ const pageDescription = `Compiler-verified ${benchmarks.meta.probes_total.toLoca
             {
               xlang.map((row) => (
                 <tr>
-                  <td class="type-meta px-2.5 py-2 whitespace-nowrap text-ink" title={`${row.fullServer} on ${row.repo}@${row.sha} (${row.language}, ${fmtLoc(row.nonblank_loc)} nonblank LOC)`}>
-                    <span class="font-mono">{row.server}</span>{" "}
+                  <td class="type-meta px-2.5 py-2 whitespace-nowrap text-ink" title={`${row.fullServer} ${row.fullVersion} on ${row.repo}@${row.sha} (${row.language}, ${fmtLoc(row.nonblank_loc)} nonblank LOC)`}>
+                    <span class="font-mono">{serverWithVersion(row.server, row.version)}</span>{" "}
                     <span class="text-neutral-600">({row.projectLabel}, {fmtLoc(row.nonblank_loc)})</span>
                   </td>
                   <td class={`type-meta px-2.5 py-2 text-right tabular-nums whitespace-nowrap text-neutral-800 ${cellHighlight(row.cold_first_ms, xlangBest.coldFirst, row.isMarmennill)}`}>
@@ -989,7 +991,7 @@ const pageDescription = `Compiler-verified ${benchmarks.meta.probes_total.toLoca
         <CapabilityMatrix
           id="capabilities"
           heading="Self advertised LSP capabilities"
-          subtitle={`Providers advertised during initialization in the ${benchmarks.meta.version} cross-language run.`}
+          subtitle={`Providers advertised during initialization in the Marmennill ${benchmarks.meta.version} cross-language run.`}
           footnote="All six servers also push diagnostics automatically."
           servers={benchmarks.capabilities}
           showLanguage={true}
@@ -1003,8 +1005,8 @@ const pageDescription = `Compiler-verified ${benchmarks.meta.probes_total.toLoca
         <h2 class="type-title font-semibold text-ink">One-shot CLI</h2>
         <p class="type-meta text-neutral-600">
           Single CLI query after opening the repo once:{" "}
-          <code class="inline-code">marmennill query hover</code> against stock{" "}
-          <code class="inline-code">crystal tool context</code> (lower is better).
+          <code class="inline-code">marmennill {benchmarks.meta.version} query hover</code> against stock{" "}
+          <code class="inline-code">crystal {benchmarks.meta.crystal} tool context</code> (lower is better).
         </p>
       </div>
 
@@ -1027,8 +1029,8 @@ const pageDescription = `Compiler-verified ${benchmarks.meta.probes_total.toLoca
                   )}
                 </div>
                 <div class="mt-3.5 space-y-2">
-                  <div class="grid grid-cols-[10.5rem_minmax(0,1fr)_4.5rem] items-center gap-3">
-                    <span class="type-meta truncate font-mono text-ink">marmennill query</span>
+                  <div class="grid grid-cols-[12.5rem_minmax(0,1fr)_4.5rem] items-center gap-3">
+                    <span class="type-meta truncate font-mono text-ink">{serverWithVersion("marmennill")} query</span>
                     <div class="bar-track h-2.5 w-full overflow-hidden rounded-xs">
                       <div class="h-full bg-ink" style={`width: ${hoverW.toFixed(1)}%`} />
                     </div>
@@ -1036,8 +1038,8 @@ const pageDescription = `Compiler-verified ${benchmarks.meta.probes_total.toLoca
                       {fmtMs(row.hover_ms)}
                     </span>
                   </div>
-                  <div class="grid grid-cols-[10.5rem_minmax(0,1fr)_4.5rem] items-center gap-3">
-                    <span class="type-meta truncate font-mono text-neutral-700">crystal tool context</span>
+                  <div class="grid grid-cols-[12.5rem_minmax(0,1fr)_4.5rem] items-center gap-3">
+                    <span class="type-meta truncate font-mono text-neutral-700">crystal {benchmarks.meta.crystal} context</span>
                     <div class="bar-track h-2.5 w-full overflow-hidden rounded-xs">
                       <div class="h-full bg-neutral-400" style={`width: ${ctxW.toFixed(1)}%`} />
                     </div>

@@ -24,6 +24,7 @@
         {
           "label": "marmennill (lightweight)",
           "server": "marmennill",
+          "version": "0.21.0",
           "mode": "lightweight",
           "isMarmennill": true,
           "failure": null,
@@ -158,6 +159,7 @@
         {
           "label": "marmennill (cold compile)",
           "server": "marmennill",
+          "version": "0.21.0",
           "mode": "cold_compile",
           "isMarmennill": true,
           "failure": null,
@@ -297,6 +299,7 @@
         {
           "label": "marmennill (disk cache)",
           "server": "marmennill",
+          "version": "0.21.0",
           "mode": "disk_cache",
           "isMarmennill": true,
           "failure": null,
@@ -436,6 +439,7 @@
         {
           "label": "microlite",
           "server": "microlite",
+          "version": "0.44.1",
           "mode": null,
           "isMarmennill": false,
           "failure": null,
@@ -563,6 +567,7 @@
         {
           "label": "microlite (--macros)",
           "server": "microlite",
+          "version": "0.44.1",
           "mode": "macros",
           "isMarmennill": false,
           "failure": null,
@@ -690,6 +695,7 @@
         {
           "label": "clear-ls (cold)",
           "server": "clear-ls",
+          "version": "0.28.0",
           "mode": null,
           "isMarmennill": false,
           "failure": null,
@@ -829,6 +835,7 @@
         {
           "label": "clear-ls (disk cache)",
           "server": "clear-ls",
+          "version": "0.28.0",
           "mode": "disk_cache",
           "isMarmennill": false,
           "failure": null,
@@ -968,6 +975,7 @@
         {
           "label": "clear-ls (no compiler)",
           "server": "clear-ls",
+          "version": "0.28.0",
           "mode": "no_compiler",
           "isMarmennill": false,
           "failure": null,
@@ -1107,6 +1115,7 @@
         {
           "label": "crystalline",
           "server": "crystalline",
+          "version": "0.20.0",
           "mode": null,
           "isMarmennill": false,
           "failure": null,
@@ -1229,6 +1238,7 @@
         {
           "label": "marmennill (lightweight)",
           "server": "marmennill",
+          "version": "0.21.0",
           "mode": "lightweight",
           "isMarmennill": true,
           "failure": null,
@@ -1363,6 +1373,7 @@
         {
           "label": "marmennill (cold compile)",
           "server": "marmennill",
+          "version": "0.21.0",
           "mode": "cold_compile",
           "isMarmennill": true,
           "failure": null,
@@ -1502,6 +1513,7 @@
         {
           "label": "marmennill (disk cache)",
           "server": "marmennill",
+          "version": "0.21.0",
           "mode": "disk_cache",
           "isMarmennill": true,
           "failure": null,
@@ -1641,6 +1653,7 @@
         {
           "label": "microlite",
           "server": "microlite",
+          "version": "0.44.1",
           "mode": null,
           "isMarmennill": false,
           "failure": null,
@@ -1768,6 +1781,7 @@
         {
           "label": "microlite (--macros)",
           "server": "microlite",
+          "version": "0.44.1",
           "mode": "macros",
           "isMarmennill": false,
           "failure": null,
@@ -1895,6 +1909,7 @@
         {
           "label": "clear-ls (cold)",
           "server": "clear-ls",
+          "version": "0.28.0",
           "mode": null,
           "isMarmennill": false,
           "failure": null,
@@ -2034,6 +2049,7 @@
         {
           "label": "clear-ls (disk cache)",
           "server": "clear-ls",
+          "version": "0.28.0",
           "mode": "disk_cache",
           "isMarmennill": false,
           "failure": null,
@@ -2173,6 +2189,7 @@
         {
           "label": "clear-ls (no compiler)",
           "server": "clear-ls",
+          "version": "0.28.0",
           "mode": "no_compiler",
           "isMarmennill": false,
           "failure": null,
@@ -2312,6 +2329,7 @@
         {
           "label": "crystalline",
           "server": "crystalline",
+          "version": "0.20.0",
           "mode": null,
           "isMarmennill": false,
           "failure": null,
@@ -2434,6 +2452,7 @@
         {
           "label": "marmennill (lightweight)",
           "server": "marmennill",
+          "version": "0.21.0",
           "mode": "lightweight",
           "isMarmennill": true,
           "failure": null,
@@ -2568,6 +2587,7 @@
         {
           "label": "marmennill (cold compile)",
           "server": "marmennill",
+          "version": "0.21.0",
           "mode": "cold_compile",
           "isMarmennill": true,
           "failure": null,
@@ -2707,6 +2727,7 @@
         {
           "label": "marmennill (disk cache)",
           "server": "marmennill",
+          "version": "0.21.0",
           "mode": "disk_cache",
           "isMarmennill": true,
           "failure": null,
@@ -2846,6 +2867,7 @@
         {
           "label": "microlite",
           "server": "microlite",
+          "version": "0.44.1",
           "mode": null,
           "isMarmennill": false,
           "failure": null,
@@ -2973,6 +2995,7 @@
         {
           "label": "microlite (--macros)",
           "server": "microlite",
+          "version": "0.44.1",
           "mode": "macros",
           "isMarmennill": false,
           "failure": null,
@@ -3100,6 +3123,7 @@
         {
           "label": "clear-ls (cold)",
           "server": "clear-ls",
+          "version": "0.28.0",
           "mode": null,
           "isMarmennill": false,
           "failure": null,
@@ -3239,6 +3263,7 @@
         {
           "label": "clear-ls (disk cache)",
           "server": "clear-ls",
+          "version": "0.28.0",
           "mode": "disk_cache",
           "isMarmennill": false,
           "failure": null,
@@ -3378,6 +3403,7 @@
         {
           "label": "clear-ls (no compiler)",
           "server": "clear-ls",
+          "version": "0.28.0",
           "mode": "no_compiler",
           "isMarmennill": false,
           "failure": null,
@@ -3517,6 +3543,7 @@
         {
           "label": "clear-ls (src/kemal.cr)",
           "server": "clear-ls",
+          "version": "0.28.0",
           "mode": "configured",
           "isMarmennill": false,
           "failure": null,
@@ -3656,6 +3683,7 @@
         {
           "label": "crystalline",
           "server": "crystalline",
+          "version": "0.20.0",
           "mode": null,
           "isMarmennill": false,
           "failure": null,
@@ -3778,6 +3806,7 @@
         {
           "label": "marmennill (lightweight)",
           "server": "marmennill",
+          "version": "0.21.0",
           "mode": "lightweight",
           "isMarmennill": true,
           "failure": null,
@@ -3912,6 +3941,7 @@
         {
           "label": "marmennill (cold compile)",
           "server": "marmennill",
+          "version": "0.21.0",
           "mode": "cold_compile",
           "isMarmennill": true,
           "failure": null,
@@ -4051,6 +4081,7 @@
         {
           "label": "marmennill (disk cache)",
           "server": "marmennill",
+          "version": "0.21.0",
           "mode": "disk_cache",
           "isMarmennill": true,
           "failure": null,
@@ -4190,6 +4221,7 @@
         {
           "label": "microlite",
           "server": "microlite",
+          "version": "0.44.1",
           "mode": null,
           "isMarmennill": false,
           "failure": null,
@@ -4317,6 +4349,7 @@
         {
           "label": "microlite (--macros)",
           "server": "microlite",
+          "version": "0.44.1",
           "mode": "macros",
           "isMarmennill": false,
           "failure": null,
@@ -4444,6 +4477,7 @@
         {
           "label": "microlite (src/db.cr)",
           "server": "microlite",
+          "version": "0.44.1",
           "mode": "configured",
           "isMarmennill": false,
           "failure": null,
@@ -4571,6 +4605,7 @@
         {
           "label": "microlite (--macros, src/db.cr)",
           "server": "microlite",
+          "version": "0.44.1",
           "mode": "macros",
           "isMarmennill": false,
           "failure": null,
@@ -4698,6 +4733,7 @@
         {
           "label": "clear-ls (cold)",
           "server": "clear-ls",
+          "version": "0.28.0",
           "mode": null,
           "isMarmennill": false,
           "failure": null,
@@ -4837,6 +4873,7 @@
         {
           "label": "clear-ls (disk cache)",
           "server": "clear-ls",
+          "version": "0.28.0",
           "mode": "disk_cache",
           "isMarmennill": false,
           "failure": null,
@@ -4976,6 +5013,7 @@
         {
           "label": "clear-ls (no compiler)",
           "server": "clear-ls",
+          "version": "0.28.0",
           "mode": "no_compiler",
           "isMarmennill": false,
           "failure": null,
@@ -5115,6 +5153,7 @@
         {
           "label": "clear-ls (src/db.cr)",
           "server": "clear-ls",
+          "version": "0.28.0",
           "mode": "configured",
           "isMarmennill": false,
           "failure": null,
@@ -5254,6 +5293,7 @@
         {
           "label": "crystalline",
           "server": "crystalline",
+          "version": "0.20.0",
           "mode": null,
           "isMarmennill": false,
           "failure": "SIGSEGV at 73/270 steady",
@@ -5359,6 +5399,7 @@
       "fullServer": "marmennill",
       "language": "Crystal",
       "version": "0.21.0+408d756 (Crystal 1.22.3)",
+      "shortVersion": "0.21.0",
       "isMarmennill": true,
       "binary_mb": 42.2,
       "complete": true,
@@ -5389,6 +5430,7 @@
       "fullServer": "clear-ls",
       "language": "Crystal",
       "version": "0.28.0",
+      "shortVersion": "0.28.0",
       "isMarmennill": false,
       "binary_mb": 26.9,
       "complete": true,
@@ -5422,7 +5464,8 @@
       "server": "microlite",
       "fullServer": "microlite",
       "language": "Crystal",
-      "version": "v0.44.1",
+      "version": "0.44.1",
+      "shortVersion": "0.44.1",
       "isMarmennill": false,
       "binary_mb": 13.6,
       "complete": true,
@@ -5452,6 +5495,7 @@
       "fullServer": "crystalline",
       "language": "Crystal",
       "version": "0.20.0",
+      "shortVersion": "0.20.0",
       "isMarmennill": false,
       "binary_mb": 16.4,
       "complete": true,
@@ -5478,6 +5522,8 @@
       "language": "Crystal",
       "server": "marmennill",
       "fullServer": "marmennill",
+      "version": "0.21.0",
+      "fullVersion": "0.21.0+408d756 (Crystal 1.22.3)",
       "repo": "cloudamqp/lavinmq",
       "sha": "21a0b11",
       "project": "lavinmq",
@@ -5504,6 +5550,8 @@
       "language": "Crystal",
       "server": "marmennill",
       "fullServer": "marmennill",
+      "version": "0.21.0",
+      "fullVersion": "0.21.0+408d756 (Crystal 1.22.3)",
       "repo": "marmenlind/marmennill",
       "sha": "44b5394",
       "project": "marmennill",
@@ -5530,6 +5578,8 @@
       "language": "Go",
       "server": "gopls",
       "fullServer": "gopls",
+      "version": "0.25.0",
+      "fullVersion": "golang.org/x/tools/gopls v0.25.0",
       "repo": "ergochat/ergo",
       "sha": "6a3d2ad",
       "project": "ergo",
@@ -5556,6 +5606,8 @@
       "language": "Rust",
       "server": "rust-analyzer",
       "fullServer": "rust-analyzer",
+      "version": "0.3.3154",
+      "fullVersion": "rust-analyzer 0.3.3154-standalone",
       "repo": "BurntSushi/ripgrep",
       "sha": "3e85c6c",
       "project": "ripgrep",
@@ -5582,6 +5634,8 @@
       "language": "Zig",
       "server": "zls",
       "fullServer": "zls",
+      "version": "0.14.0",
+      "fullVersion": "0.14.0",
       "repo": "zigtools/zls",
       "sha": "7485fee",
       "project": "zls",
@@ -5608,6 +5662,8 @@
       "language": "TypeScript",
       "server": "tsserver",
       "fullServer": "typescript-language-server",
+      "version": "6.0.3",
+      "fullVersion": "typescript-language-server 6.1.0, TypeScript 6.0.3",
       "repo": "TypeStrong/typedoc",
       "sha": "6d8c856",
       "project": "typedoc",
@@ -5634,6 +5690,8 @@
       "language": "Python",
       "server": "pyright",
       "fullServer": "pyright",
+      "version": "1.1.414",
+      "fullVersion": "pyright 1.1.414",
       "repo": "pytest-dev/pytest",
       "sha": "d1be912",
       "project": "pytest",
@@ -5662,6 +5720,7 @@
       "fullServer": "marmennill",
       "language": "Crystal",
       "version": "0.21.0+408d756 (Crystal 1.22.3)",
+      "shortVersion": "0.21.0",
       "isMarmennill": true,
       "binary_mb": 42.2,
       "complete": true,
@@ -5692,6 +5751,7 @@
       "fullServer": "gopls",
       "language": "Go",
       "version": "golang.org/x/tools/gopls v0.25.0",
+      "shortVersion": "0.25.0",
       "isMarmennill": false,
       "binary_mb": 45.9,
       "complete": true,
@@ -5726,6 +5786,7 @@
       "fullServer": "rust-analyzer",
       "language": "Rust",
       "version": "rust-analyzer 0.3.3154-standalone",
+      "shortVersion": "0.3.3154",
       "isMarmennill": false,
       "binary_mb": 44.7,
       "complete": true,
@@ -5760,6 +5821,7 @@
       "fullServer": "zls",
       "language": "Zig",
       "version": "0.14.0",
+      "shortVersion": "0.14.0",
       "isMarmennill": false,
       "binary_mb": 17.4,
       "complete": true,
@@ -5787,7 +5849,8 @@
       "server": "tsserver",
       "fullServer": "typescript-language-server",
       "language": "TypeScript",
-      "version": "6.1.0",
+      "version": "typescript-language-server 6.1.0, TypeScript 6.0.3",
+      "shortVersion": "6.0.3",
       "isMarmennill": false,
       "binary_mb": 26.8,
       "complete": true,
@@ -5821,6 +5884,7 @@
       "fullServer": "pyright",
       "language": "Python",
       "version": "pyright 1.1.414",
+      "shortVersion": "1.1.414",
       "isMarmennill": false,
       "binary_mb": 19.5,
       "complete": true,

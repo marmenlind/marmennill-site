@@ -90,19 +90,24 @@ const CRYSTAL_SERVER_ORDER = ["marmennill", "clear-ls", "microlite", "crystallin
 const CRYSTAL_SERVER_VERSIONS = {
   marmennill: (xl) => xl.versions?.marmennill ?? "0.21.0",
   "clear-ls": () => "0.28.0",
-  microlite: () => "v0.44.1",
+  microlite: () => "0.44.1",
   crystalline: () => "0.20.0",
 };
 
 const XLANG_META = [
-  { id: "crystal", language: "Crystal", server: "marmennill", fullServer: "marmennill", projectLabel: "lavinmq", isMarmennill: true },
-  { id: "crystal_marmennill", language: "Crystal", server: "marmennill", fullServer: "marmennill", projectLabel: "self", isMarmennill: true },
-  { id: "go", language: "Go", server: "gopls", fullServer: "gopls", projectLabel: "ergo", isMarmennill: false },
-  { id: "rust", language: "Rust", server: "rust-analyzer", fullServer: "rust-analyzer", projectLabel: "ripgrep", isMarmennill: false },
-  { id: "zig", language: "Zig", server: "zls", fullServer: "zls", projectLabel: "self", isMarmennill: false },
-  { id: "typescript", language: "TypeScript", server: "tsserver", fullServer: "typescript-language-server", projectLabel: "typedoc", isMarmennill: false },
-  { id: "python", language: "Python", server: "pyright", fullServer: "pyright", projectLabel: "pytest", isMarmennill: false },
+  { id: "crystal", language: "Crystal", server: "marmennill", fullServer: "marmennill", versionKey: "marmennill", projectLabel: "lavinmq", isMarmennill: true },
+  { id: "crystal_marmennill", language: "Crystal", server: "marmennill", fullServer: "marmennill", versionKey: "marmennill", projectLabel: "self", isMarmennill: true },
+  { id: "go", language: "Go", server: "gopls", fullServer: "gopls", versionKey: "gopls", projectLabel: "ergo", isMarmennill: false },
+  { id: "rust", language: "Rust", server: "rust-analyzer", fullServer: "rust-analyzer", versionKey: "rust-analyzer", projectLabel: "ripgrep", isMarmennill: false },
+  { id: "zig", language: "Zig", server: "zls", fullServer: "zls", versionKey: "zls", projectLabel: "self", isMarmennill: false },
+  { id: "typescript", language: "TypeScript", server: "tsserver", fullServer: "typescript-language-server", versionKey: "typescript", projectLabel: "typedoc", isMarmennill: false },
+  { id: "python", language: "Python", server: "pyright", fullServer: "pyright", versionKey: "pyright", projectLabel: "pytest", isMarmennill: false },
 ];
+
+function shortReleaseVersion(raw) {
+  const m = String(raw ?? "").match(/(\d+\.\d+\.\d+)/);
+  return m ? m[1] : "";
+}
 
 function roundTo(val, digits) {
   if (val === null || val === undefined || Number.isNaN(val)) return null;
@@ -183,6 +188,7 @@ const crystalProjects = Object.entries(crystalRaw.projects).map(([projId, rawSes
     return {
       label: s.label,
       server: s.server,
+      version: shortReleaseVersion(CRYSTAL_SERVER_VERSIONS[s.server]?.(xlangRaw) ?? ""),
       mode: s.mode ?? null,
       isMarmennill: s.server === "marmennill",
       failure: s.failure ?? null,
@@ -267,12 +273,14 @@ const crystalCapabilities = crystalServerNames.map((srv) => {
     ? []
     : STANDARD_PROVIDERS.filter((key) => !LEGACY_CAPTURED_PROVIDERS.has(key));
   const versionFn = CRYSTAL_SERVER_VERSIONS[srv];
+  const fullVer = versionFn ? versionFn(xlangRaw) : "";
 
   return {
     server: srv,
     fullServer: srv,
     language: "Crystal",
-    version: versionFn ? versionFn(xlangRaw) : "",
+    version: fullVer,
+    shortVersion: shortReleaseVersion(fullVer),
     isMarmennill: srv === "marmennill",
     binary_mb: roundTo((crystalRaw.bytes?.[srv] ?? 0) / 1e6, 1),
     complete: hasRaw,
@@ -289,11 +297,19 @@ const crossLanguage = XLANG_META.map((meta) => {
   const totalChecks = Array.isArray(cold.probes) ? cold.probes.length : 30;
   const repoName = String(proj.project ?? "").split("/").pop() || meta.projectLabel;
 
+  const rawVer = xlangRaw.versions?.[meta.versionKey] ?? "";
+  const fullVer =
+    meta.id === "typescript"
+      ? `typescript-language-server ${xlangRaw.versions?.["typescript-language-server"] ?? ""}, TypeScript ${shortReleaseVersion(rawVer)}`
+      : rawVer;
+
   return {
     id: meta.id,
     language: meta.language,
     server: meta.server,
     fullServer: meta.fullServer,
+    version: shortReleaseVersion(rawVer),
+    fullVersion: fullVer,
     repo: proj.project,
     sha: String(proj.sha ?? "").slice(0, 7),
     project: repoName,
@@ -322,17 +338,23 @@ const capabilities = [
   { id: "go", server: "gopls", fullServer: "gopls", language: "Go", versionKey: "gopls", bytesKey: "gopls", isMarmennill: false },
   { id: "rust", server: "rust-analyzer", fullServer: "rust-analyzer", language: "Rust", versionKey: "rust-analyzer", bytesKey: "rust-analyzer", isMarmennill: false },
   { id: "zig", server: "zls", fullServer: "zls", language: "Zig", versionKey: "zls", bytesKey: "zls", isMarmennill: false },
-  { id: "typescript", server: "tsserver", fullServer: "typescript-language-server", language: "TypeScript", versionKey: "typescript-language-server", bytesKey: "typescript-language-server", isMarmennill: false },
+  { id: "typescript", server: "tsserver", fullServer: "typescript-language-server", language: "TypeScript", versionKey: "typescript", bytesKey: "typescript-language-server", isMarmennill: false },
   { id: "python", server: "pyright", fullServer: "pyright", language: "Python", versionKey: "pyright", bytesKey: "pyright", isMarmennill: false },
 ].map((spec) => {
   const proj = xlangRaw.projects?.[spec.id];
   const providers = normalizeProviders(proj?.cold?.providers ?? []);
   const rawBytes = xlangRaw.bytes?.[spec.bytesKey];
+  const rawVer = xlangRaw.versions?.[spec.versionKey] ?? "";
+  const fullVer =
+    spec.id === "typescript"
+      ? `typescript-language-server ${xlangRaw.versions?.["typescript-language-server"] ?? ""}, TypeScript ${shortReleaseVersion(rawVer)}`
+      : rawVer;
   return {
     server: spec.server,
     fullServer: spec.fullServer,
     language: spec.language,
-    version: xlangRaw.versions?.[spec.versionKey] ?? "",
+    version: fullVer,
+    shortVersion: shortReleaseVersion(rawVer),
     isMarmennill: spec.isMarmennill,
     binary_mb: rawBytes != null ? roundTo(rawBytes / 1e6, 1) : null,
     complete: true,

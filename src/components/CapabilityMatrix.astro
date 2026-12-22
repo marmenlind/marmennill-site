@@ -8,8 +8,8 @@ import {
 interface Props {
   id?: string;
   heading: string;
-  subtitle: string;
-  footnote: string;
+  subtitle?: string;
+  footnote?: string;
   servers: CapabilityServer[];
   showLanguage?: boolean;
   showBinarySize?: boolean;
@@ -49,7 +49,7 @@ const tableMinW = servers.length >= 6 ? "min-w-[57rem]" : "min-w-[44rem]";
   <div class="flex flex-wrap items-end justify-between gap-4">
     <div class="space-y-1">
       <h3 class="type-subsection font-semibold text-ink">{heading}</h3>
-      <p class="type-meta text-neutral-600">{subtitle}</p>
+      {subtitle && <p class="type-meta text-neutral-600">{subtitle}</p>}
     </div>
     <button
       type="button"
@@ -80,13 +80,12 @@ const tableMinW = servers.length >= 6 ? "min-w-[57rem]" : "min-w-[44rem]";
                 title={srv.version}
               >
                 <span class="block font-mono text-ink">{srv.server}</span>
-                {showLanguage ? (
-                  <span class="block text-neutral-600">{srv.language}</span>
-                ) : srv.version ? (
-                  <span class="block text-neutral-600">
-                    {srv.version.split(" ")[0].split("+")[0].replace(/^v/, "")}
-                  </span>
-                ) : null}
+                {srv.shortVersion && (
+                  <span class="block font-mono text-neutral-600">{srv.shortVersion}</span>
+                )}
+                {showLanguage && (
+                  <span class="block text-neutral-500">{srv.language}</span>
+                )}
               </th>
             ))
           }
@@ -225,5 +224,5 @@ const tableMinW = servers.length >= 6 ? "min-w-[57rem]" : "min-w-[44rem]";
     </table>
   </div>
 
-  <p class="type-meta text-neutral-600">{footnote}</p>
+  {footnote && <p class="type-meta text-neutral-600">{footnote}</p>}
 </div>

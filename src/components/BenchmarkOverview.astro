@@ -7,6 +7,7 @@ import {
   fmtRam,
   pct,
   resolveCrystalSession,
+  serverWithVersion,
   shortFailure,
   type CrystalProject,
 } from "../lib/benchmarks";
@@ -43,7 +44,7 @@ function pickCrystalOverviewRows(project: CrystalProject) {
 
   if (compiled) {
     rows.push({
-      name: "marmennill (compiled)",
+      name: `${serverWithVersion("marmennill")} (compiled)`,
       note: `${compiled.steady_under_200}/${compiled.steady_total} under 200 ms`,
       valuePct: pct(compiled.steady_under_200, compiled.steady_total),
       label: fmtPct(compiled.steady_under_200, compiled.steady_total),
@@ -53,7 +54,7 @@ function pickCrystalOverviewRows(project: CrystalProject) {
   }
   if (astOnly) {
     rows.push({
-      name: "marmennill (AST-only)",
+      name: `${serverWithVersion("marmennill")} (AST-only)`,
       note: `${astOnly.steady_under_200}/${astOnly.steady_total} under 200 ms`,
       valuePct: pct(astOnly.steady_under_200, astOnly.steady_total),
       label: fmtPct(astOnly.steady_under_200, astOnly.steady_total),
@@ -63,8 +64,9 @@ function pickCrystalOverviewRows(project: CrystalProject) {
   }
   if (clearLs) {
     const isCfg = clearLs.mode === "configured";
+    const clrLabel = serverWithVersion("clear-ls");
     rows.push({
-      name: isCfg ? "clear-ls (cfg)" : "clear-ls (hybrid)",
+      name: isCfg ? `${clrLabel} (cfg)` : `${clrLabel} (hybrid)`,
       note: isCfg
         ? `${clearLs.label}, ${clearLs.steady_under_200}/${clearLs.steady_total} under 200 ms`
         : `${clearLs.steady_under_200}/${clearLs.steady_total} under 200 ms`,
@@ -75,8 +77,9 @@ function pickCrystalOverviewRows(project: CrystalProject) {
     });
   }
   if (micro) {
+    const micLabel = serverWithVersion("microlite");
     rows.push({
-      name: microCfg ? "microlite (cfg)" : "microlite",
+      name: microCfg ? `${micLabel} (cfg)` : micLabel,
       note:
         microCfg && microRaw
           ? `${fmtPct(microRaw.steady_under_200, microRaw.steady_total)} default`
@@ -89,8 +92,9 @@ function pickCrystalOverviewRows(project: CrystalProject) {
   }
   if (crystalline) {
     const fail = shortFailure(crystalline.failure);
+    const cryLabel = serverWithVersion("crystalline");
     rows.push({
-      name: fail ? `crystalline (${fail})` : "crystalline",
+      name: fail ? `${cryLabel} (${fail})` : cryLabel,
       note: crystalline.failure ?? `${crystalline.steady_under_200}/${crystalline.steady_total} under 200 ms`,
       valuePct: pct(crystalline.steady_under_200, crystalline.steady_total),
       label: fmtPct(crystalline.steady_under_200, crystalline.steady_total),
@@ -108,7 +112,7 @@ function pickCrystalOverviewRows(project: CrystalProject) {
     <div class="space-y-1">
       <h2 id="benchmarks-heading" class="type-title font-semibold text-ink">Benchmarks</h2>
       <p class="type-meta text-neutral-600">
-        {benchmarks.meta.version} ({benchmarks.meta.date}) — {benchmarks.meta.probes_total.toLocaleString("en-US")}{" "}
+        Marmennill {benchmarks.meta.version} ({benchmarks.meta.date}) — {benchmarks.meta.probes_total.toLocaleString("en-US")}{" "}
         compiler-sampled Crystal probes (suite {benchmarks.meta.suite_version}, seed{" "}
         {benchmarks.meta.seed}), plus 6-language startup and memory runs.
       </p>
@@ -148,7 +152,7 @@ function pickCrystalOverviewRows(project: CrystalProject) {
                 </div>
                 <div class="mt-3.5 space-y-2">
                   {rows.map((row) => (
-                    <div class="grid grid-cols-[minmax(0,12rem)_minmax(0,1fr)_3.5rem] items-center gap-3">
+                    <div class="grid grid-cols-[minmax(0,13.5rem)_minmax(0,1fr)_3.5rem] items-center gap-3 sm:grid-cols-[15.5rem_minmax(0,1fr)_3.5rem]">
                       <span
                         class="type-meta truncate font-mono text-ink"
                         title={row.note ? `${row.name}: ${row.note}` : row.name}
@@ -209,9 +213,11 @@ function pickCrystalOverviewRows(project: CrystalProject) {
                     <div class="flex items-baseline justify-between gap-3">
                       <span
                         class="type-meta truncate text-ink"
-                        title={`${row.fullServer} on ${row.project} (${row.language}, ${fmtLoc(row.nonblank_loc)} nonblank LOC)`}
+                        title={`${row.fullServer} ${row.fullVersion} on ${row.project} (${row.language}, ${fmtLoc(row.nonblank_loc)} nonblank LOC)`}
                       >
-                        <span class="font-mono text-ink">{row.server}</span>{" "}
+                        <span class="font-mono text-ink">
+                          {serverWithVersion(row.server, row.version)}
+                        </span>{" "}
                         <span class="text-neutral-600">
                           ({row.projectLabel}, {fmtLoc(row.nonblank_loc)})
                         </span>
@@ -254,9 +260,11 @@ function pickCrystalOverviewRows(project: CrystalProject) {
                     <div class="flex items-baseline justify-between gap-3">
                       <span
                         class="type-meta truncate text-ink"
-                        title={`${row.fullServer} on ${row.project} (${row.language}, ${fmtLoc(row.nonblank_loc)} nonblank LOC)`}
+                        title={`${row.fullServer} ${row.fullVersion} on ${row.project} (${row.language}, ${fmtLoc(row.nonblank_loc)} nonblank LOC)`}
                       >
-                        <span class="font-mono text-ink">{row.server}</span>{" "}
+                        <span class="font-mono text-ink">
+                          {serverWithVersion(row.server, row.version)}
+                        </span>{" "}
                         <span class="text-neutral-600">
                           ({row.projectLabel}, {fmtLoc(row.nonblank_loc)})
                         </span>

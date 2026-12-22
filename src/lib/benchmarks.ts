@@ -31,6 +31,7 @@ export interface SessionSaveCycle {
 export interface CrystalSession {
   label: string;
   server: string;
+  version: string;
   mode: string | null;
   isMarmennill: boolean;
   failure: string | null;
@@ -74,6 +75,8 @@ export interface CrossLangRow {
   language: string;
   server: string;
   fullServer: string;
+  version: string;
+  fullVersion: string;
   repo: string;
   sha: string;
   project: string;
@@ -111,6 +114,7 @@ export interface CapabilityServer {
   fullServer: string;
   language: string;
   version: string;
+  shortVersion: string;
   isMarmennill: boolean;
   binary_mb: number | null;
   complete: boolean;
@@ -269,11 +273,23 @@ export interface CrystalColumnSpec {
   key: string;
   server: string;
   title: string;
+  version: string;
   modeLabel: string;
   shortLabel: string;
   isMarmennill: boolean;
   barTone: string;
   groupStart: boolean;
+}
+
+export function crystalServerVersion(server: string): string {
+  return (
+    benchmarks.crystalCapabilities.find((s) => s.server === server)?.shortVersion ?? ""
+  );
+}
+
+export function serverWithVersion(server: string, version?: string): string {
+  const ver = version ?? crystalServerVersion(server);
+  return ver ? `${server} ${ver}` : server;
 }
 
 export function resolveCrystalSession(
@@ -335,13 +351,18 @@ function microliteMacrosDiffers(projects: CrystalProject[]): boolean {
 
 export function buildCrystalColumns(projects: CrystalProject[]): CrystalColumnSpec[] {
   const labels = new Set(projects.flatMap((p) => p.sessions.map((s) => s.label)));
+  const mVer = crystalServerVersion("marmennill");
+  const cVer = crystalServerVersion("clear-ls");
+  const miVer = crystalServerVersion("microlite");
+  const crVer = crystalServerVersion("crystalline");
   const rawCols: Array<Omit<CrystalColumnSpec, "groupStart">> = [
     {
       key: "marmennill (disk cache)",
       server: "marmennill",
       title: "marmennill",
+      version: mVer,
       modeLabel: "compiled",
-      shortLabel: "marmennill (compiled)",
+      shortLabel: `${serverWithVersion("marmennill", mVer)} (compiled)`,
       isMarmennill: true,
       barTone: "bg-ink",
     },
@@ -349,8 +370,9 @@ export function buildCrystalColumns(projects: CrystalProject[]): CrystalColumnSp
       key: "marmennill (lightweight)",
       server: "marmennill",
       title: "marmennill",
+      version: mVer,
       modeLabel: "AST-only",
-      shortLabel: "marmennill (AST-only)",
+      shortLabel: `${serverWithVersion("marmennill", mVer)} (AST-only)`,
       isMarmennill: true,
       barTone: "bg-neutral-700",
     },
@@ -358,8 +380,9 @@ export function buildCrystalColumns(projects: CrystalProject[]): CrystalColumnSp
       key: "clear-ls (disk cache)",
       server: "clear-ls",
       title: "clear-ls",
+      version: cVer,
       modeLabel: "hybrid",
-      shortLabel: "clear-ls (hybrid)",
+      shortLabel: `${serverWithVersion("clear-ls", cVer)} (hybrid)`,
       isMarmennill: false,
       barTone: "bg-neutral-500",
     },
@@ -370,8 +393,9 @@ export function buildCrystalColumns(projects: CrystalProject[]): CrystalColumnSp
       key: "clear-ls (no compiler)",
       server: "clear-ls",
       title: "clear-ls",
+      version: cVer,
       modeLabel: "no compiler",
-      shortLabel: "clear-ls (no compiler)",
+      shortLabel: `${serverWithVersion("clear-ls", cVer)} (no compiler)`,
       isMarmennill: false,
       barTone: "bg-neutral-500",
     });
@@ -381,8 +405,9 @@ export function buildCrystalColumns(projects: CrystalProject[]): CrystalColumnSp
     key: "microlite",
     server: "microlite",
     title: "microlite",
+    version: miVer,
     modeLabel: "static",
-    shortLabel: "microlite (static)",
+    shortLabel: `${serverWithVersion("microlite", miVer)} (static)`,
     isMarmennill: false,
     barTone: "bg-neutral-500",
   });
@@ -392,8 +417,9 @@ export function buildCrystalColumns(projects: CrystalProject[]): CrystalColumnSp
       key: "microlite (--macros)",
       server: "microlite",
       title: "microlite",
+      version: miVer,
       modeLabel: "--macros",
-      shortLabel: "microlite (--macros)",
+      shortLabel: `${serverWithVersion("microlite", miVer)} (--macros)`,
       isMarmennill: false,
       barTone: "bg-neutral-500",
     });
@@ -403,8 +429,9 @@ export function buildCrystalColumns(projects: CrystalProject[]): CrystalColumnSp
     key: "crystalline",
     server: "crystalline",
     title: "crystalline",
+    version: crVer,
     modeLabel: "compiled",
-    shortLabel: "crystalline (compiled)",
+    shortLabel: `${serverWithVersion("crystalline", crVer)} (compiled)`,
     isMarmennill: false,
     barTone: "bg-neutral-400",
   });
@@ -584,7 +611,7 @@ export function buildConfigFlagGroups(projects: CrystalProject[]): BarCompareGro
 
   if (dbMicroRaw && dbMicroCfg) {
     groups.push({
-      title: "crystal-db (microlite)",
+      title: `crystal-db (${serverWithVersion("microlite")})`,
       note: "saved-file accuracy",
       bars: [
         {
@@ -605,7 +632,7 @@ export function buildConfigFlagGroups(projects: CrystalProject[]): BarCompareGro
 
   if (kmClrRaw && kmClrCfg && kmClrRaw.peak_tree_mb !== null && kmClrCfg.peak_tree_mb !== null) {
     groups.push({
-      title: "kemal (clear-ls)",
+      title: `kemal (${serverWithVersion("clear-ls")})`,
       note: `peak RAM, ${kmClrRaw.diagnostics?.clean_errors ?? 0} to ${kmClrCfg.diagnostics?.clean_errors ?? 0} errors`,
       bars: [
         {
@@ -626,7 +653,7 @@ export function buildConfigFlagGroups(projects: CrystalProject[]): BarCompareGro
 
   if (dbClrRaw && dbClrCfg && dbClrRaw.peak_tree_mb !== null && dbClrCfg.peak_tree_mb !== null) {
     groups.push({
-      title: "crystal-db (clear-ls)",
+      title: `crystal-db (${serverWithVersion("clear-ls")})`,
       note: `peak RAM, ${dbClrRaw.diagnostics?.clean_errors ?? 0} to ${dbClrCfg.diagnostics?.clean_errors ?? 0} errors`,
       bars: [
         {
@@ -647,7 +674,7 @@ export function buildConfigFlagGroups(projects: CrystalProject[]): BarCompareGro
 
   if (lvMicro && lvMacros && !microliteMacrosDiffers(projects) && lvMicro.peak_tree_mb !== null && lvMacros.peak_tree_mb !== null) {
     groups.push({
-      title: "lavinmq (microlite)",
+      title: `lavinmq (${serverWithVersion("microlite")})`,
       note: "peak RAM, 0 accuracy gain",
       bars: [
         {
