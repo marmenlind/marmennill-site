@@ -802,20 +802,13 @@ const pageDescription = `Compiler-verified ${benchmarks.meta.probes_total.toLoca
 
       <p class="type-meta text-neutral-600">
         Main columns use warm disk cache and configured library entry points where supported.
-        Latency percentiles count verified correct replies only, and crashed runs do not enter
-        winner highlights. Hover any percentage cell for raw hit counts.
+        Latency percentiles count verified correct replies only.
       </p>
 
       <div class="pt-4">
         <CapabilityMatrix
           id="crystal-capabilities"
           heading="Crystal LSP capabilities and binary size"
-          subtitle="Providers advertised on initialize and release binary size on disk. Select any category to inspect individual capabilities."
-          footnote={
-            crystalCapsComplete
-              ? "Tracks all 26 standard LSP providers. Hover any capability name for its LSP provider key."
-              : "Six providers not captured in the initial v2 snapshot are marked Pending until the rerun finishes. Hover any capability name for its LSP provider key."
-          }
           servers={benchmarks.crystalCapabilities}
           showLanguage={false}
           showBinarySize={true}
@@ -988,17 +981,16 @@ const pageDescription = `Compiler-verified ${benchmarks.meta.probes_total.toLoca
       </div>
 
       <p class="type-meta text-neutral-600">
-        The 30 response checks per workload verify that timed requests resolved real cross-file
-        targets rather than returning fast empty replies; they are not cross-language accuracy
-        ceilings.
+        The 30 response checks per workload verify that timed requests resolved real file
+        targets. They are not a metric of accuracy.
       </p>
 
       <div class="pt-4">
         <CapabilityMatrix
           id="capabilities"
-          heading="Advertised LSP capabilities"
-          subtitle={`Providers advertised during initialization in the ${benchmarks.meta.version} cross-language run. Select any category to inspect individual capabilities.`}
-          footnote="All six servers also push diagnostics automatically. Hover any capability name for its LSP provider key."
+          heading="Self advertised LSP capabilities"
+          subtitle={`Providers advertised during initialization in the ${benchmarks.meta.version} cross-language run.`}
+          footnote="All six servers also push diagnostics automatically."
           servers={benchmarks.capabilities}
           showLanguage={true}
           showBinarySize={false}
