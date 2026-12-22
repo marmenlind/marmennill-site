@@ -26,7 +26,12 @@
     word-wrap: normal;
     direction: ltr;
     font-feature-settings: "liga";
+    font-variation-settings: "FILL" 0;
     -webkit-font-smoothing: antialiased;
+  }
+
+  .material-symbols-filled {
+    font-variation-settings: "FILL" 1;
   }
 }
 
@@ -154,6 +159,8 @@
   --color-paper: #f7f5ef;
   --color-clipping: #fcfbf7;
   --color-mark: #efe09a;
+  --color-positive: #48752c;
+  --color-negative: #a94137;
   --font-display: "Noto Sans", Arial, sans-serif;
   --font-body: "Noto Sans", Arial, sans-serif;
   --font-heading: "Noto Sans", Arial, sans-serif;
@@ -355,18 +362,11 @@
 }
 
 .cap-chevron {
-  display: inline-block;
-  width: 0.42rem;
-  height: 0.42rem;
-  margin-right: 0.125rem;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: translateY(-0.04rem) rotate(-45deg);
   transition: transform 120ms ease;
 }
 
 [aria-expanded="true"] .cap-chevron {
-  transform: translateY(-0.12rem) rotate(45deg);
+  transform: rotate(90deg);
 }
 
 .cap-head-open {

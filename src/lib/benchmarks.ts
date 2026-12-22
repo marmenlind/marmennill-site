@@ -5,24 +5,57 @@ export interface AccuracyEntry {
   total: number;
 }
 
+export interface CompletionRanking {
+  total: number;
+  top1: number;
+  top5: number;
+  mrr: number;
+}
+
+export interface SessionDiagnostics {
+  syntax_err_ms: number | null;
+  syntax_clear_ms: number | null;
+  type_err_unsaved_ms: number | null;
+  type_err_save_ms: number | null;
+  type_clear_ms: number | null;
+  clean_errors: number | null;
+}
+
+export interface SessionSaveCycle {
+  noop_save_recompiled: boolean | null;
+  noop_save_ms: number | null;
+  edit_save_recompiled: boolean | null;
+  edit_save_ms: number | null;
+}
+
 export interface CrystalSession {
   label: string;
   server: string;
   mode: string | null;
   isMarmennill: boolean;
+  failure: string | null;
   analysis_s: number | null;
   reopen_ms: number | null;
   cold_under_200: number;
+  cold_hits: number;
   cold_total: number;
+  cold_p50: number | null;
   steady_under_200: number;
+  steady_hits: number;
   steady_total: number;
   steady_p50: number | null;
   steady_p95: number | null;
+  dirty_under_200: number;
+  dirty_hits: number;
+  dirty_total: number;
   dirty_p50: number | null;
   dirty_p95: number | null;
   parent_mb: number | null;
   peak_tree_mb: number | null;
   accuracy: Record<string, AccuracyEntry>;
+  completion_ranking: CompletionRanking | null;
+  diagnostics: SessionDiagnostics | null;
+  save_cycle: SessionSaveCycle | null;
 }
 
 export interface CrystalProject {
@@ -30,6 +63,9 @@ export interface CrystalProject {
   title: string;
   loc: string;
   kind: string;
+  steady_total: number;
+  dirty_total: number;
+  opening_total: number;
   sessions: CrystalSession[];
 }
 
@@ -38,6 +74,8 @@ export interface CrossLangRow {
   language: string;
   server: string;
   fullServer: string;
+  repo: string;
+  sha: string;
   project: string;
   projectLabel: string;
   isMarmennill: boolean;
@@ -62,6 +100,7 @@ export interface CliRow {
   project: string;
   cursor: string;
   cache: string | null;
+  source: string | null;
   hover_ms: number;
   context_ms: number | null;
   ratio: number | null;
@@ -73,7 +112,10 @@ export interface CapabilityServer {
   language: string;
   version: string;
   isMarmennill: boolean;
+  binary_mb: number | null;
+  complete: boolean;
   providers: string[];
+  pendingProviders: string[];
 }
 
 export interface BenchmarkDataset {
@@ -85,10 +127,12 @@ export interface BenchmarkDataset {
     seed: number;
     suite_version: string;
     probes_total: number;
-    probes_per_project: number;
-    steady_per_project: number;
+    steady_total: number;
+    dirty_total: number;
+    opening_total: number;
   };
   crystal: CrystalProject[];
+  crystalCapabilities: CapabilityServer[];
   crossLanguage: CrossLangRow[];
   capabilities: CapabilityServer[];
   cli: CliRow[];
@@ -160,16 +204,484 @@ export const CAPABILITY_GROUPS: readonly CapabilityGroup[] = [
   },
 ] as const;
 
-export const FEATURE_COLUMNS = [
-  { key: "definition", label: "Definition" },
-  { key: "typeDefinition", label: "Type def" },
-  { key: "hover", label: "Hover" },
-  { key: "references", label: "References" },
-  { key: "completion", label: "Completion" },
-  { key: "rename", label: "Rename" },
-  { key: "inlayHint", label: "Inlay hints" },
-  { key: "dirty", label: "Dirty edits" },
+export interface FeatureItem {
+  key: string;
+  label: string;
+  kind?: "accuracy" | "completionRank";
+}
+
+export interface FeatureGroup {
+  id: string;
+  category: string;
+  defaultOpen: boolean;
+  items: readonly FeatureItem[];
+}
+
+export const FEATURE_GROUPS: readonly FeatureGroup[] = [
+  {
+    id: "core",
+    category: "Core & navigation",
+    defaultOpen: true,
+    items: [
+      { key: "definition", label: "Definition" },
+      { key: "typeDefinition", label: "Type definition" },
+      { key: "implementation", label: "Implementation" },
+      { key: "hover", label: "Hover" },
+      { key: "references", label: "References" },
+      { key: "completion", label: "Completion" },
+      { key: "completionRank", label: "Completion rank (Top-1 / Top-5)", kind: "completionRank" },
+      { key: "rename", label: "Rename" },
+      { key: "prepareRename", label: "Prepare rename" },
+      { key: "inlayHint", label: "Inlay hints" },
+      { key: "signatureHelp", label: "Signature help" },
+    ],
+  },
+  {
+    id: "structural",
+    category: "Structural & formatting",
+    defaultOpen: false,
+    items: [
+      { key: "documentSymbol", label: "Document symbols" },
+      { key: "workspaceSymbol", label: "Workspace symbols" },
+      { key: "documentHighlight", label: "Document highlight" },
+      { key: "semanticTokens", label: "Semantic tokens" },
+      { key: "foldingRange", label: "Folding ranges" },
+      { key: "selectionRange", label: "Selection ranges" },
+      { key: "formatting", label: "Formatting" },
+      { key: "rangeFormatting", label: "Range formatting" },
+    ],
+  },
+  {
+    id: "editing",
+    category: "Editing & safety",
+    defaultOpen: false,
+    items: [
+      { key: "codeAction", label: "Code actions" },
+      { key: "dirty", label: "Unsaved edits" },
+      { key: "broken", label: "Broken syntax" },
+      { key: "crossDirty", label: "Cross-file dirty" },
+      { key: "negative", label: "Non-symbol sites" },
+    ],
+  },
 ] as const;
+
+export interface CrystalColumnSpec {
+  key: string;
+  server: string;
+  title: string;
+  modeLabel: string;
+  shortLabel: string;
+  isMarmennill: boolean;
+  barTone: string;
+  groupStart: boolean;
+}
+
+export function resolveCrystalSession(
+  project: CrystalProject,
+  colKey: string,
+): CrystalSession | undefined {
+  const byLabel = new Map(project.sessions.map((s) => [s.label, s]));
+  if (colKey === "microlite") {
+    return byLabel.get("microlite (src/db.cr)") ?? byLabel.get("microlite");
+  }
+  if (colKey === "microlite (--macros)") {
+    return (
+      byLabel.get("microlite (--macros, src/db.cr)") ??
+      byLabel.get("microlite (--macros)")
+    );
+  }
+  if (colKey === "clear-ls (disk cache)") {
+    return (
+      byLabel.get("clear-ls (src/kemal.cr)") ??
+      byLabel.get("clear-ls (src/db.cr)") ??
+      byLabel.get("clear-ls (disk cache)") ??
+      byLabel.get("clear-ls (cold)")
+    );
+  }
+  return byLabel.get(colKey);
+}
+
+function accuracyEqual(
+  a: Record<string, AccuracyEntry>,
+  b: Record<string, AccuracyEntry>,
+): boolean {
+  const keysA = Object.keys(a);
+  const keysB = Object.keys(b);
+  if (keysA.length !== keysB.length) return false;
+  for (const k of keysA) {
+    const ea = a[k];
+    const eb = b[k];
+    if (!eb || ea.hits !== eb.hits || ea.total !== eb.total) return false;
+  }
+  return true;
+}
+
+function microliteMacrosDiffers(projects: CrystalProject[]): boolean {
+  for (const proj of projects) {
+    const base = resolveCrystalSession(proj, "microlite");
+    const macros = resolveCrystalSession(proj, "microlite (--macros)");
+    if (!base || !macros) continue;
+    if (!accuracyEqual(base.accuracy, macros.accuracy)) {
+      return true;
+    }
+    const baseUnsaved = base.diagnostics?.type_err_unsaved_ms !== null;
+    const macrosUnsaved = macros.diagnostics?.type_err_unsaved_ms !== null;
+    if (baseUnsaved !== macrosUnsaved) {
+      return true;
+    }
+  }
+  return false;
+}
+
+export function buildCrystalColumns(projects: CrystalProject[]): CrystalColumnSpec[] {
+  const labels = new Set(projects.flatMap((p) => p.sessions.map((s) => s.label)));
+  const rawCols: Array<Omit<CrystalColumnSpec, "groupStart">> = [
+    {
+      key: "marmennill (disk cache)",
+      server: "marmennill",
+      title: "marmennill",
+      modeLabel: "compiled",
+      shortLabel: "marmennill (compiled)",
+      isMarmennill: true,
+      barTone: "bg-ink",
+    },
+    {
+      key: "marmennill (lightweight)",
+      server: "marmennill",
+      title: "marmennill",
+      modeLabel: "AST-only",
+      shortLabel: "marmennill (AST-only)",
+      isMarmennill: true,
+      barTone: "bg-neutral-700",
+    },
+    {
+      key: "clear-ls (disk cache)",
+      server: "clear-ls",
+      title: "clear-ls",
+      modeLabel: "hybrid",
+      shortLabel: "clear-ls (hybrid)",
+      isMarmennill: false,
+      barTone: "bg-neutral-500",
+    },
+  ];
+
+  if (labels.has("clear-ls (no compiler)")) {
+    rawCols.push({
+      key: "clear-ls (no compiler)",
+      server: "clear-ls",
+      title: "clear-ls",
+      modeLabel: "no compiler",
+      shortLabel: "clear-ls (no compiler)",
+      isMarmennill: false,
+      barTone: "bg-neutral-500",
+    });
+  }
+
+  rawCols.push({
+    key: "microlite",
+    server: "microlite",
+    title: "microlite",
+    modeLabel: "static",
+    shortLabel: "microlite (static)",
+    isMarmennill: false,
+    barTone: "bg-neutral-500",
+  });
+
+  if (labels.has("microlite (--macros)") && microliteMacrosDiffers(projects)) {
+    rawCols.push({
+      key: "microlite (--macros)",
+      server: "microlite",
+      title: "microlite",
+      modeLabel: "--macros",
+      shortLabel: "microlite (--macros)",
+      isMarmennill: false,
+      barTone: "bg-neutral-500",
+    });
+  }
+
+  rawCols.push({
+    key: "crystalline",
+    server: "crystalline",
+    title: "crystalline",
+    modeLabel: "compiled",
+    shortLabel: "crystalline (compiled)",
+    isMarmennill: false,
+    barTone: "bg-neutral-400",
+  });
+
+  return rawCols.map((col, idx) => ({
+    ...col,
+    groupStart: idx > 0 && rawCols[idx - 1].server !== col.server,
+  }));
+}
+
+export function aggregatePhase(
+  projects: CrystalProject[],
+  colKey: string,
+  phase: "cold" | "steady" | "dirty",
+): { hits: number; under200: number; total: number } {
+  let hits = 0;
+  let under200 = 0;
+  let total = 0;
+  for (const proj of projects) {
+    const sess = resolveCrystalSession(proj, colKey);
+    if (!sess) continue;
+    if (phase === "cold") {
+      hits += sess.cold_hits;
+      under200 += sess.cold_under_200;
+      total += sess.cold_total;
+    } else if (phase === "steady") {
+      hits += sess.steady_hits;
+      under200 += sess.steady_under_200;
+      total += sess.steady_total;
+    } else {
+      hits += sess.dirty_hits;
+      under200 += sess.dirty_under_200;
+      total += sess.dirty_total;
+    }
+  }
+  return { hits, under200, total };
+}
+
+export function aggregateFeature(
+  projects: CrystalProject[],
+  colKey: string,
+  featureKey: string,
+): AccuracyEntry | null {
+  let hits = 0;
+  let total = 0;
+  let seen = false;
+  for (const proj of projects) {
+    const sess = resolveCrystalSession(proj, colKey);
+    const entry = sess?.accuracy[featureKey];
+    if (!entry) continue;
+    seen = true;
+    hits += entry.hits;
+    total += entry.total;
+  }
+  return seen ? { hits, total } : null;
+}
+
+export function aggregateFeatureGroup(
+  projects: CrystalProject[],
+  colKey: string,
+  group: FeatureGroup,
+): AccuracyEntry | null {
+  let hits = 0;
+  let total = 0;
+  let seen = false;
+  for (const item of group.items) {
+    if (item.kind === "completionRank") continue;
+    const agg = aggregateFeature(projects, colKey, item.key);
+    if (!agg) continue;
+    seen = true;
+    hits += agg.hits;
+    total += agg.total;
+  }
+  return seen ? { hits, total } : null;
+}
+
+export function aggregateCompletionRanking(
+  projects: CrystalProject[],
+  colKey: string,
+): CompletionRanking | null {
+  let total = 0;
+  let top1 = 0;
+  let top5 = 0;
+  let weightedMrr = 0;
+  for (const proj of projects) {
+    const rank = resolveCrystalSession(proj, colKey)?.completion_ranking;
+    if (!rank || !rank.total) continue;
+    total += rank.total;
+    top1 += rank.top1;
+    top5 += rank.top5;
+    weightedMrr += rank.mrr * rank.total;
+  }
+  if (!total) return null;
+  return {
+    total,
+    top1,
+    top5,
+    mrr: Math.round((weightedMrr / total) * 1000) / 1000,
+  };
+}
+
+export interface BarCompareItem {
+  label: string;
+  valuePct: number;
+  valueText: string;
+  emphasize: boolean;
+}
+
+export interface BarCompareGroup {
+  title: string;
+  note: string;
+  badge?: string;
+  bars: BarCompareItem[];
+}
+
+export function buildCacheReopenGroups(projects: CrystalProject[]): BarCompareGroup[] {
+  const coldBuilds = projects
+    .map((p) => p.sessions.find((s) => s.label === "marmennill (cold compile)")?.analysis_s ?? 0);
+  const maxMs = Math.max(...coldBuilds.map((s) => s * 1000), 1);
+
+  const groups: BarCompareGroup[] = [];
+  for (const proj of projects) {
+    const byLabel = new Map(proj.sessions.map((s) => [s.label, s]));
+    const cold = byLabel.get("marmennill (cold compile)");
+    const warm = byLabel.get("marmennill (disk cache)");
+    if (!cold || !warm || cold.analysis_s === null || warm.reopen_ms === null) continue;
+    const coldMs = cold.analysis_s * 1000;
+    const ratio = coldMs / warm.reopen_ms;
+    groups.push({
+      title: proj.title,
+      note: `${fmtPct(cold.cold_under_200, cold.cold_total)} to ${fmtPct(warm.cold_under_200, warm.cold_total)} instant on open`,
+      badge: `${Math.round(ratio)}× faster`,
+      bars: [
+        {
+          label: "first open",
+          valuePct: Math.max(1.5, (100 * coldMs) / maxMs),
+          valueText: fmtSec(cold.analysis_s),
+          emphasize: false,
+        },
+        {
+          label: "cached reopen",
+          valuePct: Math.max(1.5, (100 * warm.reopen_ms) / maxMs),
+          valueText: fmtMs(warm.reopen_ms),
+          emphasize: true,
+        },
+      ],
+    });
+  }
+  return groups;
+}
+
+export function buildConfigFlagGroups(projects: CrystalProject[]): BarCompareGroup[] {
+  const byProj = new Map(
+    projects.map((p) => [p.id, new Map(p.sessions.map((s) => [s.label, s]))]),
+  );
+  const lv = byProj.get("lavinmq");
+  const km = byProj.get("kemal");
+  const db = byProj.get("crystal-db");
+
+  const dbMicroRaw = db?.get("microlite");
+  const dbMicroCfg = db?.get("microlite (src/db.cr)");
+  const kmClrRaw = km?.get("clear-ls (cold)");
+  const kmClrCfg = km?.get("clear-ls (src/kemal.cr)");
+  const dbClrRaw = db?.get("clear-ls (cold)");
+  const dbClrCfg = db?.get("clear-ls (src/db.cr)");
+  const lvMicro = lv?.get("microlite");
+  const lvMacros = lv?.get("microlite (--macros)");
+
+  const ramMax = Math.max(
+    kmClrRaw?.peak_tree_mb ?? 0,
+    dbClrRaw?.peak_tree_mb ?? 0,
+    lvMacros?.peak_tree_mb ?? 0,
+    4000,
+  );
+
+  const groups: BarCompareGroup[] = [];
+
+  if (dbMicroRaw && dbMicroCfg) {
+    groups.push({
+      title: "crystal-db (microlite)",
+      note: "saved-file accuracy",
+      bars: [
+        {
+          label: "no config",
+          valuePct: pct(dbMicroRaw.steady_under_200, dbMicroRaw.steady_total),
+          valueText: fmtPct(dbMicroRaw.steady_under_200, dbMicroRaw.steady_total),
+          emphasize: false,
+        },
+        {
+          label: ".microlite.json",
+          valuePct: pct(dbMicroCfg.steady_under_200, dbMicroCfg.steady_total),
+          valueText: fmtPct(dbMicroCfg.steady_under_200, dbMicroCfg.steady_total),
+          emphasize: true,
+        },
+      ],
+    });
+  }
+
+  if (kmClrRaw && kmClrCfg && kmClrRaw.peak_tree_mb !== null && kmClrCfg.peak_tree_mb !== null) {
+    groups.push({
+      title: "kemal (clear-ls)",
+      note: `peak RAM, ${kmClrRaw.diagnostics?.clean_errors ?? 0} to ${kmClrCfg.diagnostics?.clean_errors ?? 0} errors`,
+      bars: [
+        {
+          label: "no config",
+          valuePct: Math.max(1.5, (100 * kmClrRaw.peak_tree_mb) / ramMax),
+          valueText: fmtRam(kmClrRaw.peak_tree_mb),
+          emphasize: false,
+        },
+        {
+          label: "compiler.entries",
+          valuePct: Math.max(1.5, (100 * kmClrCfg.peak_tree_mb) / ramMax),
+          valueText: fmtRam(kmClrCfg.peak_tree_mb),
+          emphasize: true,
+        },
+      ],
+    });
+  }
+
+  if (dbClrRaw && dbClrCfg && dbClrRaw.peak_tree_mb !== null && dbClrCfg.peak_tree_mb !== null) {
+    groups.push({
+      title: "crystal-db (clear-ls)",
+      note: `peak RAM, ${dbClrRaw.diagnostics?.clean_errors ?? 0} to ${dbClrCfg.diagnostics?.clean_errors ?? 0} errors`,
+      bars: [
+        {
+          label: "no config",
+          valuePct: Math.max(1.5, (100 * dbClrRaw.peak_tree_mb) / ramMax),
+          valueText: fmtRam(dbClrRaw.peak_tree_mb),
+          emphasize: false,
+        },
+        {
+          label: "compiler.entries",
+          valuePct: Math.max(1.5, (100 * dbClrCfg.peak_tree_mb) / ramMax),
+          valueText: fmtRam(dbClrCfg.peak_tree_mb),
+          emphasize: true,
+        },
+      ],
+    });
+  }
+
+  if (lvMicro && lvMacros && !microliteMacrosDiffers(projects) && lvMicro.peak_tree_mb !== null && lvMacros.peak_tree_mb !== null) {
+    groups.push({
+      title: "lavinmq (microlite)",
+      note: "peak RAM, 0 accuracy gain",
+      bars: [
+        {
+          label: "default",
+          valuePct: Math.max(1.5, (100 * lvMicro.peak_tree_mb) / ramMax),
+          valueText: fmtRam(lvMicro.peak_tree_mb),
+          emphasize: true,
+        },
+        {
+          label: "--macros",
+          valuePct: Math.max(1.5, (100 * lvMacros.peak_tree_mb) / ramMax),
+          valueText: fmtRam(lvMacros.peak_tree_mb),
+          emphasize: false,
+        },
+      ],
+    });
+  }
+
+  return groups;
+}
+
+export function formatCliCacheNote(row: CliRow): string {
+  return row.source === "Compiled snapshot" ? "from disk snapshot" : "from AST analyzer";
+}
+
+export function shortFailure(failure: string | null): string | null {
+  if (!failure) return null;
+  if (failure.startsWith("SIGSEGV")) return "SIGSEGV";
+  if (failure.startsWith("timeout")) return "timeout";
+  if (failure.startsWith("exit ")) {
+    return failure.split(" at ")[0].split(" during ")[0];
+  }
+  return failure.slice(0, 18);
+}
 
 export function pct(hits: number, total: number): number {
   return total > 0 ? (100 * hits) / total : 0;
@@ -198,6 +710,11 @@ export function fmtRam(mb: number | null): string {
   if (mb === null) return "—";
   if (mb >= 1000) return `${(mb / 1000).toFixed(2)} GB`;
   return `${Math.round(mb)} MB`;
+}
+
+export function fmtMb(mb: number | null): string {
+  if (mb === null) return "—";
+  return `${mb.toFixed(1)} MB`;
 }
 
 export function fmtLoc(loc: number): string {

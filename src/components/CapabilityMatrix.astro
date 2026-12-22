@@ -1,0 +1,229 @@
+---
+import {
+  CAPABILITY_GROUPS,
+  fmtMb,
+  type CapabilityServer,
+} from "../lib/benchmarks";
+
+interface Props {
+  id?: string;
+  heading: string;
+  subtitle: string;
+  footnote: string;
+  servers: CapabilityServer[];
+  showLanguage?: boolean;
+  showBinarySize?: boolean;
+}
+
+const {
+  id,
+  heading,
+  subtitle,
+  footnote,
+  servers,
+  showLanguage = true,
+  showBinarySize = false,
+} = Astro.props;
+
+const coveredCapabilities = new Set(
+  CAPABILITY_GROUPS.flatMap((g) => g.items.map((item) => item.key)),
+);
+const totalCapabilities = coveredCapabilities.size;
+
+for (const srv of servers) {
+  for (const key of srv.providers) {
+    if (!coveredCapabilities.has(key)) {
+      throw new Error(`Uncovered LSP capability "${key}" for ${srv.server}`);
+    }
+  }
+}
+
+const providerSets = new Map(servers.map((s) => [s.server, new Set(s.providers)]));
+const pendingSets = new Map(
+  servers.map((s) => [s.server, new Set(s.pendingProviders ?? [])]),
+);
+const tableMinW = servers.length >= 6 ? "min-w-[57rem]" : "min-w-[44rem]";
+---
+
+<div id={id} class="space-y-3" data-expand-table>
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div class="space-y-1">
+      <h3 class="type-subsection font-semibold text-ink">{heading}</h3>
+      <p class="type-meta text-neutral-600">{subtitle}</p>
+    </div>
+    <button
+      type="button"
+      data-expand-toggle-all
+      class="type-meta cursor-pointer text-neutral-600 underline underline-offset-4 hover:text-ink"
+    >
+      Expand all
+    </button>
+  </div>
+
+  <div class="overflow-x-auto rounded-xs border border-neutral-300 bg-white">
+    <table class={`w-full ${tableMinW} table-fixed border-collapse text-left`}>
+      <colgroup>
+        <col class="w-52" />
+        {servers.map(() => <col />)}
+      </colgroup>
+      <thead>
+        <tr class="divide-x divide-neutral-200 border-b border-neutral-300 bg-paper">
+          <th class="type-meta px-3 py-2.5 font-semibold text-ink">Category</th>
+          {
+            servers.map((srv) => (
+              <th
+                class={
+                  srv.isMarmennill
+                    ? "type-meta bg-paper px-2 py-2.5 text-center font-normal whitespace-nowrap text-ink"
+                    : "type-meta px-2 py-2.5 text-center font-normal whitespace-nowrap text-ink"
+                }
+                title={srv.version}
+              >
+                <span class="block font-mono text-ink">{srv.server}</span>
+                {showLanguage ? (
+                  <span class="block text-neutral-600">{srv.language}</span>
+                ) : srv.version ? (
+                  <span class="block text-neutral-600">
+                    {srv.version.split(" ")[0].split("+")[0].replace(/^v/, "")}
+                  </span>
+                ) : null}
+              </th>
+            ))
+          }
+        </tr>
+      </thead>
+      <tbody>
+        {
+          showBinarySize && (
+            <tr class="divide-x divide-neutral-200 border-b border-neutral-300 bg-clipping">
+              <th scope="row" class="type-meta px-3 py-2 font-semibold whitespace-nowrap text-ink">
+                Binary (MB)
+              </th>
+              {servers.map((srv) => (
+                <td
+                  class={`type-meta px-3 py-2 text-center tabular-nums whitespace-nowrap text-ink ${srv.isMarmennill ? "bg-paper/70 font-semibold" : ""}`}
+                >
+                  {fmtMb(srv.binary_mb)}
+                </td>
+              ))}
+            </tr>
+          )
+        }
+        {
+          CAPABILITY_GROUPS.map((group, groupIdx) => {
+            const topBorder = groupIdx === 0 ? "" : "border-t border-neutral-300";
+            return (
+              <>
+                <tr
+                  data-expand-group-row={group.id}
+                  class={`cursor-pointer divide-x divide-neutral-200 bg-white transition-colors hover:bg-clipping ${topBorder}`}
+                >
+                  <th
+                    scope="row"
+                    data-expand-head={group.id}
+                    class="type-meta px-3 py-2.5 font-semibold whitespace-nowrap text-ink"
+                  >
+                    <button
+                      type="button"
+                      aria-expanded="false"
+                      data-expand-toggle={group.id}
+                      class="inline-flex cursor-pointer items-center gap-1.5 text-left font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                    >
+                      <span class="material-symbols-outlined cap-chevron text-base leading-none text-neutral-600" aria-hidden="true">chevron_right</span>
+                      <span>{group.category}</span>
+                    </button>
+                  </th>
+                  {servers.map((srv) => {
+                    const set = providerSets.get(srv.server);
+                    const pending = pendingSets.get(srv.server);
+                    const knownItems = group.items.filter((item) => !pending?.has(item.key));
+                    const count = knownItems.filter((item) => set?.has(item.key)).length;
+                    const denom = knownItems.length;
+                    const colSurface = srv.isMarmennill ? "bg-paper/70" : "";
+                    return (
+                      <td
+                        class={`type-meta px-3 py-2.5 text-center font-semibold tabular-nums whitespace-nowrap text-ink ${colSurface}`}
+                        title={denom < group.items.length ? `${group.items.length - denom} provider(s) pending rerun` : undefined}
+                      >{count}<span class="font-normal text-neutral-500">/{denom}</span></td>
+                    );
+                  })}
+                </tr>
+                {group.items.map((item, itemIdx) => (
+                  <tr
+                    data-expand-child={group.id}
+                    class={`hidden divide-x divide-neutral-200 bg-clipping transition-colors hover:bg-paper ${itemIdx === 0 ? "border-t border-neutral-300" : "border-t border-neutral-200"}`}
+                  >
+                    <td
+                      class="cap-child-rail type-meta py-1.5 pr-3 pl-8 whitespace-nowrap text-neutral-700"
+                      title={`${item.key}Provider`}
+                    >
+                      {item.label}
+                    </td>
+                    {servers.map((srv) => {
+                      const supported = providerSets.get(srv.server)?.has(item.key) ?? false;
+                      const isPending = pendingSets.get(srv.server)?.has(item.key) ?? false;
+                      const colSurface = srv.isMarmennill ? "bg-paper/70" : "";
+                      return (
+                        <td
+                          class={`type-meta px-3 py-1.5 text-center whitespace-nowrap ${colSurface}`}
+                          title={
+                            supported
+                              ? "Supported"
+                              : isPending
+                                ? "Will populate on next benchmark rerun"
+                                : "Not advertised"
+                          }
+                        >
+                          {supported ? (
+                            <>
+                              <span
+                                class="material-symbols-outlined material-symbols-filled align-middle text-lg leading-none text-positive"
+                                aria-hidden="true"
+                              >
+                                check_circle
+                              </span>
+                              <span class="sr-only">Supported</span>
+                            </>
+                          ) : isPending ? (
+                            <span class="text-neutral-500">Pending</span>
+                          ) : (
+                            <>
+                              <span
+                                class="material-symbols-outlined material-symbols-filled align-middle text-lg leading-none text-negative"
+                                aria-hidden="true"
+                              >
+                                cancel
+                              </span>
+                              <span class="sr-only">Not advertised</span>
+                            </>
+                          )}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </>
+            );
+          })
+        }
+      </tbody>
+      <tfoot>
+        <tr class="divide-x divide-neutral-200 border-t-2 border-neutral-300 bg-paper">
+          <th scope="row" class="type-meta px-3 py-2.5 font-semibold text-ink">
+            Total advertised
+          </th>
+          {
+            servers.map((srv) => {
+              const denom = totalCapabilities - (srv.pendingProviders?.length ?? 0);
+              return (
+                <td class="type-meta px-3 py-2.5 text-center font-semibold tabular-nums text-ink">{srv.providers.length}<span class="font-normal text-neutral-500">/{denom}</span></td>
+              );
+            })
+          }
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <p class="type-meta text-neutral-600">{footnote}</p>
+</div>

@@ -1,14 +1,15 @@
 {
   "meta": {
     "version": "0.21.0",
-    "commit": "3301877",
-    "date": "18 Dec 2026",
+    "commit": "408d756",
+    "date": "21 Dec 2026",
     "crystal": "1.22.3",
     "seed": 20261217,
-    "suite_version": "v1",
-    "probes_total": 760,
-    "probes_per_project": 190,
-    "steady_per_project": 170
+    "suite_version": "v2",
+    "probes_total": 1265,
+    "steady_total": 1073,
+    "dirty_total": 192,
+    "opening_total": 80
   },
   "crystal": [
     {
@@ -16,109 +17,281 @@
       "title": "LavinMQ",
       "loc": "33.4k LOC",
       "kind": "Application",
+      "steady_total": 270,
+      "dirty_total": 48,
+      "opening_total": 20,
       "sessions": [
         {
           "label": "marmennill (lightweight)",
           "server": "marmennill",
           "mode": "lightweight",
           "isMarmennill": true,
+          "failure": null,
           "analysis_s": null,
           "reopen_ms": null,
           "cold_under_200": 0,
+          "cold_hits": 13,
           "cold_total": 20,
-          "steady_under_200": 137,
-          "steady_total": 170,
-          "steady_p50": 6.64,
-          "steady_p95": 98.5,
-          "dirty_p50": 61.14,
-          "dirty_p95": 90.51,
-          "parent_mb": 430.0,
-          "peak_tree_mb": 468.3,
+          "cold_p50": 829.03,
+          "steady_under_200": 222,
+          "steady_hits": 223,
+          "steady_total": 270,
+          "steady_p50": 3.69,
+          "steady_p95": 82.92,
+          "dirty_under_200": 41,
+          "dirty_hits": 41,
+          "dirty_total": 48,
+          "dirty_p50": 30.27,
+          "dirty_p95": 143.25,
+          "parent_mb": 430.6,
+          "peak_tree_mb": 448.9,
           "accuracy": {
             "definition": {
-              "hits": 33,
-              "total": 35
+              "total": 35,
+              "hits": 31
             },
             "typeDefinition": {
-              "hits": 19,
-              "total": 25
+              "total": 25,
+              "hits": 20
+            },
+            "implementation": {
+              "total": 10,
+              "hits": 10
             },
             "hover": {
-              "hits": 30,
-              "total": 35
+              "total": 35,
+              "hits": 23
             },
             "references": {
-              "hits": 16,
-              "total": 20
+              "total": 20,
+              "hits": 14
             },
             "completion": {
-              "hits": 21,
-              "total": 25
+              "total": 25,
+              "hits": 19
             },
             "rename": {
-              "hits": 11,
-              "total": 15
+              "total": 15,
+              "hits": 8
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 13
             },
             "inlayHint": {
-              "hits": 9,
-              "total": 15
+              "total": 15,
+              "hits": 11
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 14
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 10
+            },
+            "semanticTokens": {
+              "total": 5,
+              "hits": 5
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "formatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "rangeFormatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 2
             },
             "dirty": {
-              "hits": 15,
-              "total": 20
+              "total": 20,
+              "hits": 18
+            },
+            "broken": {
+              "total": 10,
+              "hits": 8
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 3
+            },
+            "negative": {
+              "total": 10,
+              "hits": 10
             }
-          }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 4,
+            "top5": 5,
+            "mrr": 0.199
+          },
+          "diagnostics": {
+            "syntax_err_ms": 0.51,
+            "syntax_clear_ms": 1.4,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": null,
+            "type_clear_ms": null,
+            "clean_errors": 0
+          },
+          "save_cycle": null
         },
         {
           "label": "marmennill (cold compile)",
           "server": "marmennill",
           "mode": "cold_compile",
           "isMarmennill": true,
-          "analysis_s": 22.642,
+          "failure": null,
+          "analysis_s": 34.407,
           "reopen_ms": null,
           "cold_under_200": 0,
+          "cold_hits": 13,
           "cold_total": 20,
-          "steady_under_200": 164,
-          "steady_total": 170,
-          "steady_p50": 18.59,
-          "steady_p95": 51.24,
-          "dirty_p50": 42.82,
-          "dirty_p95": 99.0,
-          "parent_mb": 404.2,
-          "peak_tree_mb": 1961.2,
+          "cold_p50": 1018.01,
+          "steady_under_200": 255,
+          "steady_hits": 256,
+          "steady_total": 270,
+          "steady_p50": 3.69,
+          "steady_p95": 37.73,
+          "dirty_under_200": 45,
+          "dirty_hits": 45,
+          "dirty_total": 48,
+          "dirty_p50": 20.71,
+          "dirty_p95": 79.7,
+          "parent_mb": 481,
+          "peak_tree_mb": 2117.8,
           "accuracy": {
             "definition": {
-              "hits": 35,
-              "total": 35
+              "total": 35,
+              "hits": 35
             },
             "typeDefinition": {
-              "hits": 25,
-              "total": 25
+              "total": 25,
+              "hits": 25
+            },
+            "implementation": {
+              "total": 10,
+              "hits": 10
             },
             "hover": {
-              "hits": 35,
-              "total": 35
+              "total": 35,
+              "hits": 35
             },
             "references": {
-              "hits": 18,
-              "total": 20
+              "total": 20,
+              "hits": 16
             },
             "completion": {
-              "hits": 25,
-              "total": 25
+              "total": 25,
+              "hits": 25
             },
             "rename": {
-              "hits": 11,
-              "total": 15
+              "total": 15,
+              "hits": 8
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 12
             },
             "inlayHint": {
-              "hits": 15,
-              "total": 15
+              "total": 15,
+              "hits": 15
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 15
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 10
+            },
+            "semanticTokens": {
+              "total": 5,
+              "hits": 5
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "formatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "rangeFormatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 2
             },
             "dirty": {
-              "hits": 20,
-              "total": 20
+              "total": 20,
+              "hits": 19
+            },
+            "broken": {
+              "total": 10,
+              "hits": 10
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 4
+            },
+            "negative": {
+              "total": 10,
+              "hits": 10
             }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 2,
+            "top5": 7,
+            "mrr": 0.181
+          },
+          "diagnostics": {
+            "syntax_err_ms": 0.67,
+            "syntax_clear_ms": 0.61,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": 7644.17,
+            "type_clear_ms": 11241.43,
+            "clean_errors": 0
+          },
+          "save_cycle": {
+            "noop_save_recompiled": true,
+            "noop_save_ms": 10987.27,
+            "edit_save_recompiled": true,
+            "edit_save_ms": 9894.11
           }
         },
         {
@@ -126,51 +299,138 @@
           "server": "marmennill",
           "mode": "disk_cache",
           "isMarmennill": true,
-          "analysis_s": 10.855,
-          "reopen_ms": 364.95,
-          "cold_under_200": 6,
+          "failure": null,
+          "analysis_s": 19.084,
+          "reopen_ms": 669.36,
+          "cold_under_200": 20,
+          "cold_hits": 20,
           "cold_total": 20,
-          "steady_under_200": 164,
-          "steady_total": 170,
-          "steady_p50": 18.11,
-          "steady_p95": 49.79,
-          "dirty_p50": 42.66,
-          "dirty_p95": 91.35,
-          "parent_mb": 413.1,
-          "peak_tree_mb": 1637.9,
+          "cold_p50": 146.81,
+          "steady_under_200": 255,
+          "steady_hits": 256,
+          "steady_total": 270,
+          "steady_p50": 3.75,
+          "steady_p95": 23.89,
+          "dirty_under_200": 44,
+          "dirty_hits": 45,
+          "dirty_total": 48,
+          "dirty_p50": 19.73,
+          "dirty_p95": 78.27,
+          "parent_mb": 500.7,
+          "peak_tree_mb": 2143.3,
           "accuracy": {
             "definition": {
-              "hits": 35,
-              "total": 35
+              "total": 35,
+              "hits": 35
             },
             "typeDefinition": {
-              "hits": 25,
-              "total": 25
+              "total": 25,
+              "hits": 25
+            },
+            "implementation": {
+              "total": 10,
+              "hits": 10
             },
             "hover": {
-              "hits": 35,
-              "total": 35
+              "total": 35,
+              "hits": 35
             },
             "references": {
-              "hits": 18,
-              "total": 20
+              "total": 20,
+              "hits": 16
             },
             "completion": {
-              "hits": 25,
-              "total": 25
+              "total": 25,
+              "hits": 25
             },
             "rename": {
-              "hits": 11,
-              "total": 15
+              "total": 15,
+              "hits": 8
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 12
             },
             "inlayHint": {
-              "hits": 15,
-              "total": 15
+              "total": 15,
+              "hits": 15
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 15
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 10
+            },
+            "semanticTokens": {
+              "total": 5,
+              "hits": 5
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "formatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "rangeFormatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 2
             },
             "dirty": {
-              "hits": 20,
-              "total": 20
+              "total": 20,
+              "hits": 19
+            },
+            "broken": {
+              "total": 10,
+              "hits": 10
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 4
+            },
+            "negative": {
+              "total": 10,
+              "hits": 10
             }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 2,
+            "top5": 7,
+            "mrr": 0.181
+          },
+          "diagnostics": {
+            "syntax_err_ms": 0.54,
+            "syntax_clear_ms": 0.6,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": 7363.65,
+            "type_clear_ms": 11820.62,
+            "clean_errors": 0
+          },
+          "save_cycle": {
+            "noop_save_recompiled": true,
+            "noop_save_ms": 9819.05,
+            "edit_save_recompiled": true,
+            "edit_save_ms": 10395.76
           }
         },
         {
@@ -178,51 +438,670 @@
           "server": "microlite",
           "mode": null,
           "isMarmennill": false,
-          "analysis_s": 4.721,
+          "failure": null,
+          "analysis_s": 4.769,
           "reopen_ms": null,
           "cold_under_200": 0,
+          "cold_hits": 11,
           "cold_total": 20,
-          "steady_under_200": 122,
-          "steady_total": 170,
-          "steady_p50": 1.35,
-          "steady_p95": 11.54,
-          "dirty_p50": 12.96,
-          "dirty_p95": 43.22,
-          "parent_mb": 169.2,
-          "peak_tree_mb": 169.3,
+          "cold_p50": 2106.48,
+          "steady_under_200": 200,
+          "steady_hits": 203,
+          "steady_total": 270,
+          "steady_p50": 0.94,
+          "steady_p95": 15.36,
+          "dirty_under_200": 25,
+          "dirty_hits": 27,
+          "dirty_total": 48,
+          "dirty_p50": 15.26,
+          "dirty_p95": 274.17,
+          "parent_mb": 204.5,
+          "peak_tree_mb": 205.7,
           "accuracy": {
             "definition": {
-              "hits": 29,
-              "total": 35
+              "total": 35,
+              "hits": 28
             },
             "typeDefinition": {
-              "hits": 17,
-              "total": 25
+              "total": 25,
+              "hits": 19
+            },
+            "implementation": {
+              "total": 10,
+              "hits": 9
             },
             "hover": {
-              "hits": 22,
-              "total": 35
+              "total": 35,
+              "hits": 17
             },
             "references": {
-              "hits": 13,
-              "total": 20
+              "total": 20,
+              "hits": 16
             },
             "completion": {
-              "hits": 22,
-              "total": 25
+              "total": 25,
+              "hits": 20
             },
             "rename": {
-              "hits": 9,
-              "total": 15
+              "total": 15,
+              "hits": 6
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 12
             },
             "inlayHint": {
-              "hits": 10,
-              "total": 15
+              "total": 15,
+              "hits": 10
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 12
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 10
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 0
             },
             "dirty": {
-              "hits": 13,
-              "total": 20
+              "total": 20,
+              "hits": 14
+            },
+            "broken": {
+              "total": 10,
+              "hits": 10
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 3
+            },
+            "negative": {
+              "total": 10,
+              "hits": 9
             }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 0,
+            "top5": 0,
+            "mrr": 0.022
+          },
+          "diagnostics": {
+            "syntax_err_ms": 1.89,
+            "syntax_clear_ms": 1.1,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": null,
+            "type_clear_ms": null,
+            "clean_errors": 0
+          },
+          "save_cycle": {
+            "noop_save_recompiled": false,
+            "noop_save_ms": null,
+            "edit_save_recompiled": false,
+            "edit_save_ms": null
+          }
+        },
+        {
+          "label": "microlite (--macros)",
+          "server": "microlite",
+          "mode": "macros",
+          "isMarmennill": false,
+          "failure": null,
+          "analysis_s": 18.268,
+          "reopen_ms": null,
+          "cold_under_200": 0,
+          "cold_hits": 11,
+          "cold_total": 20,
+          "cold_p50": 2084.64,
+          "steady_under_200": 199,
+          "steady_hits": 203,
+          "steady_total": 270,
+          "steady_p50": 1.06,
+          "steady_p95": 14.39,
+          "dirty_under_200": 18,
+          "dirty_hits": 27,
+          "dirty_total": 48,
+          "dirty_p50": 154.65,
+          "dirty_p95": 350.98,
+          "parent_mb": 209.9,
+          "peak_tree_mb": 1907.4,
+          "accuracy": {
+            "definition": {
+              "total": 35,
+              "hits": 28
+            },
+            "typeDefinition": {
+              "total": 25,
+              "hits": 19
+            },
+            "implementation": {
+              "total": 10,
+              "hits": 9
+            },
+            "hover": {
+              "total": 35,
+              "hits": 17
+            },
+            "references": {
+              "total": 20,
+              "hits": 16
+            },
+            "completion": {
+              "total": 25,
+              "hits": 20
+            },
+            "rename": {
+              "total": 15,
+              "hits": 6
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 12
+            },
+            "inlayHint": {
+              "total": 15,
+              "hits": 10
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 12
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 10
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 0
+            },
+            "dirty": {
+              "total": 20,
+              "hits": 14
+            },
+            "broken": {
+              "total": 10,
+              "hits": 10
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 3
+            },
+            "negative": {
+              "total": 10,
+              "hits": 9
+            }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 0,
+            "top5": 0,
+            "mrr": 0.022
+          },
+          "diagnostics": {
+            "syntax_err_ms": 1.71,
+            "syntax_clear_ms": 1.42,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": null,
+            "type_clear_ms": null,
+            "clean_errors": 1
+          },
+          "save_cycle": {
+            "noop_save_recompiled": true,
+            "noop_save_ms": 5318.32,
+            "edit_save_recompiled": true,
+            "edit_save_ms": 5544.87
+          }
+        },
+        {
+          "label": "clear-ls (cold)",
+          "server": "clear-ls",
+          "mode": null,
+          "isMarmennill": false,
+          "failure": null,
+          "analysis_s": 10.78,
+          "reopen_ms": null,
+          "cold_under_200": 14,
+          "cold_hits": 16,
+          "cold_total": 20,
+          "cold_p50": 178.84,
+          "steady_under_200": 219,
+          "steady_hits": 222,
+          "steady_total": 270,
+          "steady_p50": 0.6,
+          "steady_p95": 23.73,
+          "dirty_under_200": 38,
+          "dirty_hits": 38,
+          "dirty_total": 48,
+          "dirty_p50": 14.68,
+          "dirty_p95": 67.02,
+          "parent_mb": 593.6,
+          "peak_tree_mb": 1699.3,
+          "accuracy": {
+            "definition": {
+              "total": 35,
+              "hits": 30
+            },
+            "typeDefinition": {
+              "total": 25,
+              "hits": 19
+            },
+            "implementation": {
+              "total": 10,
+              "hits": 10
+            },
+            "hover": {
+              "total": 35,
+              "hits": 22
+            },
+            "references": {
+              "total": 20,
+              "hits": 15
+            },
+            "completion": {
+              "total": 25,
+              "hits": 21
+            },
+            "rename": {
+              "total": 15,
+              "hits": 7
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 15
+            },
+            "inlayHint": {
+              "total": 15,
+              "hits": 11
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 14
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 9
+            },
+            "semanticTokens": {
+              "total": 5,
+              "hits": 5
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "formatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "rangeFormatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 0
+            },
+            "dirty": {
+              "total": 20,
+              "hits": 15
+            },
+            "broken": {
+              "total": 10,
+              "hits": 10
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 3
+            },
+            "negative": {
+              "total": 10,
+              "hits": 9
+            }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 4,
+            "top5": 5,
+            "mrr": 0.202
+          },
+          "diagnostics": {
+            "syntax_err_ms": null,
+            "syntax_clear_ms": null,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": 7994.31,
+            "type_clear_ms": 9282.99,
+            "clean_errors": 0
+          },
+          "save_cycle": {
+            "noop_save_recompiled": true,
+            "noop_save_ms": 8925.56,
+            "edit_save_recompiled": true,
+            "edit_save_ms": 8731.69
+          }
+        },
+        {
+          "label": "clear-ls (disk cache)",
+          "server": "clear-ls",
+          "mode": "disk_cache",
+          "isMarmennill": false,
+          "failure": null,
+          "analysis_s": 7.393,
+          "reopen_ms": 407.1,
+          "cold_under_200": 0,
+          "cold_hits": 16,
+          "cold_total": 20,
+          "cold_p50": 311.38,
+          "steady_under_200": 220,
+          "steady_hits": 222,
+          "steady_total": 270,
+          "steady_p50": 0.48,
+          "steady_p95": 15.33,
+          "dirty_under_200": 38,
+          "dirty_hits": 38,
+          "dirty_total": 48,
+          "dirty_p50": 18.48,
+          "dirty_p95": 56.75,
+          "parent_mb": 554.9,
+          "peak_tree_mb": 1621.2,
+          "accuracy": {
+            "definition": {
+              "total": 35,
+              "hits": 30
+            },
+            "typeDefinition": {
+              "total": 25,
+              "hits": 19
+            },
+            "implementation": {
+              "total": 10,
+              "hits": 10
+            },
+            "hover": {
+              "total": 35,
+              "hits": 22
+            },
+            "references": {
+              "total": 20,
+              "hits": 15
+            },
+            "completion": {
+              "total": 25,
+              "hits": 21
+            },
+            "rename": {
+              "total": 15,
+              "hits": 7
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 15
+            },
+            "inlayHint": {
+              "total": 15,
+              "hits": 11
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 14
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 9
+            },
+            "semanticTokens": {
+              "total": 5,
+              "hits": 5
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "formatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "rangeFormatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 0
+            },
+            "dirty": {
+              "total": 20,
+              "hits": 15
+            },
+            "broken": {
+              "total": 10,
+              "hits": 10
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 3
+            },
+            "negative": {
+              "total": 10,
+              "hits": 9
+            }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 4,
+            "top5": 5,
+            "mrr": 0.202
+          },
+          "diagnostics": {
+            "syntax_err_ms": null,
+            "syntax_clear_ms": null,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": 7801.89,
+            "type_clear_ms": 9156.18,
+            "clean_errors": 0
+          },
+          "save_cycle": {
+            "noop_save_recompiled": true,
+            "noop_save_ms": 8816.3,
+            "edit_save_recompiled": true,
+            "edit_save_ms": 9127.81
+          }
+        },
+        {
+          "label": "clear-ls (no compiler)",
+          "server": "clear-ls",
+          "mode": "no_compiler",
+          "isMarmennill": false,
+          "failure": null,
+          "analysis_s": 1.159,
+          "reopen_ms": null,
+          "cold_under_200": 16,
+          "cold_hits": 16,
+          "cold_total": 20,
+          "cold_p50": 134.46,
+          "steady_under_200": 220,
+          "steady_hits": 221,
+          "steady_total": 270,
+          "steady_p50": 0.33,
+          "steady_p95": 16.75,
+          "dirty_under_200": 38,
+          "dirty_hits": 38,
+          "dirty_total": 48,
+          "dirty_p50": 15.86,
+          "dirty_p95": 39.17,
+          "parent_mb": 421.8,
+          "peak_tree_mb": 522.6,
+          "accuracy": {
+            "definition": {
+              "total": 35,
+              "hits": 30
+            },
+            "typeDefinition": {
+              "total": 25,
+              "hits": 19
+            },
+            "implementation": {
+              "total": 10,
+              "hits": 10
+            },
+            "hover": {
+              "total": 35,
+              "hits": 22
+            },
+            "references": {
+              "total": 20,
+              "hits": 15
+            },
+            "completion": {
+              "total": 25,
+              "hits": 21
+            },
+            "rename": {
+              "total": 15,
+              "hits": 7
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 15
+            },
+            "inlayHint": {
+              "total": 15,
+              "hits": 10
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 14
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 9
+            },
+            "semanticTokens": {
+              "total": 5,
+              "hits": 5
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "formatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "rangeFormatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 0
+            },
+            "dirty": {
+              "total": 20,
+              "hits": 15
+            },
+            "broken": {
+              "total": 10,
+              "hits": 10
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 3
+            },
+            "negative": {
+              "total": 10,
+              "hits": 9
+            }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 4,
+            "top5": 5,
+            "mrr": 0.203
+          },
+          "diagnostics": {
+            "syntax_err_ms": null,
+            "syntax_clear_ms": null,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": null,
+            "type_clear_ms": null,
+            "clean_errors": 0
+          },
+          "save_cycle": {
+            "noop_save_recompiled": false,
+            "noop_save_ms": null,
+            "edit_save_recompiled": false,
+            "edit_save_ms": null
           }
         },
         {
@@ -230,35 +1109,110 @@
           "server": "crystalline",
           "mode": null,
           "isMarmennill": false,
-          "analysis_s": 6.436,
+          "failure": null,
+          "analysis_s": 7.94,
           "reopen_ms": null,
           "cold_under_200": 7,
+          "cold_hits": 7,
           "cold_total": 20,
-          "steady_under_200": 44,
-          "steady_total": 170,
-          "steady_p50": 84.06,
-          "steady_p95": 503.25,
-          "dirty_p50": 419.6,
-          "dirty_p95": 982.36,
-          "parent_mb": 1652.2,
-          "peak_tree_mb": 1652.4,
+          "cold_p50": 113.24,
+          "steady_under_200": 95,
+          "steady_hits": 126,
+          "steady_total": 270,
+          "steady_p50": 48.84,
+          "steady_p95": 897.5,
+          "dirty_under_200": 19,
+          "dirty_hits": 27,
+          "dirty_total": 48,
+          "dirty_p50": 57.33,
+          "dirty_p95": 1015.44,
+          "parent_mb": 2074.5,
+          "peak_tree_mb": 3985.2,
           "accuracy": {
             "definition": {
-              "hits": 28,
-              "total": 35
+              "total": 35,
+              "hits": 31
             },
             "hover": {
-              "hits": 18,
-              "total": 35
+              "total": 35,
+              "hits": 22
             },
             "completion": {
-              "hits": 22,
-              "total": 25
+              "total": 25,
+              "hits": 24
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 7
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 10
+            },
+            "semanticTokens": {
+              "total": 5,
+              "hits": 5
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 0
+            },
+            "formatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "rangeFormatting": {
+              "total": 5,
+              "hits": 5
             },
             "dirty": {
-              "hits": 13,
-              "total": 20
+              "total": 20,
+              "hits": 12
+            },
+            "broken": {
+              "total": 10,
+              "hits": 5
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 0
+            },
+            "negative": {
+              "total": 4,
+              "hits": 2
             }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 0,
+            "top5": 6,
+            "mrr": 0.102
+          },
+          "diagnostics": {
+            "syntax_err_ms": null,
+            "syntax_clear_ms": null,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": 5503.68,
+            "type_clear_ms": 5223.71,
+            "clean_errors": 0
+          },
+          "save_cycle": {
+            "noop_save_recompiled": true,
+            "noop_save_ms": 4673.86,
+            "edit_save_recompiled": true,
+            "edit_save_ms": 4226.83
           }
         }
       ]
@@ -268,109 +1222,281 @@
       "title": "Marmennill",
       "loc": "32.4k LOC",
       "kind": "Application",
+      "steady_total": 270,
+      "dirty_total": 48,
+      "opening_total": 20,
       "sessions": [
         {
           "label": "marmennill (lightweight)",
           "server": "marmennill",
           "mode": "lightweight",
           "isMarmennill": true,
+          "failure": null,
           "analysis_s": null,
           "reopen_ms": null,
           "cold_under_200": 0,
+          "cold_hits": 18,
           "cold_total": 20,
-          "steady_under_200": 136,
-          "steady_total": 170,
-          "steady_p50": 11.14,
-          "steady_p95": 126.78,
-          "dirty_p50": 80.49,
-          "dirty_p95": 168.37,
-          "parent_mb": 414.3,
-          "peak_tree_mb": 432.2,
+          "cold_p50": 866.21,
+          "steady_under_200": 218,
+          "steady_hits": 222,
+          "steady_total": 270,
+          "steady_p50": 8.77,
+          "steady_p95": 133.22,
+          "dirty_under_200": 36,
+          "dirty_hits": 40,
+          "dirty_total": 48,
+          "dirty_p50": 50.4,
+          "dirty_p95": 210.51,
+          "parent_mb": 557,
+          "peak_tree_mb": 557.2,
           "accuracy": {
             "definition": {
-              "hits": 29,
-              "total": 35
+              "total": 35,
+              "hits": 26
             },
             "typeDefinition": {
-              "hits": 21,
-              "total": 25
+              "total": 25,
+              "hits": 20
+            },
+            "implementation": {
+              "total": 10,
+              "hits": 7
             },
             "hover": {
-              "hits": 31,
-              "total": 35
+              "total": 35,
+              "hits": 29
             },
             "references": {
-              "hits": 14,
-              "total": 20
+              "total": 20,
+              "hits": 13
             },
             "completion": {
-              "hits": 18,
-              "total": 25
+              "total": 25,
+              "hits": 18
             },
             "rename": {
-              "hits": 12,
-              "total": 15
+              "total": 15,
+              "hits": 12
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 14
             },
             "inlayHint": {
-              "hits": 12,
-              "total": 15
+              "total": 15,
+              "hits": 9
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 14
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 10
+            },
+            "semanticTokens": {
+              "total": 5,
+              "hits": 5
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "formatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "rangeFormatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 4
             },
             "dirty": {
-              "hits": 14,
-              "total": 20
+              "total": 20,
+              "hits": 16
+            },
+            "broken": {
+              "total": 10,
+              "hits": 7
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 3
+            },
+            "negative": {
+              "total": 10,
+              "hits": 10
             }
-          }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 4,
+            "top5": 9,
+            "mrr": 0.243
+          },
+          "diagnostics": {
+            "syntax_err_ms": 2.57,
+            "syntax_clear_ms": 4.47,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": null,
+            "type_clear_ms": null,
+            "clean_errors": 0
+          },
+          "save_cycle": null
         },
         {
           "label": "marmennill (cold compile)",
           "server": "marmennill",
           "mode": "cold_compile",
           "isMarmennill": true,
-          "analysis_s": 26.613,
+          "failure": null,
+          "analysis_s": 26.573,
           "reopen_ms": null,
           "cold_under_200": 0,
+          "cold_hits": 18,
           "cold_total": 20,
-          "steady_under_200": 161,
-          "steady_total": 170,
-          "steady_p50": 26.24,
-          "steady_p95": 66.47,
-          "dirty_p50": 62.74,
-          "dirty_p95": 192.96,
-          "parent_mb": 504.8,
-          "peak_tree_mb": 3307.4,
+          "cold_p50": 904.16,
+          "steady_under_200": 255,
+          "steady_hits": 257,
+          "steady_total": 270,
+          "steady_p50": 4.06,
+          "steady_p95": 30.19,
+          "dirty_under_200": 47,
+          "dirty_hits": 48,
+          "dirty_total": 48,
+          "dirty_p50": 37.33,
+          "dirty_p95": 168.04,
+          "parent_mb": 795,
+          "peak_tree_mb": 3956.6,
           "accuracy": {
             "definition": {
-              "hits": 35,
-              "total": 35
+              "total": 35,
+              "hits": 35
             },
             "typeDefinition": {
-              "hits": 25,
-              "total": 25
+              "total": 25,
+              "hits": 25
+            },
+            "implementation": {
+              "total": 10,
+              "hits": 9
             },
             "hover": {
-              "hits": 35,
-              "total": 35
+              "total": 35,
+              "hits": 35
             },
             "references": {
-              "hits": 14,
-              "total": 20
+              "total": 20,
+              "hits": 14
             },
             "completion": {
-              "hits": 25,
-              "total": 25
+              "total": 25,
+              "hits": 25
             },
             "rename": {
-              "hits": 13,
-              "total": 15
+              "total": 15,
+              "hits": 13
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 14
             },
             "inlayHint": {
-              "hits": 15,
-              "total": 15
+              "total": 15,
+              "hits": 15
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 14
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 8
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 10
+            },
+            "semanticTokens": {
+              "total": 5,
+              "hits": 5
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "formatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "rangeFormatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 4
             },
             "dirty": {
-              "hits": 19,
-              "total": 20
+              "total": 20,
+              "hits": 20
+            },
+            "broken": {
+              "total": 10,
+              "hits": 10
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 4
+            },
+            "negative": {
+              "total": 10,
+              "hits": 10
             }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 2,
+            "top5": 10,
+            "mrr": 0.223
+          },
+          "diagnostics": {
+            "syntax_err_ms": 2.53,
+            "syntax_clear_ms": 2.74,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": 18479.14,
+            "type_clear_ms": 22081.4,
+            "clean_errors": 0
+          },
+          "save_cycle": {
+            "noop_save_recompiled": false,
+            "noop_save_ms": null,
+            "edit_save_recompiled": true,
+            "edit_save_ms": 21653.24
           }
         },
         {
@@ -378,51 +1504,138 @@
           "server": "marmennill",
           "mode": "disk_cache",
           "isMarmennill": true,
-          "analysis_s": 25.261,
-          "reopen_ms": 445.58,
-          "cold_under_200": 2,
+          "failure": null,
+          "analysis_s": 22.68,
+          "reopen_ms": 628.84,
+          "cold_under_200": 8,
+          "cold_hits": 20,
           "cold_total": 20,
-          "steady_under_200": 162,
-          "steady_total": 170,
-          "steady_p50": 26.99,
-          "steady_p95": 63.56,
-          "dirty_p50": 61.76,
-          "dirty_p95": 393.91,
-          "parent_mb": 546.4,
-          "peak_tree_mb": 3386.4,
+          "cold_p50": 206.74,
+          "steady_under_200": 255,
+          "steady_hits": 257,
+          "steady_total": 270,
+          "steady_p50": 4.08,
+          "steady_p95": 30.23,
+          "dirty_under_200": 46,
+          "dirty_hits": 48,
+          "dirty_total": 48,
+          "dirty_p50": 33.73,
+          "dirty_p95": 179.95,
+          "parent_mb": 847.6,
+          "peak_tree_mb": 4083.4,
           "accuracy": {
             "definition": {
-              "hits": 35,
-              "total": 35
+              "total": 35,
+              "hits": 35
             },
             "typeDefinition": {
-              "hits": 25,
-              "total": 25
+              "total": 25,
+              "hits": 25
+            },
+            "implementation": {
+              "total": 10,
+              "hits": 9
             },
             "hover": {
-              "hits": 35,
-              "total": 35
+              "total": 35,
+              "hits": 35
             },
             "references": {
-              "hits": 14,
-              "total": 20
+              "total": 20,
+              "hits": 14
             },
             "completion": {
-              "hits": 25,
-              "total": 25
+              "total": 25,
+              "hits": 25
             },
             "rename": {
-              "hits": 13,
-              "total": 15
+              "total": 15,
+              "hits": 13
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 14
             },
             "inlayHint": {
-              "hits": 15,
-              "total": 15
+              "total": 15,
+              "hits": 15
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 14
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 8
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 10
+            },
+            "semanticTokens": {
+              "total": 5,
+              "hits": 5
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "formatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "rangeFormatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 4
             },
             "dirty": {
-              "hits": 19,
-              "total": 20
+              "total": 20,
+              "hits": 20
+            },
+            "broken": {
+              "total": 10,
+              "hits": 10
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 4
+            },
+            "negative": {
+              "total": 10,
+              "hits": 10
             }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 2,
+            "top5": 10,
+            "mrr": 0.223
+          },
+          "diagnostics": {
+            "syntax_err_ms": 2.65,
+            "syntax_clear_ms": 2.7,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": 18210.53,
+            "type_clear_ms": 22444.21,
+            "clean_errors": 0
+          },
+          "save_cycle": {
+            "noop_save_recompiled": false,
+            "noop_save_ms": null,
+            "edit_save_recompiled": true,
+            "edit_save_ms": 24016.59
           }
         },
         {
@@ -430,51 +1643,670 @@
           "server": "microlite",
           "mode": null,
           "isMarmennill": false,
-          "analysis_s": 4.266,
+          "failure": null,
+          "analysis_s": 4.523,
           "reopen_ms": null,
           "cold_under_200": 0,
+          "cold_hits": 17,
           "cold_total": 20,
-          "steady_under_200": 135,
-          "steady_total": 170,
-          "steady_p50": 1.59,
-          "steady_p95": 12.22,
-          "dirty_p50": 8.14,
-          "dirty_p95": 91.13,
-          "parent_mb": 175.1,
-          "peak_tree_mb": 178.4,
+          "cold_p50": 2143.26,
+          "steady_under_200": 227,
+          "steady_hits": 228,
+          "steady_total": 270,
+          "steady_p50": 1.34,
+          "steady_p95": 26.43,
+          "dirty_under_200": 23,
+          "dirty_hits": 27,
+          "dirty_total": 48,
+          "dirty_p50": 57,
+          "dirty_p95": 791.91,
+          "parent_mb": 190.2,
+          "peak_tree_mb": 200.5,
           "accuracy": {
             "definition": {
-              "hits": 32,
-              "total": 35
+              "total": 35,
+              "hits": 34
             },
             "typeDefinition": {
-              "hits": 23,
-              "total": 25
+              "total": 25,
+              "hits": 24
+            },
+            "implementation": {
+              "total": 10,
+              "hits": 6
             },
             "hover": {
-              "hits": 27,
-              "total": 35
+              "total": 35,
+              "hits": 27
             },
             "references": {
-              "hits": 14,
-              "total": 20
+              "total": 20,
+              "hits": 15
             },
             "completion": {
-              "hits": 22,
-              "total": 25
+              "total": 25,
+              "hits": 24
             },
             "rename": {
-              "hits": 11,
-              "total": 15
+              "total": 15,
+              "hits": 10
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 14
             },
             "inlayHint": {
-              "hits": 6,
-              "total": 15
+              "total": 15,
+              "hits": 7
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 13
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 10
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 0
             },
             "dirty": {
-              "hits": 15,
-              "total": 20
+              "total": 20,
+              "hits": 16
+            },
+            "broken": {
+              "total": 10,
+              "hits": 7
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 4
+            },
+            "negative": {
+              "total": 10,
+              "hits": 9
             }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 0,
+            "top5": 0,
+            "mrr": 0.033
+          },
+          "diagnostics": {
+            "syntax_err_ms": 21.36,
+            "syntax_clear_ms": 12.98,
+            "type_err_unsaved_ms": 40.86,
+            "type_err_save_ms": null,
+            "type_clear_ms": 40.53,
+            "clean_errors": 0
+          },
+          "save_cycle": {
+            "noop_save_recompiled": false,
+            "noop_save_ms": null,
+            "edit_save_recompiled": false,
+            "edit_save_ms": null
+          }
+        },
+        {
+          "label": "microlite (--macros)",
+          "server": "microlite",
+          "mode": "macros",
+          "isMarmennill": false,
+          "failure": null,
+          "analysis_s": 16.95,
+          "reopen_ms": null,
+          "cold_under_200": 0,
+          "cold_hits": 17,
+          "cold_total": 20,
+          "cold_p50": 2120.83,
+          "steady_under_200": 226,
+          "steady_hits": 228,
+          "steady_total": 270,
+          "steady_p50": 1.7,
+          "steady_p95": 26.83,
+          "dirty_under_200": 1,
+          "dirty_hits": 27,
+          "dirty_total": 48,
+          "dirty_p50": 430.42,
+          "dirty_p95": 789.87,
+          "parent_mb": 207.3,
+          "peak_tree_mb": 2569.3,
+          "accuracy": {
+            "definition": {
+              "total": 35,
+              "hits": 34
+            },
+            "typeDefinition": {
+              "total": 25,
+              "hits": 24
+            },
+            "implementation": {
+              "total": 10,
+              "hits": 6
+            },
+            "hover": {
+              "total": 35,
+              "hits": 27
+            },
+            "references": {
+              "total": 20,
+              "hits": 15
+            },
+            "completion": {
+              "total": 25,
+              "hits": 24
+            },
+            "rename": {
+              "total": 15,
+              "hits": 10
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 14
+            },
+            "inlayHint": {
+              "total": 15,
+              "hits": 7
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 13
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 10
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 0
+            },
+            "dirty": {
+              "total": 20,
+              "hits": 16
+            },
+            "broken": {
+              "total": 10,
+              "hits": 7
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 4
+            },
+            "negative": {
+              "total": 10,
+              "hits": 9
+            }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 0,
+            "top5": 0,
+            "mrr": 0.033
+          },
+          "diagnostics": {
+            "syntax_err_ms": 155.86,
+            "syntax_clear_ms": 13.44,
+            "type_err_unsaved_ms": 397.68,
+            "type_err_save_ms": null,
+            "type_clear_ms": 397.74,
+            "clean_errors": 0
+          },
+          "save_cycle": {
+            "noop_save_recompiled": true,
+            "noop_save_ms": 12453.53,
+            "edit_save_recompiled": true,
+            "edit_save_ms": 13550.89
+          }
+        },
+        {
+          "label": "clear-ls (cold)",
+          "server": "clear-ls",
+          "mode": null,
+          "isMarmennill": false,
+          "failure": null,
+          "analysis_s": 20.403,
+          "reopen_ms": null,
+          "cold_under_200": 5,
+          "cold_hits": 19,
+          "cold_total": 20,
+          "cold_p50": 475.01,
+          "steady_under_200": 230,
+          "steady_hits": 231,
+          "steady_total": 270,
+          "steady_p50": 0.97,
+          "steady_p95": 21.54,
+          "dirty_under_200": 36,
+          "dirty_hits": 36,
+          "dirty_total": 48,
+          "dirty_p50": 29.12,
+          "dirty_p95": 73.11,
+          "parent_mb": 506.3,
+          "peak_tree_mb": 2983.8,
+          "accuracy": {
+            "definition": {
+              "total": 35,
+              "hits": 33
+            },
+            "typeDefinition": {
+              "total": 25,
+              "hits": 24
+            },
+            "implementation": {
+              "total": 10,
+              "hits": 5
+            },
+            "hover": {
+              "total": 35,
+              "hits": 27
+            },
+            "references": {
+              "total": 20,
+              "hits": 13
+            },
+            "completion": {
+              "total": 25,
+              "hits": 21
+            },
+            "rename": {
+              "total": 15,
+              "hits": 10
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 15
+            },
+            "inlayHint": {
+              "total": 15,
+              "hits": 11
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 13
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 10
+            },
+            "semanticTokens": {
+              "total": 5,
+              "hits": 5
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "formatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "rangeFormatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 0
+            },
+            "dirty": {
+              "total": 20,
+              "hits": 15
+            },
+            "broken": {
+              "total": 10,
+              "hits": 8
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 3
+            },
+            "negative": {
+              "total": 10,
+              "hits": 9
+            }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 5,
+            "top5": 9,
+            "mrr": 0.27
+          },
+          "diagnostics": {
+            "syntax_err_ms": null,
+            "syntax_clear_ms": null,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": 9173.82,
+            "type_clear_ms": 13464.69,
+            "clean_errors": 0
+          },
+          "save_cycle": {
+            "noop_save_recompiled": true,
+            "noop_save_ms": 13197.17,
+            "edit_save_recompiled": true,
+            "edit_save_ms": 13819.65
+          }
+        },
+        {
+          "label": "clear-ls (disk cache)",
+          "server": "clear-ls",
+          "mode": "disk_cache",
+          "isMarmennill": false,
+          "failure": null,
+          "analysis_s": 17.383,
+          "reopen_ms": 806.38,
+          "cold_under_200": 0,
+          "cold_hits": 19,
+          "cold_total": 20,
+          "cold_p50": 874.16,
+          "steady_under_200": 231,
+          "steady_hits": 231,
+          "steady_total": 270,
+          "steady_p50": 0.51,
+          "steady_p95": 16.31,
+          "dirty_under_200": 36,
+          "dirty_hits": 36,
+          "dirty_total": 48,
+          "dirty_p50": 28.71,
+          "dirty_p95": 69.29,
+          "parent_mb": 463.1,
+          "peak_tree_mb": 2928.3,
+          "accuracy": {
+            "definition": {
+              "total": 35,
+              "hits": 33
+            },
+            "typeDefinition": {
+              "total": 25,
+              "hits": 24
+            },
+            "implementation": {
+              "total": 10,
+              "hits": 5
+            },
+            "hover": {
+              "total": 35,
+              "hits": 27
+            },
+            "references": {
+              "total": 20,
+              "hits": 13
+            },
+            "completion": {
+              "total": 25,
+              "hits": 21
+            },
+            "rename": {
+              "total": 15,
+              "hits": 10
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 15
+            },
+            "inlayHint": {
+              "total": 15,
+              "hits": 11
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 13
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 10
+            },
+            "semanticTokens": {
+              "total": 5,
+              "hits": 5
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "formatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "rangeFormatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 0
+            },
+            "dirty": {
+              "total": 20,
+              "hits": 15
+            },
+            "broken": {
+              "total": 10,
+              "hits": 8
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 3
+            },
+            "negative": {
+              "total": 10,
+              "hits": 9
+            }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 5,
+            "top5": 9,
+            "mrr": 0.27
+          },
+          "diagnostics": {
+            "syntax_err_ms": null,
+            "syntax_clear_ms": null,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": 9325.29,
+            "type_clear_ms": 13652.09,
+            "clean_errors": 0
+          },
+          "save_cycle": {
+            "noop_save_recompiled": true,
+            "noop_save_ms": 12478.99,
+            "edit_save_recompiled": true,
+            "edit_save_ms": 12947.9
+          }
+        },
+        {
+          "label": "clear-ls (no compiler)",
+          "server": "clear-ls",
+          "mode": "no_compiler",
+          "isMarmennill": false,
+          "failure": null,
+          "analysis_s": 1.575,
+          "reopen_ms": null,
+          "cold_under_200": 5,
+          "cold_hits": 19,
+          "cold_total": 20,
+          "cold_p50": 442.76,
+          "steady_under_200": 230,
+          "steady_hits": 230,
+          "steady_total": 270,
+          "steady_p50": 0.59,
+          "steady_p95": 20.68,
+          "dirty_under_200": 36,
+          "dirty_hits": 36,
+          "dirty_total": 48,
+          "dirty_p50": 30.13,
+          "dirty_p95": 57.71,
+          "parent_mb": 419.3,
+          "peak_tree_mb": 513.4,
+          "accuracy": {
+            "definition": {
+              "total": 35,
+              "hits": 33
+            },
+            "typeDefinition": {
+              "total": 25,
+              "hits": 24
+            },
+            "implementation": {
+              "total": 10,
+              "hits": 5
+            },
+            "hover": {
+              "total": 35,
+              "hits": 26
+            },
+            "references": {
+              "total": 20,
+              "hits": 13
+            },
+            "completion": {
+              "total": 25,
+              "hits": 21
+            },
+            "rename": {
+              "total": 15,
+              "hits": 10
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 15
+            },
+            "inlayHint": {
+              "total": 15,
+              "hits": 11
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 13
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 10
+            },
+            "semanticTokens": {
+              "total": 5,
+              "hits": 5
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "formatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "rangeFormatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 0
+            },
+            "dirty": {
+              "total": 20,
+              "hits": 15
+            },
+            "broken": {
+              "total": 10,
+              "hits": 8
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 3
+            },
+            "negative": {
+              "total": 10,
+              "hits": 9
+            }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 5,
+            "top5": 9,
+            "mrr": 0.27
+          },
+          "diagnostics": {
+            "syntax_err_ms": null,
+            "syntax_clear_ms": null,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": null,
+            "type_clear_ms": null,
+            "clean_errors": 0
+          },
+          "save_cycle": {
+            "noop_save_recompiled": false,
+            "noop_save_ms": null,
+            "edit_save_recompiled": false,
+            "edit_save_ms": null
           }
         },
         {
@@ -482,35 +2314,110 @@
           "server": "crystalline",
           "mode": null,
           "isMarmennill": false,
-          "analysis_s": 16.925,
+          "failure": null,
+          "analysis_s": 18.016,
           "reopen_ms": null,
-          "cold_under_200": 1,
+          "cold_under_200": 0,
+          "cold_hits": 10,
           "cold_total": 20,
-          "steady_under_200": 52,
-          "steady_total": 170,
-          "steady_p50": 129.97,
-          "steady_p95": 1946.2,
-          "dirty_p50": 119.96,
-          "dirty_p95": 1171.01,
-          "parent_mb": 4640.6,
-          "peak_tree_mb": 4640.8,
+          "cold_p50": 517.56,
+          "steady_under_200": 103,
+          "steady_hits": 145,
+          "steady_total": 270,
+          "steady_p50": 66.29,
+          "steady_p95": 1371.05,
+          "dirty_under_200": 22,
+          "dirty_hits": 33,
+          "dirty_total": 48,
+          "dirty_p50": 87.74,
+          "dirty_p95": 1142.59,
+          "parent_mb": 4340.8,
+          "peak_tree_mb": 8613.9,
           "accuracy": {
             "definition": {
-              "hits": 34,
-              "total": 35
+              "total": 35,
+              "hits": 35
             },
             "hover": {
-              "hits": 30,
-              "total": 35
+              "total": 35,
+              "hits": 32
             },
             "completion": {
-              "hits": 24,
-              "total": 25
+              "total": 25,
+              "hits": 25
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 13
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 8
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 10
+            },
+            "semanticTokens": {
+              "total": 5,
+              "hits": 5
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 0
+            },
+            "formatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "rangeFormatting": {
+              "total": 5,
+              "hits": 5
             },
             "dirty": {
-              "hits": 17,
-              "total": 20
+              "total": 20,
+              "hits": 19
+            },
+            "broken": {
+              "total": 10,
+              "hits": 4
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 0
+            },
+            "negative": {
+              "total": 4,
+              "hits": 2
             }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 0,
+            "top5": 9,
+            "mrr": 0.146
+          },
+          "diagnostics": {
+            "syntax_err_ms": null,
+            "syntax_clear_ms": null,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": 12235.1,
+            "type_clear_ms": 11603.79,
+            "clean_errors": 0
+          },
+          "save_cycle": {
+            "noop_save_recompiled": true,
+            "noop_save_ms": 16269.42,
+            "edit_save_recompiled": true,
+            "edit_save_ms": null
           }
         }
       ]
@@ -520,109 +2427,281 @@
       "title": "Kemal",
       "loc": "1.8k LOC",
       "kind": "Library",
+      "steady_total": 263,
+      "dirty_total": 48,
+      "opening_total": 20,
       "sessions": [
         {
           "label": "marmennill (lightweight)",
           "server": "marmennill",
           "mode": "lightweight",
           "isMarmennill": true,
+          "failure": null,
           "analysis_s": null,
           "reopen_ms": null,
-          "cold_under_200": 0,
+          "cold_under_200": 1,
+          "cold_hits": 14,
           "cold_total": 20,
-          "steady_under_200": 125,
-          "steady_total": 170,
-          "steady_p50": 1.0,
-          "steady_p95": 5.2,
-          "dirty_p50": 7.94,
-          "dirty_p95": 16.81,
-          "parent_mb": 113.2,
-          "peak_tree_mb": 123.6,
+          "cold_p50": 337.9,
+          "steady_under_200": 210,
+          "steady_hits": 210,
+          "steady_total": 263,
+          "steady_p50": 0.99,
+          "steady_p95": 5.85,
+          "dirty_under_200": 38,
+          "dirty_hits": 38,
+          "dirty_total": 48,
+          "dirty_p50": 6.38,
+          "dirty_p95": 20.62,
+          "parent_mb": 115.2,
+          "peak_tree_mb": 126.4,
           "accuracy": {
             "definition": {
-              "hits": 29,
-              "total": 35
+              "total": 35,
+              "hits": 27
             },
             "typeDefinition": {
-              "hits": 19,
-              "total": 25
+              "total": 25,
+              "hits": 21
+            },
+            "implementation": {
+              "total": 3,
+              "hits": 3
             },
             "hover": {
-              "hits": 24,
-              "total": 35
+              "total": 35,
+              "hits": 26
             },
             "references": {
-              "hits": 15,
-              "total": 20
+              "total": 20,
+              "hits": 15
             },
             "completion": {
-              "hits": 19,
-              "total": 25
+              "total": 25,
+              "hits": 19
             },
             "rename": {
-              "hits": 11,
-              "total": 15
+              "total": 15,
+              "hits": 11
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 13
             },
             "inlayHint": {
-              "hits": 8,
-              "total": 15
+              "total": 15,
+              "hits": 7
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 9
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 10
+            },
+            "semanticTokens": {
+              "total": 5,
+              "hits": 5
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "formatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "rangeFormatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 2
             },
             "dirty": {
-              "hits": 17,
-              "total": 20
+              "total": 20,
+              "hits": 17
+            },
+            "broken": {
+              "total": 10,
+              "hits": 9
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 0
+            },
+            "negative": {
+              "total": 10,
+              "hits": 9
             }
-          }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 4,
+            "top5": 8,
+            "mrr": 0.245
+          },
+          "diagnostics": {
+            "syntax_err_ms": 1.1,
+            "syntax_clear_ms": 1.4,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": null,
+            "type_clear_ms": null,
+            "clean_errors": 0
+          },
+          "save_cycle": null
         },
         {
           "label": "marmennill (cold compile)",
           "server": "marmennill",
           "mode": "cold_compile",
           "isMarmennill": true,
-          "analysis_s": 5.51,
+          "failure": null,
+          "analysis_s": 5.607,
           "reopen_ms": null,
-          "cold_under_200": 0,
+          "cold_under_200": 1,
+          "cold_hits": 14,
           "cold_total": 20,
-          "steady_under_200": 140,
-          "steady_total": 170,
-          "steady_p50": 13.68,
-          "steady_p95": 23.34,
-          "dirty_p50": 23.92,
-          "dirty_p95": 34.51,
-          "parent_mb": 204.9,
-          "peak_tree_mb": 630.7,
+          "cold_p50": 353.19,
+          "steady_under_200": 225,
+          "steady_hits": 225,
+          "steady_total": 263,
+          "steady_p50": 2.92,
+          "steady_p95": 9.59,
+          "dirty_under_200": 46,
+          "dirty_hits": 46,
+          "dirty_total": 48,
+          "dirty_p50": 10.14,
+          "dirty_p95": 24.71,
+          "parent_mb": 253.6,
+          "peak_tree_mb": 738.1,
           "accuracy": {
             "definition": {
-              "hits": 33,
-              "total": 35
+              "total": 35,
+              "hits": 33
             },
             "typeDefinition": {
-              "hits": 20,
-              "total": 25
+              "total": 25,
+              "hits": 21
+            },
+            "implementation": {
+              "total": 3,
+              "hits": 3
             },
             "hover": {
-              "hits": 29,
-              "total": 35
+              "total": 35,
+              "hits": 29
             },
             "references": {
-              "hits": 15,
-              "total": 20
+              "total": 20,
+              "hits": 15
             },
             "completion": {
-              "hits": 21,
-              "total": 25
+              "total": 25,
+              "hits": 21
             },
             "rename": {
-              "hits": 11,
-              "total": 15
+              "total": 15,
+              "hits": 11
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 13
             },
             "inlayHint": {
-              "hits": 11,
-              "total": 15
+              "total": 15,
+              "hits": 10
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 11
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 9
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 10
+            },
+            "semanticTokens": {
+              "total": 5,
+              "hits": 5
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "formatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "rangeFormatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 2
             },
             "dirty": {
-              "hits": 20,
-              "total": 20
+              "total": 20,
+              "hits": 20
+            },
+            "broken": {
+              "total": 10,
+              "hits": 10
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 4
+            },
+            "negative": {
+              "total": 10,
+              "hits": 9
             }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 1,
+            "top5": 7,
+            "mrr": 0.186
+          },
+          "diagnostics": {
+            "syntax_err_ms": 0.9,
+            "syntax_clear_ms": 1.03,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": null,
+            "type_clear_ms": null,
+            "clean_errors": 0
+          },
+          "save_cycle": {
+            "noop_save_recompiled": false,
+            "noop_save_ms": null,
+            "edit_save_recompiled": true,
+            "edit_save_ms": 2188.1
           }
         },
         {
@@ -630,51 +2709,138 @@
           "server": "marmennill",
           "mode": "disk_cache",
           "isMarmennill": true,
-          "analysis_s": 2.527,
-          "reopen_ms": 91.27,
-          "cold_under_200": 6,
+          "failure": null,
+          "analysis_s": 2.33,
+          "reopen_ms": 88.57,
+          "cold_under_200": 17,
+          "cold_hits": 17,
           "cold_total": 20,
-          "steady_under_200": 140,
-          "steady_total": 170,
-          "steady_p50": 13.51,
-          "steady_p95": 23.45,
-          "dirty_p50": 22.12,
-          "dirty_p95": 38.24,
-          "parent_mb": 210.2,
-          "peak_tree_mb": 606.5,
+          "cold_p50": 142.46,
+          "steady_under_200": 225,
+          "steady_hits": 225,
+          "steady_total": 263,
+          "steady_p50": 2.95,
+          "steady_p95": 7.11,
+          "dirty_under_200": 46,
+          "dirty_hits": 46,
+          "dirty_total": 48,
+          "dirty_p50": 10.34,
+          "dirty_p95": 24.28,
+          "parent_mb": 254.3,
+          "peak_tree_mb": 705.1,
           "accuracy": {
             "definition": {
-              "hits": 33,
-              "total": 35
+              "total": 35,
+              "hits": 33
             },
             "typeDefinition": {
-              "hits": 20,
-              "total": 25
+              "total": 25,
+              "hits": 21
+            },
+            "implementation": {
+              "total": 3,
+              "hits": 3
             },
             "hover": {
-              "hits": 29,
-              "total": 35
+              "total": 35,
+              "hits": 29
             },
             "references": {
-              "hits": 15,
-              "total": 20
+              "total": 20,
+              "hits": 15
             },
             "completion": {
-              "hits": 21,
-              "total": 25
+              "total": 25,
+              "hits": 21
             },
             "rename": {
-              "hits": 11,
-              "total": 15
+              "total": 15,
+              "hits": 11
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 13
             },
             "inlayHint": {
-              "hits": 11,
-              "total": 15
+              "total": 15,
+              "hits": 10
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 11
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 9
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 10
+            },
+            "semanticTokens": {
+              "total": 5,
+              "hits": 5
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "formatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "rangeFormatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 2
             },
             "dirty": {
-              "hits": 20,
-              "total": 20
+              "total": 20,
+              "hits": 20
+            },
+            "broken": {
+              "total": 10,
+              "hits": 10
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 4
+            },
+            "negative": {
+              "total": 10,
+              "hits": 9
             }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 1,
+            "top5": 7,
+            "mrr": 0.186
+          },
+          "diagnostics": {
+            "syntax_err_ms": 0.88,
+            "syntax_clear_ms": 1.06,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": null,
+            "type_clear_ms": null,
+            "clean_errors": 0
+          },
+          "save_cycle": {
+            "noop_save_recompiled": false,
+            "noop_save_ms": null,
+            "edit_save_recompiled": true,
+            "edit_save_ms": 2213.11
           }
         },
         {
@@ -682,51 +2848,809 @@
           "server": "microlite",
           "mode": null,
           "isMarmennill": false,
-          "analysis_s": 2.689,
+          "failure": null,
+          "analysis_s": 1.948,
           "reopen_ms": null,
           "cold_under_200": 0,
+          "cold_hits": 11,
           "cold_total": 20,
-          "steady_under_200": 130,
-          "steady_total": 170,
-          "steady_p50": 0.82,
-          "steady_p95": 3.42,
-          "dirty_p50": 3.01,
-          "dirty_p95": 3.66,
-          "parent_mb": 100.0,
-          "peak_tree_mb": 100.0,
+          "cold_p50": 326.38,
+          "steady_under_200": 222,
+          "steady_hits": 223,
+          "steady_total": 263,
+          "steady_p50": 0.49,
+          "steady_p95": 5.15,
+          "dirty_under_200": 30,
+          "dirty_hits": 30,
+          "dirty_total": 48,
+          "dirty_p50": 4.26,
+          "dirty_p95": 35.95,
+          "parent_mb": 112.4,
+          "peak_tree_mb": 112.4,
           "accuracy": {
             "definition": {
-              "hits": 32,
-              "total": 35
+              "total": 35,
+              "hits": 31
             },
             "typeDefinition": {
-              "hits": 20,
-              "total": 25
+              "total": 25,
+              "hits": 23
+            },
+            "implementation": {
+              "total": 3,
+              "hits": 3
             },
             "hover": {
-              "hits": 21,
-              "total": 35
+              "total": 35,
+              "hits": 25
             },
             "references": {
-              "hits": 16,
-              "total": 20
+              "total": 20,
+              "hits": 15
             },
             "completion": {
-              "hits": 23,
-              "total": 25
+              "total": 25,
+              "hits": 24
             },
             "rename": {
-              "hits": 11,
-              "total": 15
+              "total": 15,
+              "hits": 13
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 14
             },
             "inlayHint": {
-              "hits": 7,
-              "total": 15
+              "total": 15,
+              "hits": 7
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 14
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 10
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 0
             },
             "dirty": {
-              "hits": 17,
-              "total": 20
+              "total": 20,
+              "hits": 17
+            },
+            "broken": {
+              "total": 10,
+              "hits": 9
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 4
+            },
+            "negative": {
+              "total": 10,
+              "hits": 9
             }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 0,
+            "top5": 0,
+            "mrr": 0.042
+          },
+          "diagnostics": {
+            "syntax_err_ms": 1.52,
+            "syntax_clear_ms": 1.53,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": null,
+            "type_clear_ms": null,
+            "clean_errors": 0
+          },
+          "save_cycle": {
+            "noop_save_recompiled": false,
+            "noop_save_ms": null,
+            "edit_save_recompiled": false,
+            "edit_save_ms": null
+          }
+        },
+        {
+          "label": "microlite (--macros)",
+          "server": "microlite",
+          "mode": "macros",
+          "isMarmennill": false,
+          "failure": null,
+          "analysis_s": 3.041,
+          "reopen_ms": null,
+          "cold_under_200": 0,
+          "cold_hits": 11,
+          "cold_total": 20,
+          "cold_p50": 331.77,
+          "steady_under_200": 223,
+          "steady_hits": 223,
+          "steady_total": 263,
+          "steady_p50": 0.53,
+          "steady_p95": 5.18,
+          "dirty_under_200": 30,
+          "dirty_hits": 30,
+          "dirty_total": 48,
+          "dirty_p50": 8.83,
+          "dirty_p95": 40.43,
+          "parent_mb": 112.5,
+          "peak_tree_mb": 443.3,
+          "accuracy": {
+            "definition": {
+              "total": 35,
+              "hits": 31
+            },
+            "typeDefinition": {
+              "total": 25,
+              "hits": 23
+            },
+            "implementation": {
+              "total": 3,
+              "hits": 3
+            },
+            "hover": {
+              "total": 35,
+              "hits": 25
+            },
+            "references": {
+              "total": 20,
+              "hits": 15
+            },
+            "completion": {
+              "total": 25,
+              "hits": 24
+            },
+            "rename": {
+              "total": 15,
+              "hits": 13
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 14
+            },
+            "inlayHint": {
+              "total": 15,
+              "hits": 7
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 14
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 10
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 0
+            },
+            "dirty": {
+              "total": 20,
+              "hits": 17
+            },
+            "broken": {
+              "total": 10,
+              "hits": 9
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 4
+            },
+            "negative": {
+              "total": 10,
+              "hits": 9
+            }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 0,
+            "top5": 0,
+            "mrr": 0.042
+          },
+          "diagnostics": {
+            "syntax_err_ms": 1.8,
+            "syntax_clear_ms": 1.53,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": null,
+            "type_clear_ms": null,
+            "clean_errors": 0
+          },
+          "save_cycle": {
+            "noop_save_recompiled": true,
+            "noop_save_ms": 979.81,
+            "edit_save_recompiled": true,
+            "edit_save_ms": 1077.07
+          }
+        },
+        {
+          "label": "clear-ls (cold)",
+          "server": "clear-ls",
+          "mode": null,
+          "isMarmennill": false,
+          "failure": null,
+          "analysis_s": 9.627,
+          "reopen_ms": null,
+          "cold_under_200": 16,
+          "cold_hits": 16,
+          "cold_total": 20,
+          "cold_p50": 19.62,
+          "steady_under_200": 223,
+          "steady_hits": 223,
+          "steady_total": 263,
+          "steady_p50": 0.2,
+          "steady_p95": 7.99,
+          "dirty_under_200": 38,
+          "dirty_hits": 38,
+          "dirty_total": 48,
+          "dirty_p50": 3.32,
+          "dirty_p95": 23.67,
+          "parent_mb": 257.1,
+          "peak_tree_mb": 3916.3,
+          "accuracy": {
+            "definition": {
+              "total": 35,
+              "hits": 32
+            },
+            "typeDefinition": {
+              "total": 25,
+              "hits": 17
+            },
+            "implementation": {
+              "total": 3,
+              "hits": 3
+            },
+            "hover": {
+              "total": 35,
+              "hits": 22
+            },
+            "references": {
+              "total": 20,
+              "hits": 15
+            },
+            "completion": {
+              "total": 25,
+              "hits": 24
+            },
+            "rename": {
+              "total": 15,
+              "hits": 13
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 15
+            },
+            "inlayHint": {
+              "total": 15,
+              "hits": 9
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 14
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 10
+            },
+            "semanticTokens": {
+              "total": 5,
+              "hits": 5
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "formatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "rangeFormatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 0
+            },
+            "dirty": {
+              "total": 20,
+              "hits": 16
+            },
+            "broken": {
+              "total": 10,
+              "hits": 8
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 4
+            },
+            "negative": {
+              "total": 10,
+              "hits": 9
+            }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 4,
+            "top5": 10,
+            "mrr": 0.286
+          },
+          "diagnostics": {
+            "syntax_err_ms": null,
+            "syntax_clear_ms": null,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": null,
+            "type_clear_ms": null,
+            "clean_errors": 13
+          },
+          "save_cycle": {
+            "noop_save_recompiled": true,
+            "noop_save_ms": 568.77,
+            "edit_save_recompiled": true,
+            "edit_save_ms": 508.04
+          }
+        },
+        {
+          "label": "clear-ls (disk cache)",
+          "server": "clear-ls",
+          "mode": "disk_cache",
+          "isMarmennill": false,
+          "failure": null,
+          "analysis_s": 6.194,
+          "reopen_ms": 264,
+          "cold_under_200": 16,
+          "cold_hits": 16,
+          "cold_total": 20,
+          "cold_p50": 96.07,
+          "steady_under_200": 223,
+          "steady_hits": 223,
+          "steady_total": 263,
+          "steady_p50": 0.18,
+          "steady_p95": 6.83,
+          "dirty_under_200": 38,
+          "dirty_hits": 38,
+          "dirty_total": 48,
+          "dirty_p50": 3.24,
+          "dirty_p95": 19.9,
+          "parent_mb": 169.5,
+          "peak_tree_mb": 3597.2,
+          "accuracy": {
+            "definition": {
+              "total": 35,
+              "hits": 32
+            },
+            "typeDefinition": {
+              "total": 25,
+              "hits": 17
+            },
+            "implementation": {
+              "total": 3,
+              "hits": 3
+            },
+            "hover": {
+              "total": 35,
+              "hits": 22
+            },
+            "references": {
+              "total": 20,
+              "hits": 15
+            },
+            "completion": {
+              "total": 25,
+              "hits": 24
+            },
+            "rename": {
+              "total": 15,
+              "hits": 13
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 15
+            },
+            "inlayHint": {
+              "total": 15,
+              "hits": 9
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 14
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 10
+            },
+            "semanticTokens": {
+              "total": 5,
+              "hits": 5
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "formatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "rangeFormatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 0
+            },
+            "dirty": {
+              "total": 20,
+              "hits": 16
+            },
+            "broken": {
+              "total": 10,
+              "hits": 8
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 4
+            },
+            "negative": {
+              "total": 10,
+              "hits": 9
+            }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 4,
+            "top5": 10,
+            "mrr": 0.286
+          },
+          "diagnostics": {
+            "syntax_err_ms": null,
+            "syntax_clear_ms": null,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": null,
+            "type_clear_ms": null,
+            "clean_errors": 13
+          },
+          "save_cycle": {
+            "noop_save_recompiled": true,
+            "noop_save_ms": 533.93,
+            "edit_save_recompiled": true,
+            "edit_save_ms": 502.3
+          }
+        },
+        {
+          "label": "clear-ls (no compiler)",
+          "server": "clear-ls",
+          "mode": "no_compiler",
+          "isMarmennill": false,
+          "failure": null,
+          "analysis_s": 1.001,
+          "reopen_ms": null,
+          "cold_under_200": 16,
+          "cold_hits": 16,
+          "cold_total": 20,
+          "cold_p50": 18.78,
+          "steady_under_200": 220,
+          "steady_hits": 220,
+          "steady_total": 263,
+          "steady_p50": 0.17,
+          "steady_p95": 6.12,
+          "dirty_under_200": 37,
+          "dirty_hits": 37,
+          "dirty_total": 48,
+          "dirty_p50": 3.7,
+          "dirty_p95": 18.35,
+          "parent_mb": 135.6,
+          "peak_tree_mb": 182,
+          "accuracy": {
+            "definition": {
+              "total": 35,
+              "hits": 32
+            },
+            "typeDefinition": {
+              "total": 25,
+              "hits": 15
+            },
+            "implementation": {
+              "total": 3,
+              "hits": 3
+            },
+            "hover": {
+              "total": 35,
+              "hits": 22
+            },
+            "references": {
+              "total": 20,
+              "hits": 15
+            },
+            "completion": {
+              "total": 25,
+              "hits": 24
+            },
+            "rename": {
+              "total": 15,
+              "hits": 13
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 15
+            },
+            "inlayHint": {
+              "total": 15,
+              "hits": 9
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 13
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 10
+            },
+            "semanticTokens": {
+              "total": 5,
+              "hits": 5
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "formatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "rangeFormatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 0
+            },
+            "dirty": {
+              "total": 20,
+              "hits": 15
+            },
+            "broken": {
+              "total": 10,
+              "hits": 8
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 4
+            },
+            "negative": {
+              "total": 10,
+              "hits": 9
+            }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 4,
+            "top5": 10,
+            "mrr": 0.286
+          },
+          "diagnostics": {
+            "syntax_err_ms": null,
+            "syntax_clear_ms": null,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": null,
+            "type_clear_ms": null,
+            "clean_errors": 0
+          },
+          "save_cycle": {
+            "noop_save_recompiled": false,
+            "noop_save_ms": null,
+            "edit_save_recompiled": false,
+            "edit_save_ms": null
+          }
+        },
+        {
+          "label": "clear-ls (src/kemal.cr)",
+          "server": "clear-ls",
+          "mode": "configured",
+          "isMarmennill": false,
+          "failure": null,
+          "analysis_s": 5.236,
+          "reopen_ms": null,
+          "cold_under_200": 16,
+          "cold_hits": 16,
+          "cold_total": 20,
+          "cold_p50": 19.73,
+          "steady_under_200": 221,
+          "steady_hits": 223,
+          "steady_total": 263,
+          "steady_p50": 0.35,
+          "steady_p95": 12.27,
+          "dirty_under_200": 38,
+          "dirty_hits": 38,
+          "dirty_total": 48,
+          "dirty_p50": 7.13,
+          "dirty_p95": 40.11,
+          "parent_mb": 209.1,
+          "peak_tree_mb": 516.6,
+          "accuracy": {
+            "definition": {
+              "total": 35,
+              "hits": 32
+            },
+            "typeDefinition": {
+              "total": 25,
+              "hits": 17
+            },
+            "implementation": {
+              "total": 3,
+              "hits": 3
+            },
+            "hover": {
+              "total": 35,
+              "hits": 22
+            },
+            "references": {
+              "total": 20,
+              "hits": 15
+            },
+            "completion": {
+              "total": 25,
+              "hits": 24
+            },
+            "rename": {
+              "total": 15,
+              "hits": 13
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 15
+            },
+            "inlayHint": {
+              "total": 15,
+              "hits": 9
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 14
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 10
+            },
+            "semanticTokens": {
+              "total": 5,
+              "hits": 5
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "formatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "rangeFormatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 0
+            },
+            "dirty": {
+              "total": 20,
+              "hits": 16
+            },
+            "broken": {
+              "total": 10,
+              "hits": 8
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 4
+            },
+            "negative": {
+              "total": 10,
+              "hits": 9
+            }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 4,
+            "top5": 10,
+            "mrr": 0.286
+          },
+          "diagnostics": {
+            "syntax_err_ms": null,
+            "syntax_clear_ms": null,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": null,
+            "type_clear_ms": null,
+            "clean_errors": 0
+          },
+          "save_cycle": {
+            "noop_save_recompiled": true,
+            "noop_save_ms": 1251.71,
+            "edit_save_recompiled": true,
+            "edit_save_ms": 1281.44
           }
         },
         {
@@ -734,35 +3658,110 @@
           "server": "crystalline",
           "mode": null,
           "isMarmennill": false,
+          "failure": null,
           "analysis_s": null,
           "reopen_ms": null,
-          "cold_under_200": 7,
+          "cold_under_200": 6,
+          "cold_hits": 6,
           "cold_total": 20,
-          "steady_under_200": 31,
-          "steady_total": 170,
-          "steady_p50": 0.45,
-          "steady_p95": 8.0,
-          "dirty_p50": 49.06,
-          "dirty_p95": 195.31,
-          "parent_mb": 301.3,
-          "peak_tree_mb": 301.9,
+          "cold_p50": 30.14,
+          "steady_under_200": 78,
+          "steady_hits": 78,
+          "steady_total": 263,
+          "steady_p50": 0.36,
+          "steady_p95": 5.49,
+          "dirty_under_200": 31,
+          "dirty_hits": 31,
+          "dirty_total": 48,
+          "dirty_p50": 5.98,
+          "dirty_p95": 183.07,
+          "parent_mb": 316.3,
+          "peak_tree_mb": 425.4,
           "accuracy": {
             "definition": {
-              "hits": 15,
-              "total": 35
+              "total": 35,
+              "hits": 6
             },
             "hover": {
-              "hits": 10,
-              "total": 35
+              "total": 35,
+              "hits": 16
             },
             "completion": {
-              "hits": 6,
-              "total": 25
+              "total": 25,
+              "hits": 8
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 4
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 9
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 10
+            },
+            "semanticTokens": {
+              "total": 5,
+              "hits": 5
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 1
+            },
+            "formatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "rangeFormatting": {
+              "total": 5,
+              "hits": 5
             },
             "dirty": {
-              "hits": 13,
-              "total": 20
+              "total": 20,
+              "hits": 16
+            },
+            "broken": {
+              "total": 10,
+              "hits": 5
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 0
+            },
+            "negative": {
+              "total": 4,
+              "hits": 4
             }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 3,
+            "top5": 3,
+            "mrr": 0.141
+          },
+          "diagnostics": {
+            "syntax_err_ms": null,
+            "syntax_clear_ms": null,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": null,
+            "type_clear_ms": null,
+            "clean_errors": 0
+          },
+          "save_cycle": {
+            "noop_save_recompiled": true,
+            "noop_save_ms": 291.91,
+            "edit_save_recompiled": true,
+            "edit_save_ms": 282.67
           }
         }
       ]
@@ -772,109 +3771,281 @@
       "title": "crystal-db",
       "loc": "2.4k LOC",
       "kind": "Targetless library",
+      "steady_total": 270,
+      "dirty_total": 48,
+      "opening_total": 20,
       "sessions": [
         {
           "label": "marmennill (lightweight)",
           "server": "marmennill",
           "mode": "lightweight",
           "isMarmennill": true,
+          "failure": null,
           "analysis_s": null,
           "reopen_ms": null,
           "cold_under_200": 0,
+          "cold_hits": 14,
           "cold_total": 20,
-          "steady_under_200": 139,
-          "steady_total": 170,
-          "steady_p50": 1.27,
-          "steady_p95": 5.23,
-          "dirty_p50": 6.09,
-          "dirty_p95": 24.79,
-          "parent_mb": 122.9,
-          "peak_tree_mb": 123.7,
+          "cold_p50": 299.67,
+          "steady_under_200": 226,
+          "steady_hits": 226,
+          "steady_total": 270,
+          "steady_p50": 1.08,
+          "steady_p95": 6.1,
+          "dirty_under_200": 41,
+          "dirty_hits": 41,
+          "dirty_total": 48,
+          "dirty_p50": 6.19,
+          "dirty_p95": 32.75,
+          "parent_mb": 122.6,
+          "peak_tree_mb": 136.7,
           "accuracy": {
             "definition": {
-              "hits": 33,
-              "total": 35
+              "total": 35,
+              "hits": 35
             },
             "typeDefinition": {
-              "hits": 24,
-              "total": 25
+              "total": 25,
+              "hits": 19
+            },
+            "implementation": {
+              "total": 10,
+              "hits": 9
             },
             "hover": {
-              "hits": 24,
-              "total": 35
+              "total": 35,
+              "hits": 20
             },
             "references": {
-              "hits": 16,
-              "total": 20
+              "total": 20,
+              "hits": 14
             },
             "completion": {
-              "hits": 25,
-              "total": 25
+              "total": 25,
+              "hits": 24
             },
             "rename": {
-              "hits": 10,
-              "total": 15
+              "total": 15,
+              "hits": 10
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 15
             },
             "inlayHint": {
-              "hits": 7,
-              "total": 15
+              "total": 15,
+              "hits": 6
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 15
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 9
+            },
+            "semanticTokens": {
+              "total": 5,
+              "hits": 5
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "formatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "rangeFormatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 3
             },
             "dirty": {
-              "hits": 18,
-              "total": 20
+              "total": 20,
+              "hits": 17
+            },
+            "broken": {
+              "total": 10,
+              "hits": 10
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 1
+            },
+            "negative": {
+              "total": 10,
+              "hits": 10
             }
-          }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 7,
+            "top5": 11,
+            "mrr": 0.386
+          },
+          "diagnostics": {
+            "syntax_err_ms": 1.91,
+            "syntax_clear_ms": 2.35,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": null,
+            "type_clear_ms": null,
+            "clean_errors": 0
+          },
+          "save_cycle": null
         },
         {
           "label": "marmennill (cold compile)",
           "server": "marmennill",
           "mode": "cold_compile",
           "isMarmennill": true,
-          "analysis_s": 4.476,
+          "failure": null,
+          "analysis_s": 5.402,
           "reopen_ms": null,
           "cold_under_200": 0,
+          "cold_hits": 14,
           "cold_total": 20,
-          "steady_under_200": 141,
-          "steady_total": 170,
-          "steady_p50": 9.02,
-          "steady_p95": 17.8,
-          "dirty_p50": 14.07,
-          "dirty_p95": 42.03,
-          "parent_mb": 198.7,
-          "peak_tree_mb": 545.1,
+          "cold_p50": 290.39,
+          "steady_under_200": 227,
+          "steady_hits": 227,
+          "steady_total": 270,
+          "steady_p50": 2.38,
+          "steady_p95": 6.97,
+          "dirty_under_200": 44,
+          "dirty_hits": 44,
+          "dirty_total": 48,
+          "dirty_p50": 8.34,
+          "dirty_p95": 39.42,
+          "parent_mb": 254,
+          "peak_tree_mb": 638.4,
           "accuracy": {
             "definition": {
-              "hits": 34,
-              "total": 35
+              "total": 35,
+              "hits": 35
             },
             "typeDefinition": {
-              "hits": 24,
-              "total": 25
+              "total": 25,
+              "hits": 19
+            },
+            "implementation": {
+              "total": 10,
+              "hits": 9
             },
             "hover": {
-              "hits": 25,
-              "total": 35
+              "total": 35,
+              "hits": 20
             },
             "references": {
-              "hits": 16,
-              "total": 20
+              "total": 20,
+              "hits": 14
             },
             "completion": {
-              "hits": 25,
-              "total": 25
+              "total": 25,
+              "hits": 25
             },
             "rename": {
-              "hits": 10,
-              "total": 15
+              "total": 15,
+              "hits": 10
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 15
             },
             "inlayHint": {
-              "hits": 7,
-              "total": 15
+              "total": 15,
+              "hits": 6
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 15
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 9
+            },
+            "semanticTokens": {
+              "total": 5,
+              "hits": 5
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "formatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "rangeFormatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 3
             },
             "dirty": {
-              "hits": 18,
-              "total": 20
+              "total": 20,
+              "hits": 17
+            },
+            "broken": {
+              "total": 10,
+              "hits": 10
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 4
+            },
+            "negative": {
+              "total": 10,
+              "hits": 10
             }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 1,
+            "top5": 11,
+            "mrr": 0.25
+          },
+          "diagnostics": {
+            "syntax_err_ms": 2.39,
+            "syntax_clear_ms": 2.05,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": null,
+            "type_clear_ms": null,
+            "clean_errors": 1
+          },
+          "save_cycle": {
+            "noop_save_recompiled": true,
+            "noop_save_ms": 706.3,
+            "edit_save_recompiled": true,
+            "edit_save_ms": 712.44
           }
         },
         {
@@ -882,51 +4053,138 @@
           "server": "marmennill",
           "mode": "disk_cache",
           "isMarmennill": true,
+          "failure": null,
           "analysis_s": null,
-          "reopen_ms": 93.83,
-          "cold_under_200": 11,
+          "reopen_ms": 97.09,
+          "cold_under_200": 15,
+          "cold_hits": 15,
           "cold_total": 20,
-          "steady_under_200": 141,
-          "steady_total": 170,
-          "steady_p50": 8.96,
-          "steady_p95": 16.59,
-          "dirty_p50": 13.98,
-          "dirty_p95": 43.53,
-          "parent_mb": 171.8,
-          "peak_tree_mb": 207.6,
+          "cold_p50": 131.81,
+          "steady_under_200": 227,
+          "steady_hits": 227,
+          "steady_total": 270,
+          "steady_p50": 2.49,
+          "steady_p95": 7.98,
+          "dirty_under_200": 44,
+          "dirty_hits": 44,
+          "dirty_total": 48,
+          "dirty_p50": 8.14,
+          "dirty_p95": 40.68,
+          "parent_mb": 222,
+          "peak_tree_mb": 625.9,
           "accuracy": {
             "definition": {
-              "hits": 34,
-              "total": 35
+              "total": 35,
+              "hits": 35
             },
             "typeDefinition": {
-              "hits": 24,
-              "total": 25
+              "total": 25,
+              "hits": 19
+            },
+            "implementation": {
+              "total": 10,
+              "hits": 9
             },
             "hover": {
-              "hits": 25,
-              "total": 35
+              "total": 35,
+              "hits": 20
             },
             "references": {
-              "hits": 16,
-              "total": 20
+              "total": 20,
+              "hits": 14
             },
             "completion": {
-              "hits": 25,
-              "total": 25
+              "total": 25,
+              "hits": 25
             },
             "rename": {
-              "hits": 10,
-              "total": 15
+              "total": 15,
+              "hits": 10
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 15
             },
             "inlayHint": {
-              "hits": 7,
-              "total": 15
+              "total": 15,
+              "hits": 6
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 15
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 9
+            },
+            "semanticTokens": {
+              "total": 5,
+              "hits": 5
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "formatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "rangeFormatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 3
             },
             "dirty": {
-              "hits": 18,
-              "total": 20
+              "total": 20,
+              "hits": 17
+            },
+            "broken": {
+              "total": 10,
+              "hits": 10
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 4
+            },
+            "negative": {
+              "total": 10,
+              "hits": 10
             }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 1,
+            "top5": 11,
+            "mrr": 0.25
+          },
+          "diagnostics": {
+            "syntax_err_ms": 2.2,
+            "syntax_clear_ms": 2.05,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": null,
+            "type_clear_ms": null,
+            "clean_errors": 0
+          },
+          "save_cycle": {
+            "noop_save_recompiled": true,
+            "noop_save_ms": 719.78,
+            "edit_save_recompiled": true,
+            "edit_save_ms": 698.86
           }
         },
         {
@@ -934,51 +4192,253 @@
           "server": "microlite",
           "mode": null,
           "isMarmennill": false,
-          "analysis_s": 2.654,
+          "failure": null,
+          "analysis_s": 2.02,
           "reopen_ms": null,
           "cold_under_200": 0,
+          "cold_hits": 5,
           "cold_total": 20,
-          "steady_under_200": 30,
-          "steady_total": 170,
-          "steady_p50": 16.68,
-          "steady_p95": 556.03,
-          "dirty_p50": 530.89,
-          "dirty_p95": 541.77,
-          "parent_mb": 112.2,
-          "peak_tree_mb": 113.0,
+          "cold_p50": 315.15,
+          "steady_under_200": 84,
+          "steady_hits": 127,
+          "steady_total": 270,
+          "steady_p50": 10.22,
+          "steady_p95": 424.43,
+          "dirty_under_200": 2,
+          "dirty_hits": 16,
+          "dirty_total": 48,
+          "dirty_p50": 380.82,
+          "dirty_p95": 442.73,
+          "parent_mb": 120.5,
+          "peak_tree_mb": 121.6,
           "accuracy": {
             "definition": {
-              "hits": 14,
-              "total": 35
+              "total": 35,
+              "hits": 12
             },
             "typeDefinition": {
-              "hits": 3,
-              "total": 25
+              "total": 25,
+              "hits": 3
+            },
+            "implementation": {
+              "total": 10,
+              "hits": 1
             },
             "hover": {
-              "hits": 11,
-              "total": 35
+              "total": 35,
+              "hits": 10
             },
             "references": {
-              "hits": 10,
-              "total": 20
+              "total": 20,
+              "hits": 11
             },
             "completion": {
-              "hits": 8,
-              "total": 25
+              "total": 25,
+              "hits": 10
             },
             "rename": {
-              "hits": 7,
-              "total": 15
+              "total": 15,
+              "hits": 6
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 13
             },
             "inlayHint": {
-              "hits": 1,
-              "total": 15
+              "total": 15,
+              "hits": 1
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 7
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 9
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 0
             },
             "dirty": {
-              "hits": 4,
-              "total": 20
+              "total": 20,
+              "hits": 9
+            },
+            "broken": {
+              "total": 10,
+              "hits": 6
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 1
+            },
+            "negative": {
+              "total": 10,
+              "hits": 9
             }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 0,
+            "top5": 0,
+            "mrr": 0.014
+          },
+          "diagnostics": {
+            "syntax_err_ms": 155.68,
+            "syntax_clear_ms": 430.16,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": null,
+            "type_clear_ms": null,
+            "clean_errors": 0
+          },
+          "save_cycle": {
+            "noop_save_recompiled": false,
+            "noop_save_ms": null,
+            "edit_save_recompiled": false,
+            "edit_save_ms": null
+          }
+        },
+        {
+          "label": "microlite (--macros)",
+          "server": "microlite",
+          "mode": "macros",
+          "isMarmennill": false,
+          "failure": null,
+          "analysis_s": 1.935,
+          "reopen_ms": null,
+          "cold_under_200": 0,
+          "cold_hits": 5,
+          "cold_total": 20,
+          "cold_p50": 313.6,
+          "steady_under_200": 85,
+          "steady_hits": 127,
+          "steady_total": 270,
+          "steady_p50": 5.05,
+          "steady_p95": 402.83,
+          "dirty_under_200": 2,
+          "dirty_hits": 16,
+          "dirty_total": 48,
+          "dirty_p50": 392.24,
+          "dirty_p95": 465.19,
+          "parent_mb": 120.8,
+          "peak_tree_mb": 368.2,
+          "accuracy": {
+            "definition": {
+              "total": 35,
+              "hits": 12
+            },
+            "typeDefinition": {
+              "total": 25,
+              "hits": 3
+            },
+            "implementation": {
+              "total": 10,
+              "hits": 1
+            },
+            "hover": {
+              "total": 35,
+              "hits": 10
+            },
+            "references": {
+              "total": 20,
+              "hits": 11
+            },
+            "completion": {
+              "total": 25,
+              "hits": 10
+            },
+            "rename": {
+              "total": 15,
+              "hits": 6
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 13
+            },
+            "inlayHint": {
+              "total": 15,
+              "hits": 1
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 7
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 9
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 0
+            },
+            "dirty": {
+              "total": 20,
+              "hits": 9
+            },
+            "broken": {
+              "total": 10,
+              "hits": 6
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 1
+            },
+            "negative": {
+              "total": 10,
+              "hits": 9
+            }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 0,
+            "top5": 0,
+            "mrr": 0.014
+          },
+          "diagnostics": {
+            "syntax_err_ms": 150.6,
+            "syntax_clear_ms": 471.72,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": null,
+            "type_clear_ms": null,
+            "clean_errors": 0
+          },
+          "save_cycle": {
+            "noop_save_recompiled": true,
+            "noop_save_ms": 940.63,
+            "edit_save_recompiled": true,
+            "edit_save_ms": 1037.35
           }
         },
         {
@@ -986,51 +4446,809 @@
           "server": "microlite",
           "mode": "configured",
           "isMarmennill": false,
-          "analysis_s": 2.656,
+          "failure": null,
+          "analysis_s": 1.992,
           "reopen_ms": null,
           "cold_under_200": 0,
+          "cold_hits": 9,
           "cold_total": 20,
-          "steady_under_200": 110,
-          "steady_total": 170,
-          "steady_p50": 0.67,
-          "steady_p95": 1.79,
-          "dirty_p50": 2.34,
-          "dirty_p95": 13.62,
-          "parent_mb": 100.9,
-          "peak_tree_mb": 101.0,
+          "cold_p50": 320.69,
+          "steady_under_200": 186,
+          "steady_hits": 189,
+          "steady_total": 270,
+          "steady_p50": 0.49,
+          "steady_p95": 5.69,
+          "dirty_under_200": 27,
+          "dirty_hits": 27,
+          "dirty_total": 48,
+          "dirty_p50": 11.98,
+          "dirty_p95": 30.75,
+          "parent_mb": 121.1,
+          "peak_tree_mb": 121.9,
           "accuracy": {
             "definition": {
-              "hits": 28,
-              "total": 35
+              "total": 35,
+              "hits": 30
             },
             "typeDefinition": {
-              "hits": 18,
-              "total": 25
+              "total": 25,
+              "hits": 13
+            },
+            "implementation": {
+              "total": 10,
+              "hits": 8
             },
             "hover": {
-              "hits": 18,
-              "total": 35
+              "total": 35,
+              "hits": 11
             },
             "references": {
-              "hits": 13,
-              "total": 20
+              "total": 20,
+              "hits": 13
             },
             "completion": {
-              "hits": 20,
-              "total": 25
+              "total": 25,
+              "hits": 21
             },
             "rename": {
-              "hits": 10,
-              "total": 15
+              "total": 15,
+              "hits": 10
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 13
             },
             "inlayHint": {
-              "hits": 3,
-              "total": 15
+              "total": 15,
+              "hits": 4
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 13
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 9
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 0
             },
             "dirty": {
-              "hits": 12,
-              "total": 20
+              "total": 20,
+              "hits": 14
+            },
+            "broken": {
+              "total": 10,
+              "hits": 10
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 3
+            },
+            "negative": {
+              "total": 10,
+              "hits": 9
             }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 0,
+            "top5": 1,
+            "mrr": 0.04
+          },
+          "diagnostics": {
+            "syntax_err_ms": 167.69,
+            "syntax_clear_ms": 400.19,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": null,
+            "type_clear_ms": null,
+            "clean_errors": 0
+          },
+          "save_cycle": {
+            "noop_save_recompiled": false,
+            "noop_save_ms": null,
+            "edit_save_recompiled": false,
+            "edit_save_ms": null
+          }
+        },
+        {
+          "label": "microlite (--macros, src/db.cr)",
+          "server": "microlite",
+          "mode": "macros",
+          "isMarmennill": false,
+          "failure": null,
+          "analysis_s": 3.061,
+          "reopen_ms": null,
+          "cold_under_200": 0,
+          "cold_hits": 9,
+          "cold_total": 20,
+          "cold_p50": 302.77,
+          "steady_under_200": 186,
+          "steady_hits": 189,
+          "steady_total": 270,
+          "steady_p50": 0.49,
+          "steady_p95": 5.5,
+          "dirty_under_200": 27,
+          "dirty_hits": 27,
+          "dirty_total": 48,
+          "dirty_p50": 21.64,
+          "dirty_p95": 35.01,
+          "parent_mb": 121.7,
+          "peak_tree_mb": 370.9,
+          "accuracy": {
+            "definition": {
+              "total": 35,
+              "hits": 30
+            },
+            "typeDefinition": {
+              "total": 25,
+              "hits": 13
+            },
+            "implementation": {
+              "total": 10,
+              "hits": 8
+            },
+            "hover": {
+              "total": 35,
+              "hits": 11
+            },
+            "references": {
+              "total": 20,
+              "hits": 13
+            },
+            "completion": {
+              "total": 25,
+              "hits": 21
+            },
+            "rename": {
+              "total": 15,
+              "hits": 10
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 13
+            },
+            "inlayHint": {
+              "total": 15,
+              "hits": 4
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 13
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 9
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 0
+            },
+            "dirty": {
+              "total": 20,
+              "hits": 14
+            },
+            "broken": {
+              "total": 10,
+              "hits": 10
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 3
+            },
+            "negative": {
+              "total": 10,
+              "hits": 9
+            }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 0,
+            "top5": 1,
+            "mrr": 0.04
+          },
+          "diagnostics": {
+            "syntax_err_ms": 237.6,
+            "syntax_clear_ms": 457.76,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": null,
+            "type_clear_ms": null,
+            "clean_errors": 3
+          },
+          "save_cycle": {
+            "noop_save_recompiled": true,
+            "noop_save_ms": 1080.9,
+            "edit_save_recompiled": true,
+            "edit_save_ms": 1122.94
+          }
+        },
+        {
+          "label": "clear-ls (cold)",
+          "server": "clear-ls",
+          "mode": null,
+          "isMarmennill": false,
+          "failure": null,
+          "analysis_s": 9.402,
+          "reopen_ms": null,
+          "cold_under_200": 11,
+          "cold_hits": 11,
+          "cold_total": 20,
+          "cold_p50": 18.57,
+          "steady_under_200": 202,
+          "steady_hits": 202,
+          "steady_total": 270,
+          "steady_p50": 0.21,
+          "steady_p95": 6.74,
+          "dirty_under_200": 37,
+          "dirty_hits": 37,
+          "dirty_total": 48,
+          "dirty_p50": 3.35,
+          "dirty_p95": 34.98,
+          "parent_mb": 188.2,
+          "peak_tree_mb": 3381.1,
+          "accuracy": {
+            "definition": {
+              "total": 35,
+              "hits": 31
+            },
+            "typeDefinition": {
+              "total": 25,
+              "hits": 13
+            },
+            "implementation": {
+              "total": 10,
+              "hits": 7
+            },
+            "hover": {
+              "total": 35,
+              "hits": 14
+            },
+            "references": {
+              "total": 20,
+              "hits": 12
+            },
+            "completion": {
+              "total": 25,
+              "hits": 22
+            },
+            "rename": {
+              "total": 15,
+              "hits": 9
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 15
+            },
+            "inlayHint": {
+              "total": 15,
+              "hits": 5
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 15
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 9
+            },
+            "semanticTokens": {
+              "total": 5,
+              "hits": 5
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "formatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "rangeFormatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 0
+            },
+            "dirty": {
+              "total": 20,
+              "hits": 14
+            },
+            "broken": {
+              "total": 10,
+              "hits": 10
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 3
+            },
+            "negative": {
+              "total": 10,
+              "hits": 10
+            }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 8,
+            "top5": 12,
+            "mrr": 0.407
+          },
+          "diagnostics": {
+            "syntax_err_ms": null,
+            "syntax_clear_ms": null,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": null,
+            "type_clear_ms": null,
+            "clean_errors": 10
+          },
+          "save_cycle": {
+            "noop_save_recompiled": true,
+            "noop_save_ms": 545.18,
+            "edit_save_recompiled": true,
+            "edit_save_ms": 595.75
+          }
+        },
+        {
+          "label": "clear-ls (disk cache)",
+          "server": "clear-ls",
+          "mode": "disk_cache",
+          "isMarmennill": false,
+          "failure": null,
+          "analysis_s": 6.706,
+          "reopen_ms": 255.29,
+          "cold_under_200": 11,
+          "cold_hits": 11,
+          "cold_total": 20,
+          "cold_p50": 60.93,
+          "steady_under_200": 202,
+          "steady_hits": 202,
+          "steady_total": 270,
+          "steady_p50": 0.19,
+          "steady_p95": 6.25,
+          "dirty_under_200": 37,
+          "dirty_hits": 37,
+          "dirty_total": 48,
+          "dirty_p50": 3.61,
+          "dirty_p95": 23.84,
+          "parent_mb": 150.6,
+          "peak_tree_mb": 3644.8,
+          "accuracy": {
+            "definition": {
+              "total": 35,
+              "hits": 31
+            },
+            "typeDefinition": {
+              "total": 25,
+              "hits": 13
+            },
+            "implementation": {
+              "total": 10,
+              "hits": 7
+            },
+            "hover": {
+              "total": 35,
+              "hits": 14
+            },
+            "references": {
+              "total": 20,
+              "hits": 12
+            },
+            "completion": {
+              "total": 25,
+              "hits": 22
+            },
+            "rename": {
+              "total": 15,
+              "hits": 9
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 15
+            },
+            "inlayHint": {
+              "total": 15,
+              "hits": 5
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 15
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 9
+            },
+            "semanticTokens": {
+              "total": 5,
+              "hits": 5
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "formatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "rangeFormatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 0
+            },
+            "dirty": {
+              "total": 20,
+              "hits": 14
+            },
+            "broken": {
+              "total": 10,
+              "hits": 10
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 3
+            },
+            "negative": {
+              "total": 10,
+              "hits": 10
+            }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 8,
+            "top5": 12,
+            "mrr": 0.407
+          },
+          "diagnostics": {
+            "syntax_err_ms": null,
+            "syntax_clear_ms": null,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": null,
+            "type_clear_ms": null,
+            "clean_errors": 10
+          },
+          "save_cycle": {
+            "noop_save_recompiled": true,
+            "noop_save_ms": 512.17,
+            "edit_save_recompiled": true,
+            "edit_save_ms": 543.18
+          }
+        },
+        {
+          "label": "clear-ls (no compiler)",
+          "server": "clear-ls",
+          "mode": "no_compiler",
+          "isMarmennill": false,
+          "failure": null,
+          "analysis_s": 0.888,
+          "reopen_ms": null,
+          "cold_under_200": 11,
+          "cold_hits": 11,
+          "cold_total": 20,
+          "cold_p50": 17.86,
+          "steady_under_200": 201,
+          "steady_hits": 201,
+          "steady_total": 270,
+          "steady_p50": 0.17,
+          "steady_p95": 5.73,
+          "dirty_under_200": 37,
+          "dirty_hits": 37,
+          "dirty_total": 48,
+          "dirty_p50": 3.48,
+          "dirty_p95": 22.34,
+          "parent_mb": 117.9,
+          "peak_tree_mb": 159.5,
+          "accuracy": {
+            "definition": {
+              "total": 35,
+              "hits": 30
+            },
+            "typeDefinition": {
+              "total": 25,
+              "hits": 13
+            },
+            "implementation": {
+              "total": 10,
+              "hits": 7
+            },
+            "hover": {
+              "total": 35,
+              "hits": 14
+            },
+            "references": {
+              "total": 20,
+              "hits": 12
+            },
+            "completion": {
+              "total": 25,
+              "hits": 22
+            },
+            "rename": {
+              "total": 15,
+              "hits": 9
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 15
+            },
+            "inlayHint": {
+              "total": 15,
+              "hits": 5
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 15
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 9
+            },
+            "semanticTokens": {
+              "total": 5,
+              "hits": 5
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "formatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "rangeFormatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 0
+            },
+            "dirty": {
+              "total": 20,
+              "hits": 14
+            },
+            "broken": {
+              "total": 10,
+              "hits": 10
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 3
+            },
+            "negative": {
+              "total": 10,
+              "hits": 10
+            }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 8,
+            "top5": 12,
+            "mrr": 0.407
+          },
+          "diagnostics": {
+            "syntax_err_ms": null,
+            "syntax_clear_ms": null,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": null,
+            "type_clear_ms": null,
+            "clean_errors": 0
+          },
+          "save_cycle": {
+            "noop_save_recompiled": false,
+            "noop_save_ms": null,
+            "edit_save_recompiled": false,
+            "edit_save_ms": null
+          }
+        },
+        {
+          "label": "clear-ls (src/db.cr)",
+          "server": "clear-ls",
+          "mode": "configured",
+          "isMarmennill": false,
+          "failure": null,
+          "analysis_s": 4.458,
+          "reopen_ms": null,
+          "cold_under_200": 11,
+          "cold_hits": 11,
+          "cold_total": 20,
+          "cold_p50": 18.3,
+          "steady_under_200": 202,
+          "steady_hits": 202,
+          "steady_total": 270,
+          "steady_p50": 0.21,
+          "steady_p95": 6.79,
+          "dirty_under_200": 37,
+          "dirty_hits": 37,
+          "dirty_total": 48,
+          "dirty_p50": 3.32,
+          "dirty_p95": 26.3,
+          "parent_mb": 168.9,
+          "peak_tree_mb": 543.5,
+          "accuracy": {
+            "definition": {
+              "total": 35,
+              "hits": 31
+            },
+            "typeDefinition": {
+              "total": 25,
+              "hits": 13
+            },
+            "implementation": {
+              "total": 10,
+              "hits": 7
+            },
+            "hover": {
+              "total": 35,
+              "hits": 14
+            },
+            "references": {
+              "total": 20,
+              "hits": 12
+            },
+            "completion": {
+              "total": 25,
+              "hits": 22
+            },
+            "rename": {
+              "total": 15,
+              "hits": 9
+            },
+            "prepareRename": {
+              "total": 15,
+              "hits": 15
+            },
+            "inlayHint": {
+              "total": 15,
+              "hits": 5
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 15
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 10
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 9
+            },
+            "semanticTokens": {
+              "total": 5,
+              "hits": 5
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 5
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 10
+            },
+            "formatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "rangeFormatting": {
+              "total": 5,
+              "hits": 5
+            },
+            "codeAction": {
+              "total": 4,
+              "hits": 0
+            },
+            "dirty": {
+              "total": 20,
+              "hits": 14
+            },
+            "broken": {
+              "total": 10,
+              "hits": 10
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 3
+            },
+            "negative": {
+              "total": 10,
+              "hits": 10
+            }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 8,
+            "top5": 12,
+            "mrr": 0.407
+          },
+          "diagnostics": {
+            "syntax_err_ms": null,
+            "syntax_clear_ms": null,
+            "type_err_unsaved_ms": null,
+            "type_err_save_ms": null,
+            "type_clear_ms": null,
+            "clean_errors": 1
+          },
+          "save_cycle": {
+            "noop_save_recompiled": true,
+            "noop_save_ms": 510.25,
+            "edit_save_recompiled": true,
+            "edit_save_ms": 525.12
           }
         },
         {
@@ -1038,251 +5256,112 @@
           "server": "crystalline",
           "mode": null,
           "isMarmennill": false,
+          "failure": "SIGSEGV at 73/270 steady",
           "analysis_s": null,
           "reopen_ms": null,
-          "cold_under_200": 4,
+          "cold_under_200": 3,
+          "cold_hits": 3,
           "cold_total": 20,
+          "cold_p50": 19.68,
           "steady_under_200": 29,
-          "steady_total": 170,
-          "steady_p50": 0.48,
-          "steady_p95": 0.86,
-          "dirty_p50": 4.74,
-          "dirty_p95": 185.72,
-          "parent_mb": 291.5,
-          "peak_tree_mb": 300.2,
+          "steady_hits": 29,
+          "steady_total": 270,
+          "steady_p50": 0.33,
+          "steady_p95": 0.92,
+          "dirty_under_200": 0,
+          "dirty_hits": 0,
+          "dirty_total": 48,
+          "dirty_p50": null,
+          "dirty_p95": null,
+          "parent_mb": null,
+          "peak_tree_mb": 493,
           "accuracy": {
             "definition": {
-              "hits": 9,
-              "total": 35
+              "total": 35,
+              "hits": 5
             },
             "hover": {
-              "hits": 8,
-              "total": 35
+              "total": 35,
+              "hits": 2
             },
             "completion": {
-              "hits": 12,
-              "total": 25
+              "total": 25,
+              "hits": 3
+            },
+            "signatureHelp": {
+              "total": 15,
+              "hits": 2
+            },
+            "documentSymbol": {
+              "total": 10,
+              "hits": 4
+            },
+            "workspaceSymbol": {
+              "total": 10,
+              "hits": 6
+            },
+            "documentHighlight": {
+              "total": 10,
+              "hits": 3
+            },
+            "semanticTokens": {
+              "total": 5,
+              "hits": 1
+            },
+            "foldingRange": {
+              "total": 5,
+              "hits": 2
+            },
+            "selectionRange": {
+              "total": 10,
+              "hits": 0
+            },
+            "formatting": {
+              "total": 5,
+              "hits": 0
+            },
+            "rangeFormatting": {
+              "total": 5,
+              "hits": 0
             },
             "dirty": {
-              "hits": 8,
-              "total": 20
+              "total": 20,
+              "hits": 0
+            },
+            "broken": {
+              "total": 10,
+              "hits": 0
+            },
+            "crossDirty": {
+              "total": 4,
+              "hits": 0
+            },
+            "negative": {
+              "total": 4,
+              "hits": 1
             }
-          }
+          },
+          "completion_ranking": {
+            "total": 25,
+            "top1": 0,
+            "top5": 1,
+            "mrr": 0.023
+          },
+          "diagnostics": null,
+          "save_cycle": null
         }
       ]
     }
   ],
-  "crossLanguage": [
-    {
-      "id": "crystal",
-      "language": "Crystal",
-      "server": "marmennill",
-      "fullServer": "marmennill",
-      "project": "lavinmq",
-      "isMarmennill": true,
-      "nonblank_loc": 33363,
-      "total_loc": 37245,
-      "cold_first_ms": 402.29,
-      "cold_analysis_s": 21.192,
-      "warm_first_ms": 236.76,
-      "warm_ready_ms": 173.58,
-      "steady_p50": 17.0,
-      "steady_p95": 57.68,
-      "dirty_p50": 75.21,
-      "dirty_p95": 101.58,
-      "parent_mb": 364.6,
-      "peak_tree_mb": 1956.9,
-      "hits": 30,
-      "total_checks": 30,
-      "tree_mb": 364.6,
-      "projectLabel": "lavinmq"
-    },
-    {
-      "id": "crystal_marmennill",
-      "language": "Crystal",
-      "server": "marmennill",
-      "fullServer": "marmennill",
-      "project": "marmennill",
-      "isMarmennill": true,
-      "nonblank_loc": 32431,
-      "total_loc": 35744,
-      "cold_first_ms": 617.46,
-      "cold_analysis_s": 28.058,
-      "warm_first_ms": 338.35,
-      "warm_ready_ms": 237.77,
-      "steady_p50": 24.99,
-      "steady_p95": 92.41,
-      "dirty_p50": 113.39,
-      "dirty_p95": 202.88,
-      "parent_mb": 475.8,
-      "peak_tree_mb": 3308.5,
-      "hits": 30,
-      "total_checks": 30,
-      "tree_mb": 475.8,
-      "projectLabel": "self"
-    },
-    {
-      "id": "go",
-      "language": "Go",
-      "server": "gopls",
-      "fullServer": "gopls",
-      "project": "coredns",
-      "isMarmennill": false,
-      "nonblank_loc": 38461,
-      "total_loc": 44162,
-      "cold_first_ms": 7718.85,
-      "cold_analysis_s": 12.45,
-      "warm_first_ms": 824.23,
-      "warm_ready_ms": 893.47,
-      "steady_p50": 0.39,
-      "steady_p95": 3.26,
-      "dirty_p50": 13.35,
-      "dirty_p95": 15.53,
-      "parent_mb": 3563.1,
-      "peak_tree_mb": 3593.9,
-      "hits": 30,
-      "total_checks": 30,
-      "tree_mb": 3593.9,
-      "projectLabel": "coredns"
-    },
-    {
-      "id": "rust",
-      "language": "Rust",
-      "server": "rust-analyzer",
-      "fullServer": "rust-analyzer",
-      "project": "rumqtt",
-      "isMarmennill": false,
-      "nonblank_loc": 21602,
-      "total_loc": 25097,
-      "cold_first_ms": 13514.81,
-      "cold_analysis_s": 39.461,
-      "warm_first_ms": 4309.15,
-      "warm_ready_ms": 4795.83,
-      "steady_p50": 10.34,
-      "steady_p95": 155.01,
-      "dirty_p50": 89.33,
-      "dirty_p95": 183.89,
-      "parent_mb": 1644.8,
-      "peak_tree_mb": 3713.7,
-      "hits": 30,
-      "total_checks": 30,
-      "tree_mb": 1770.7,
-      "projectLabel": "rumqtt"
-    },
-    {
-      "id": "zig",
-      "language": "Zig",
-      "server": "zls",
-      "fullServer": "zls",
-      "project": "zls",
-      "isMarmennill": false,
-      "nonblank_loc": 27469,
-      "total_loc": 31297,
-      "cold_first_ms": 15403.7,
-      "cold_analysis_s": 15.352,
-      "warm_first_ms": 170.32,
-      "warm_ready_ms": 71.5,
-      "steady_p50": 0.48,
-      "steady_p95": 5.04,
-      "dirty_p50": 15.14,
-      "dirty_p95": 27.48,
-      "parent_mb": 25.6,
-      "peak_tree_mb": 922.0,
-      "hits": 25,
-      "total_checks": 30,
-      "tree_mb": 242.1,
-      "projectLabel": "self"
-    },
-    {
-      "id": "typescript",
-      "language": "TypeScript",
-      "server": "tsserver",
-      "fullServer": "typescript-language-server",
-      "project": "hono",
-      "isMarmennill": false,
-      "nonblank_loc": 23360,
-      "total_loc": 25528,
-      "cold_first_ms": 2124.81,
-      "cold_analysis_s": 2.294,
-      "warm_first_ms": 2170.4,
-      "warm_ready_ms": 2340.44,
-      "steady_p50": 1.54,
-      "steady_p95": 43.18,
-      "dirty_p50": 16.98,
-      "dirty_p95": 21.15,
-      "parent_mb": 69.1,
-      "peak_tree_mb": 1089.1,
-      "hits": 30,
-      "total_checks": 30,
-      "tree_mb": 1089.1,
-      "projectLabel": "hono"
-    },
-    {
-      "id": "python",
-      "language": "Python",
-      "server": "pyright",
-      "fullServer": "pyright",
-      "project": "aiohttp",
-      "isMarmennill": false,
-      "nonblank_loc": 22931,
-      "total_loc": 27214,
-      "cold_first_ms": 1257.46,
-      "cold_analysis_s": 2.386,
-      "warm_first_ms": 1344.1,
-      "warm_ready_ms": 2382.1,
-      "steady_p50": 0.48,
-      "steady_p95": 34.09,
-      "dirty_p50": 56.23,
-      "dirty_p95": 77.15,
-      "parent_mb": 336.7,
-      "peak_tree_mb": 336.7,
-      "hits": 30,
-      "total_checks": 30,
-      "tree_mb": 336.7,
-      "projectLabel": "aiohttp"
-    }
-  ],
-  "cli": [
-    {
-      "project": "lavinmq",
-      "cursor": "src/lavinmq/amqp/exchange/topic.cr:130:38",
-      "cache": "warm_stale",
-      "hover_ms": 276.33,
-      "context_ms": 14104.3,
-      "ratio": 51.04
-    },
-    {
-      "project": "marmennill",
-      "cursor": "src/marmennill/lightweight/summary.cr:310:10",
-      "cache": "warm_stale",
-      "hover_ms": 359.41,
-      "context_ms": 11266.4,
-      "ratio": 31.35
-    },
-    {
-      "project": "kemal",
-      "cursor": "src/kemal/param_parser.cr:27:22",
-      "cache": "warm_stale",
-      "hover_ms": 129.16,
-      "context_ms": 1088.65,
-      "ratio": 8.43
-    },
-    {
-      "project": "crystal-db",
-      "cursor": "src/db/connection.cr:156:49",
-      "cache": "exact",
-      "hover_ms": 133.66,
-      "context_ms": null,
-      "ratio": null
-    }
-  ],
-  "capabilities": [
+  "crystalCapabilities": [
     {
       "server": "marmennill",
       "fullServer": "marmennill",
       "language": "Crystal",
-      "version": "0.21.0+3301877 (Crystal 1.22.3)",
+      "version": "0.21.0+408d756 (Crystal 1.22.3)",
       "isMarmennill": true,
+      "binary_mb": 42.2,
+      "complete": true,
       "providers": [
         "codeAction",
         "completion",
@@ -1293,6 +5372,7 @@
         "documentSymbol",
         "foldingRange",
         "hover",
+        "implementation",
         "inlayHint",
         "references",
         "rename",
@@ -1301,7 +5381,311 @@
         "signatureHelp",
         "typeDefinition",
         "workspaceSymbol"
-      ]
+      ],
+      "pendingProviders": []
+    },
+    {
+      "server": "clear-ls",
+      "fullServer": "clear-ls",
+      "language": "Crystal",
+      "version": "0.28.0",
+      "isMarmennill": false,
+      "binary_mb": 26.9,
+      "complete": true,
+      "providers": [
+        "callHierarchy",
+        "codeAction",
+        "completion",
+        "declaration",
+        "definition",
+        "documentFormatting",
+        "documentHighlight",
+        "documentLink",
+        "documentRangeFormatting",
+        "documentSymbol",
+        "foldingRange",
+        "hover",
+        "implementation",
+        "inlayHint",
+        "references",
+        "rename",
+        "selectionRange",
+        "semanticTokens",
+        "signatureHelp",
+        "typeDefinition",
+        "typeHierarchy",
+        "workspaceSymbol"
+      ],
+      "pendingProviders": []
+    },
+    {
+      "server": "microlite",
+      "fullServer": "microlite",
+      "language": "Crystal",
+      "version": "v0.44.1",
+      "isMarmennill": false,
+      "binary_mb": 13.6,
+      "complete": true,
+      "providers": [
+        "codeAction",
+        "completion",
+        "definition",
+        "diagnostic",
+        "documentHighlight",
+        "documentLink",
+        "documentSymbol",
+        "foldingRange",
+        "hover",
+        "implementation",
+        "inlayHint",
+        "references",
+        "rename",
+        "selectionRange",
+        "signatureHelp",
+        "typeDefinition",
+        "workspaceSymbol"
+      ],
+      "pendingProviders": []
+    },
+    {
+      "server": "crystalline",
+      "fullServer": "crystalline",
+      "language": "Crystal",
+      "version": "0.20.0",
+      "isMarmennill": false,
+      "binary_mb": 16.4,
+      "complete": true,
+      "providers": [
+        "completion",
+        "definition",
+        "documentFormatting",
+        "documentHighlight",
+        "documentRangeFormatting",
+        "documentSymbol",
+        "foldingRange",
+        "hover",
+        "selectionRange",
+        "semanticTokens",
+        "signatureHelp",
+        "workspaceSymbol"
+      ],
+      "pendingProviders": []
+    }
+  ],
+  "crossLanguage": [
+    {
+      "id": "crystal",
+      "language": "Crystal",
+      "server": "marmennill",
+      "fullServer": "marmennill",
+      "repo": "cloudamqp/lavinmq",
+      "sha": "21a0b11",
+      "project": "lavinmq",
+      "projectLabel": "lavinmq",
+      "isMarmennill": true,
+      "nonblank_loc": 33363,
+      "total_loc": 37245,
+      "cold_first_ms": 474.06,
+      "cold_analysis_s": 21.825,
+      "warm_first_ms": 237.01,
+      "warm_ready_ms": 163.2,
+      "steady_p50": 3.2,
+      "steady_p95": 26.83,
+      "dirty_p50": 28.98,
+      "dirty_p95": 38.22,
+      "parent_mb": 370.4,
+      "tree_mb": 370.4,
+      "peak_tree_mb": 1934.8,
+      "hits": 30,
+      "total_checks": 30
+    },
+    {
+      "id": "crystal_marmennill",
+      "language": "Crystal",
+      "server": "marmennill",
+      "fullServer": "marmennill",
+      "repo": "marmenlind/marmennill",
+      "sha": "44b5394",
+      "project": "marmennill",
+      "projectLabel": "self",
+      "isMarmennill": true,
+      "nonblank_loc": 32431,
+      "total_loc": 35744,
+      "cold_first_ms": 614.05,
+      "cold_analysis_s": 27.864,
+      "warm_first_ms": 351.1,
+      "warm_ready_ms": 223.85,
+      "steady_p50": 3.09,
+      "steady_p95": 48.44,
+      "dirty_p50": 52.88,
+      "dirty_p95": 109.35,
+      "parent_mb": 529.4,
+      "tree_mb": 529.4,
+      "peak_tree_mb": 3352.3,
+      "hits": 30,
+      "total_checks": 30
+    },
+    {
+      "id": "go",
+      "language": "Go",
+      "server": "gopls",
+      "fullServer": "gopls",
+      "repo": "ergochat/ergo",
+      "sha": "6a3d2ad",
+      "project": "ergo",
+      "projectLabel": "ergo",
+      "isMarmennill": false,
+      "nonblank_loc": 36833,
+      "total_loc": 41920,
+      "cold_first_ms": 2072.24,
+      "cold_analysis_s": 4.375,
+      "warm_first_ms": 250.46,
+      "warm_ready_ms": 297,
+      "steady_p50": 0.44,
+      "steady_p95": 101.37,
+      "dirty_p50": 94.45,
+      "dirty_p95": 137.6,
+      "parent_mb": 1249.6,
+      "tree_mb": 1280.5,
+      "peak_tree_mb": 1399.7,
+      "hits": 30,
+      "total_checks": 30
+    },
+    {
+      "id": "rust",
+      "language": "Rust",
+      "server": "rust-analyzer",
+      "fullServer": "rust-analyzer",
+      "repo": "BurntSushi/ripgrep",
+      "sha": "3e85c6c",
+      "project": "ripgrep",
+      "projectLabel": "ripgrep",
+      "isMarmennill": false,
+      "nonblank_loc": 37411,
+      "total_loc": 40876,
+      "cold_first_ms": 482.64,
+      "cold_analysis_s": 10.184,
+      "warm_first_ms": 351.97,
+      "warm_ready_ms": 2658.79,
+      "steady_p50": 0.88,
+      "steady_p95": 60.97,
+      "dirty_p50": 34.47,
+      "dirty_p95": 71.52,
+      "parent_mb": 948.9,
+      "tree_mb": 1015.1,
+      "peak_tree_mb": 2173.8,
+      "hits": 30,
+      "total_checks": 30
+    },
+    {
+      "id": "zig",
+      "language": "Zig",
+      "server": "zls",
+      "fullServer": "zls",
+      "repo": "zigtools/zls",
+      "sha": "7485fee",
+      "project": "zls",
+      "projectLabel": "self",
+      "isMarmennill": false,
+      "nonblank_loc": 27469,
+      "total_loc": 31297,
+      "cold_first_ms": 11962.87,
+      "cold_analysis_s": 11.911,
+      "warm_first_ms": 147.06,
+      "warm_ready_ms": 54.25,
+      "steady_p50": 0.35,
+      "steady_p95": 3.66,
+      "dirty_p50": 13.43,
+      "dirty_p95": 21.28,
+      "parent_mb": 25.2,
+      "tree_mb": 233.1,
+      "peak_tree_mb": 926.6,
+      "hits": 25,
+      "total_checks": 30
+    },
+    {
+      "id": "typescript",
+      "language": "TypeScript",
+      "server": "tsserver",
+      "fullServer": "typescript-language-server",
+      "repo": "TypeStrong/typedoc",
+      "sha": "6d8c856",
+      "project": "typedoc",
+      "projectLabel": "typedoc",
+      "isMarmennill": false,
+      "nonblank_loc": 37380,
+      "total_loc": 41499,
+      "cold_first_ms": 1470.59,
+      "cold_analysis_s": 1.817,
+      "warm_first_ms": 1391.06,
+      "warm_ready_ms": 1746.09,
+      "steady_p50": 1.5,
+      "steady_p95": 33.62,
+      "dirty_p50": 19.23,
+      "dirty_p95": 47.72,
+      "parent_mb": 71.8,
+      "tree_mb": 713.2,
+      "peak_tree_mb": 713.2,
+      "hits": 30,
+      "total_checks": 30
+    },
+    {
+      "id": "python",
+      "language": "Python",
+      "server": "pyright",
+      "fullServer": "pyright",
+      "repo": "pytest-dev/pytest",
+      "sha": "d1be912",
+      "project": "pytest",
+      "projectLabel": "pytest",
+      "isMarmennill": false,
+      "nonblank_loc": 31492,
+      "total_loc": 37791,
+      "cold_first_ms": 1114.14,
+      "cold_analysis_s": 2.078,
+      "warm_first_ms": 1073,
+      "warm_ready_ms": 2010.9,
+      "steady_p50": 0.43,
+      "steady_p95": 65.71,
+      "dirty_p50": 16.43,
+      "dirty_p95": 19.04,
+      "parent_mb": 313,
+      "tree_mb": 313,
+      "peak_tree_mb": 313,
+      "hits": 30,
+      "total_checks": 30
+    }
+  ],
+  "capabilities": [
+    {
+      "server": "marmennill",
+      "fullServer": "marmennill",
+      "language": "Crystal",
+      "version": "0.21.0+408d756 (Crystal 1.22.3)",
+      "isMarmennill": true,
+      "binary_mb": 42.2,
+      "complete": true,
+      "providers": [
+        "codeAction",
+        "completion",
+        "definition",
+        "documentFormatting",
+        "documentHighlight",
+        "documentRangeFormatting",
+        "documentSymbol",
+        "foldingRange",
+        "hover",
+        "implementation",
+        "inlayHint",
+        "references",
+        "rename",
+        "selectionRange",
+        "semanticTokens",
+        "signatureHelp",
+        "typeDefinition",
+        "workspaceSymbol"
+      ],
+      "pendingProviders": []
     },
     {
       "server": "gopls",
@@ -1309,6 +5693,8 @@
       "language": "Go",
       "version": "golang.org/x/tools/gopls v0.25.0",
       "isMarmennill": false,
+      "binary_mb": 45.9,
+      "complete": true,
       "providers": [
         "callHierarchy",
         "codeAction",
@@ -1332,7 +5718,8 @@
         "typeDefinition",
         "typeHierarchy",
         "workspaceSymbol"
-      ]
+      ],
+      "pendingProviders": []
     },
     {
       "server": "rust-analyzer",
@@ -1340,6 +5727,8 @@
       "language": "Rust",
       "version": "rust-analyzer 0.3.3154-standalone",
       "isMarmennill": false,
+      "binary_mb": 44.7,
+      "complete": true,
       "providers": [
         "callHierarchy",
         "codeAction",
@@ -1363,7 +5752,8 @@
         "signatureHelp",
         "typeDefinition",
         "workspaceSymbol"
-      ]
+      ],
+      "pendingProviders": []
     },
     {
       "server": "zls",
@@ -1371,6 +5761,8 @@
       "language": "Zig",
       "version": "0.14.0",
       "isMarmennill": false,
+      "binary_mb": 17.4,
+      "complete": true,
       "providers": [
         "codeAction",
         "completion",
@@ -1388,14 +5780,17 @@
         "semanticTokens",
         "signatureHelp",
         "typeDefinition"
-      ]
+      ],
+      "pendingProviders": []
     },
     {
       "server": "tsserver",
       "fullServer": "typescript-language-server",
       "language": "TypeScript",
-      "version": "typescript-language-server 6.1.0",
+      "version": "6.1.0",
       "isMarmennill": false,
+      "binary_mb": 26.8,
+      "complete": true,
       "providers": [
         "callHierarchy",
         "codeAction",
@@ -1418,7 +5813,8 @@
         "signatureHelp",
         "typeDefinition",
         "workspaceSymbol"
-      ]
+      ],
+      "pendingProviders": []
     },
     {
       "server": "pyright",
@@ -1426,6 +5822,8 @@
       "language": "Python",
       "version": "pyright 1.1.414",
       "isMarmennill": false,
+      "binary_mb": 19.5,
+      "complete": true,
       "providers": [
         "callHierarchy",
         "codeAction",
@@ -1441,7 +5839,46 @@
         "signatureHelp",
         "typeDefinition",
         "workspaceSymbol"
-      ]
+      ],
+      "pendingProviders": []
+    }
+  ],
+  "cli": [
+    {
+      "project": "lavinmq",
+      "cursor": "src/lavinmq/http/binding_helpers.cr:18:42",
+      "cache": "warm_stale",
+      "source": "Compiled snapshot",
+      "hover_ms": 295.07,
+      "context_ms": 4549.23,
+      "ratio": 15.42
+    },
+    {
+      "project": "marmennill",
+      "cursor": "src/marmennill/project_call_diagnostics.cr:304:22",
+      "cache": "warm_stale",
+      "source": "Compiled snapshot",
+      "hover_ms": 403.15,
+      "context_ms": 11329.29,
+      "ratio": 28.1
+    },
+    {
+      "project": "kemal",
+      "cursor": "src/kemal/helpers/helpers.cr:222:5",
+      "cache": "warm_stale",
+      "source": "AST analyzer",
+      "hover_ms": 147.04,
+      "context_ms": 1069.28,
+      "ratio": 7.27
+    },
+    {
+      "project": "crystal-db",
+      "cursor": "src/db/pool.cr:25:62",
+      "cache": "exact",
+      "source": "AST analyzer",
+      "hover_ms": 142.22,
+      "context_ms": 926.94,
+      "ratio": 6.52
     }
   ]
 }

@@ -32,11 +32,11 @@
     "featured": false
   },
   {
-    "year": 2022,
-    "platform": "Crystal Forum",
-    "topic": "Trade-offs",
-    "excerpt": "Okay, then choose one: crystal simplicity but no IDE and slow compilation, or crystal like Go/Java/C# with good IDE and fast compilation.",
-    "highlight": "choose one: crystal simplicity but no IDE",
+    "year": 2025,
+    "platform": "Reddit",
+    "topic": "IDE tooling",
+    "excerpt": "I'm a Java developer and are used to excellent tooling (IntelliJ IDEA) which supports debugging and any refactoring. I'd miss that for any other programming language.",
+    "highlight": "used to excellent tooling (IntelliJ IDEA) which supports debugging and any refactoring",
     "featured": false
   },
   {
@@ -56,19 +56,35 @@
     "featured": false
   },
   {
-    "year": 2025,
-    "platform": "Reddit",
+    "year": 2026,
+    "platform": "Hacker News",
     "topic": "AI tooling",
-    "excerpt": "Personally what put me off a few years ago was the lack of a good IDE. And nowadays I prefer languages that my AI assistant is fluent in.",
-    "highlight": "prefer languages that my AI assistant is fluent in",
+    "excerpt": "Who needs an LSP or editor extension when no one's writing code themselves anymore? Sure linters are important, as are deeper forms of semantic analysis, but the target audience has changed.",
+    "highlight": "Who needs an LSP or editor extension when no one's writing code themselves anymore?",
     "featured": false
   },
   {
-    "year": 2020,
-    "platform": "GitHub",
+    "year": 2025,
+    "platform": "Crystal Forum",
     "topic": "Windows",
-    "excerpt": "With the basic windows compiler done for Crystal, we should now look at actually being able to use the language on that platform.",
-    "highlight": "actually being able to use the language on that platform",
+    "excerpt": "The tooling for Crystal on Windows is not good. [...] Crystalline and Scry seem to be for POSIX platforms only.",
+    "highlight": "Crystalline and Scry seem to be for POSIX platforms only",
+    "featured": false
+  },
+  {
+    "year": 2022,
+    "platform": "Crystal Forum",
+    "topic": "Memory",
+    "excerpt": "Maybe is still possible (now) to run LSP server tasks in separate processes (which terminates after each compilation) and then serialize some LSP output to the main LSP process, but i don’t know how complex it is (actual AST objects are not seralizable, right?). Is proper LSP server really unfeasible?",
+    "highlight": "run LSP server tasks in separate processes (which terminates after each compilation) and then serialize some LSP output",
+    "featured": false
+  },
+  {
+    "year": 2025,
+    "platform": "Crystal Forum",
+    "topic": "Windows",
+    "excerpt": "I develop programs for Linux, my server runs Linux, but my work computer runs Windows, and I write code on it.",
+    "highlight": "my work computer runs Windows, and I write code on it",
     "featured": false
   }
 ]

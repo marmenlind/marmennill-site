@@ -1,17 +1,36 @@
 ---
-import { benchmarks, fmtLoc, fmtMs, fmtPct, fmtRam, pct } from "../lib/benchmarks";
+import {
+  benchmarks,
+  fmtLoc,
+  fmtMs,
+  fmtPct,
+  fmtRam,
+  pct,
+  resolveCrystalSession,
+  shortFailure,
+  type CrystalProject,
+} from "../lib/benchmarks";
 
 const maxColdMs = Math.max(...benchmarks.crossLanguage.map((r) => r.cold_first_ms));
 const maxPeakMb = Math.max(...benchmarks.crossLanguage.map((r) => r.peak_tree_mb));
 
-function pickCrystalOverviewRows(project: (typeof benchmarks.crystal)[number]) {
+const steadyTotals = benchmarks.crystal.map((p) => p.steady_total);
+const minSteady = Math.min(...steadyTotals);
+const maxSteady = Math.max(...steadyTotals);
+const steadyRangeLabel =
+  minSteady === maxSteady
+    ? `${minSteady} saved-file queries per repo`
+    : `${minSteady}–${maxSteady} saved-file queries per repo`;
+
+function pickCrystalOverviewRows(project: CrystalProject) {
   const byLabel = new Map(project.sessions.map((s) => [s.label, s]));
-  const compiled = byLabel.get("marmennill (cold compile)");
-  const lightweight = byLabel.get("marmennill (lightweight)");
+  const compiled = resolveCrystalSession(project, "marmennill (disk cache)");
+  const astOnly = resolveCrystalSession(project, "marmennill (lightweight)");
+  const clearLs = resolveCrystalSession(project, "clear-ls (disk cache)");
   const microCfg = byLabel.get("microlite (src/db.cr)");
   const microRaw = byLabel.get("microlite");
-  const micro = microCfg ?? microRaw;
-  const crystalline = byLabel.get("crystalline");
+  const micro = resolveCrystalSession(project, "microlite");
+  const crystalline = resolveCrystalSession(project, "crystalline");
 
   const rows: Array<{
     name: string;
@@ -25,18 +44,33 @@ function pickCrystalOverviewRows(project: (typeof benchmarks.crystal)[number]) {
   if (compiled) {
     rows.push({
       name: "marmennill (compiled)",
+      note: `${compiled.steady_under_200}/${compiled.steady_total} under 200 ms`,
       valuePct: pct(compiled.steady_under_200, compiled.steady_total),
       label: fmtPct(compiled.steady_under_200, compiled.steady_total),
       barClass: "bg-ink",
       emphasize: true,
     });
   }
-  if (lightweight) {
+  if (astOnly) {
     rows.push({
-      name: "marmennill (AST)",
-      valuePct: pct(lightweight.steady_under_200, lightweight.steady_total),
-      label: fmtPct(lightweight.steady_under_200, lightweight.steady_total),
+      name: "marmennill (AST-only)",
+      note: `${astOnly.steady_under_200}/${astOnly.steady_total} under 200 ms`,
+      valuePct: pct(astOnly.steady_under_200, astOnly.steady_total),
+      label: fmtPct(astOnly.steady_under_200, astOnly.steady_total),
       barClass: "bg-neutral-700",
+      emphasize: false,
+    });
+  }
+  if (clearLs) {
+    const isCfg = clearLs.mode === "configured";
+    rows.push({
+      name: isCfg ? "clear-ls (cfg)" : "clear-ls (hybrid)",
+      note: isCfg
+        ? `${clearLs.label}, ${clearLs.steady_under_200}/${clearLs.steady_total} under 200 ms`
+        : `${clearLs.steady_under_200}/${clearLs.steady_total} under 200 ms`,
+      valuePct: pct(clearLs.steady_under_200, clearLs.steady_total),
+      label: fmtPct(clearLs.steady_under_200, clearLs.steady_total),
+      barClass: "bg-neutral-500",
       emphasize: false,
     });
   }
@@ -46,7 +80,7 @@ function pickCrystalOverviewRows(project: (typeof benchmarks.crystal)[number]) {
       note:
         microCfg && microRaw
           ? `${fmtPct(microRaw.steady_under_200, microRaw.steady_total)} default`
-          : undefined,
+          : `${micro.steady_under_200}/${micro.steady_total} under 200 ms`,
       valuePct: pct(micro.steady_under_200, micro.steady_total),
       label: fmtPct(micro.steady_under_200, micro.steady_total),
       barClass: "bg-neutral-500",
@@ -54,8 +88,10 @@ function pickCrystalOverviewRows(project: (typeof benchmarks.crystal)[number]) {
     });
   }
   if (crystalline) {
+    const fail = shortFailure(crystalline.failure);
     rows.push({
-      name: "crystalline",
+      name: fail ? `crystalline (${fail})` : "crystalline",
+      note: crystalline.failure ?? `${crystalline.steady_under_200}/${crystalline.steady_total} under 200 ms`,
       valuePct: pct(crystalline.steady_under_200, crystalline.steady_total),
       label: fmtPct(crystalline.steady_under_200, crystalline.steady_total),
       barClass: "bg-neutral-400",
@@ -72,9 +108,9 @@ function pickCrystalOverviewRows(project: (typeof benchmarks.crystal)[number]) {
     <div class="space-y-1">
       <h2 id="benchmarks-heading" class="type-title font-semibold text-ink">Benchmarks</h2>
       <p class="type-meta text-neutral-600">
-        {benchmarks.meta.version} ({benchmarks.meta.date}) — {benchmarks.meta.probes_total} randomly
-        sampled compiler-verified Crystal probes (seed {benchmarks.meta.seed}), plus 6-language
-        startup and memory runs.
+        {benchmarks.meta.version} ({benchmarks.meta.date}) — {benchmarks.meta.probes_total.toLocaleString("en-US")}{" "}
+        compiler-sampled Crystal probes (suite {benchmarks.meta.suite_version}, seed{" "}
+        {benchmarks.meta.seed}), plus 6-language startup and memory runs.
       </p>
     </div>
     <a
@@ -92,9 +128,9 @@ function pickCrystalOverviewRows(project: (typeof benchmarks.crystal)[number]) {
     <div class="space-y-3">
       <div class="flex flex-wrap items-baseline justify-between gap-2">
         <h3 class="type-subsection font-semibold text-ink">
-          Crystal LSPs — Steady correct &lt; 200 ms
+          Crystal LSP accuracy under 200 ms
         </h3>
-        <span class="type-meta text-neutral-600">170 steady queries per repo</span>
+        <span class="type-meta text-neutral-600">{steadyRangeLabel}</span>
       </div>
 
       <div class="grid gap-5 md:grid-cols-2">
@@ -115,7 +151,7 @@ function pickCrystalOverviewRows(project: (typeof benchmarks.crystal)[number]) {
                     <div class="grid grid-cols-[minmax(0,12rem)_minmax(0,1fr)_3.5rem] items-center gap-3">
                       <span
                         class="type-meta truncate font-mono text-ink"
-                        title={row.note ? `${row.name} (${row.note})` : row.name}
+                        title={row.note ? `${row.name}: ${row.note}` : row.name}
                       >
                         {row.name}
                       </span>
@@ -144,15 +180,16 @@ function pickCrystalOverviewRows(project: (typeof benchmarks.crystal)[number]) {
       </div>
 
       <p class="type-meta text-neutral-600">
-        Wrong, empty, slow (&gt;= 200 ms), and unadvertised features all count against the
-        170-query denominator.
+        Wrong, empty, slow (&gt;= 200 ms), and unadvertised features all count against each repo’s
+        saved-file denominator ({benchmarks.meta.steady_total.toLocaleString("en-US")} total). Warm
+        disk cache and configured library entry points used where supported.
       </p>
     </div>
 
     <div class="space-y-3">
       <div class="flex flex-wrap items-baseline justify-between gap-2">
         <h3 class="type-subsection font-semibold text-ink">
-          Cross-language — Startup &amp; memory
+          Cross-language startup and memory
         </h3>
         <span class="type-meta text-neutral-600">6 languages, 7 repos</span>
       </div>

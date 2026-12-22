@@ -566,6 +566,8 @@ if (!fs.existsSync(MAIN_CSS_PATH)) {
 }
 
 const MIDDLE_DOT_RE = /\u00B7|&middot;|&#183;|&#x0*b7;/i;
+const UNICODE_SYMBOL_RE =
+  /[\u2022\u2039\u203A\u00AB\u00BB\u2139\u2190-\u21FF\u25A0-\u25FF\u2600-\u27BF\u2B00-\u2BFF\u{1F300}-\u{1FAFF}]|&(?:[lrudhv]arr|[lrudhv]Arr|bull|check|cross|timesb|laquo|raquo|lsaquo|rsaquo);|&#(?:8226|859[2-9]|86[0-9]{2}|9[6-9][0-9]{2}|10[0-1][0-9]{2});|&#x0*(?:2022|219[0-9a-f]|21[a-f][0-9a-f]|25[a-f][0-9a-f]|2[67][0-9a-f]{2}|2b[0-9a-f]{2});/giu;
 const TEXT_EXTS = new Set([
   ".astro",
   ".ts",
@@ -616,11 +618,41 @@ function lintMiddleDots(srcDir) {
   return found;
 }
 
+function lintUnicodeSymbols(srcDir) {
+  const found = [];
+  for (const filePath of walkTextFiles(srcDir).sort()) {
+    const rel = path.relative(ROOT, filePath);
+    const lines = fs.readFileSync(filePath, "utf8").split(/\r?\n/);
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      const prevLine = lines[i - 1] ?? "";
+      if (line.includes("tw-lint-ignore") || prevLine.includes("tw-lint-ignore")) continue;
+      for (const m of line.matchAll(UNICODE_SYMBOL_RE)) {
+        const tok = m[0];
+        const cp =
+          tok.length <= 2
+            ? `U+${tok.codePointAt(0).toString(16).toUpperCase().padStart(4, "0")}`
+            : "HTML entity";
+        found.push({
+          file: rel,
+          line: i + 1,
+          severity: "error",
+          rule: "no-unicode-symbols",
+          token: tok,
+          message: `Unicode icon/symbol "${tok}" (${cp}) is forbidden. Use a Material Symbols icon (<span class="material-symbols-outlined">...</span>) or plain text instead.`,
+        });
+      }
+    }
+  }
+  return found;
+}
+
 const spec = parseMainCss(MAIN_CSS_PATH);
 const files = spec.sources.flatMap((dir) => walkFiles(dir)).sort();
 const allIssues = [
   ...files.flatMap((f) => lintFile(f, spec)),
   ...lintMiddleDots(path.join(ROOT, "src")),
+  ...lintUnicodeSymbols(path.join(ROOT, "src")),
 ];
 
 const errors = allIssues.filter((i) => i.severity === "error");

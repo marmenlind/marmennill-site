@@ -1,35 +1,34 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
+import CapabilityMatrix from "../components/CapabilityMatrix.astro";
+import FeatureScorecard from "../components/FeatureScorecard.astro";
 import {
   benchmarks,
-  CAPABILITY_GROUPS,
-  FEATURE_COLUMNS,
+  aggregatePhase,
   bestNumeric,
+  buildCacheReopenGroups,
+  buildConfigFlagGroups,
+  buildCrystalColumns,
   cellHighlight,
   fmtLoc,
   fmtMs,
   fmtPct,
   fmtRam,
   fmtSec,
+  formatCliCacheNote,
   pct,
+  resolveCrystalSession,
+  shortFailure,
+  type CrystalSession,
 } from "../lib/benchmarks";
 
+const crystalColumns = buildCrystalColumns(benchmarks.crystal);
+const cacheReopenGroups = buildCacheReopenGroups(benchmarks.crystal);
+const configFlagGroups = buildConfigFlagGroups(benchmarks.crystal);
+const maxCliMs = Math.max(...benchmarks.cli.map((r) => r.context_ms ?? r.hover_ms), 1);
+const crystalCapsComplete = benchmarks.crystalCapabilities.every((s) => s.complete);
+
 const xlang = benchmarks.crossLanguage;
-const capabilityServers = benchmarks.capabilities;
-const capabilitySets = new Map(
-  capabilityServers.map((s) => [s.server, new Set(s.providers)]),
-);
-const coveredCapabilities = new Set(
-  CAPABILITY_GROUPS.flatMap((g) => g.items.map((item) => item.key)),
-);
-const totalCapabilities = coveredCapabilities.size;
-for (const srv of capabilityServers) {
-  for (const key of srv.providers) {
-    if (!coveredCapabilities.has(key)) {
-      throw new Error(`Uncovered LSP capability "${key}" for ${srv.server}`);
-    }
-  }
-}
 const maxXlangCold = Math.max(...xlang.map((r) => r.cold_first_ms));
 const maxXlangPeak = Math.max(...xlang.map((r) => r.peak_tree_mb));
 
@@ -44,24 +43,132 @@ const xlangBest = {
   treeMb: bestNumeric(xlang.map((r) => r.tree_mb), false),
   peakTreeMb: bestNumeric(xlang.map((r) => r.peak_tree_mb), false),
 };
+
+const overviewSteadyBars = crystalColumns.map((col) => {
+  const agg = aggregatePhase(benchmarks.crystal, col.key, "steady");
+  return {
+    col,
+    hits: agg.under200,
+    total: agg.total,
+    valPct: pct(agg.under200, agg.total),
+  };
+});
+
+const overviewDirtyBars = crystalColumns.map((col) => {
+  const agg = aggregatePhase(benchmarks.crystal, col.key, "dirty");
+  return {
+    col,
+    hits: agg.hits,
+    total: agg.total,
+    valPct: pct(agg.hits, agg.total),
+  };
+});
+
+function formatSyntaxDiag(s: CrystalSession) {
+  if (s.failure) return { text: shortFailure(s.failure) ?? "failed", val: null, title: s.failure };
+  const d = s.diagnostics;
+  if (!d || d.syntax_err_ms === null) {
+    const clean = d?.clean_errors ?? 0;
+    return {
+      text: "—",
+      val: null,
+      title: clean > 0 ? `${clean} baseline errors` : "No unsaved syntax diagnostics",
+    };
+  }
+  const clr = d.syntax_clear_ms !== null ? `clear ${fmtMs(d.syntax_clear_ms)}` : "";
+  const base = d.clean_errors ? `, ${d.clean_errors} baseline errors` : "";
+  return {
+    text: fmtMs(d.syntax_err_ms),
+    val: d.syntax_err_ms,
+    title: `${clr}${base}`.trim() || undefined,
+  };
+}
+
+function formatTypeDiag(s: CrystalSession) {
+  if (s.failure) return { text: shortFailure(s.failure) ?? "failed", val: null, title: s.failure };
+  const d = s.diagnostics;
+  if (!d) return { text: "—", val: null, title: undefined };
+  if (d.type_err_unsaved_ms !== null) {
+    return {
+      text: `${fmtMs(d.type_err_unsaved_ms)} (live)`,
+      val: d.type_err_unsaved_ms,
+      title: "Published live on unsaved edit",
+    };
+  }
+  if (d.type_err_save_ms !== null) {
+    const clr = d.type_clear_ms !== null ? `clear ${fmtSec(d.type_clear_ms / 1000)}` : "on save";
+    return {
+      text: `${fmtMs(d.type_err_save_ms)} (save)`,
+      val: d.type_err_save_ms,
+      title: `On save, ${clr}`,
+    };
+  }
+  return { text: "—", val: null, title: "Not reported" };
+}
+
+function formatNoopSave(s: CrystalSession) {
+  if (s.failure) return { text: shortFailure(s.failure) ?? "failed", val: null, title: s.failure };
+  if (s.mode === "lightweight") {
+    return { text: "No compile", val: 0, title: "AST-only mode skips compiler runs" };
+  }
+  const sc = s.save_cycle;
+  if (!sc) return { text: "—", val: null, title: undefined };
+  if (sc.noop_save_recompiled === false && sc.edit_save_recompiled === true) {
+    return { text: "Skipped (0 ms)", val: 0, title: "Cached skip avoided recompilation" };
+  }
+  if (sc.noop_save_recompiled === false) {
+    return {
+      text: "No compile",
+      val: 0,
+      title: s.mode === "no_compiler" ? "Compiler disabled" : "Static index does not invoke compiler",
+    };
+  }
+  if (sc.noop_save_recompiled === true && sc.noop_save_ms !== null) {
+    return { text: fmtMs(sc.noop_save_ms), val: sc.noop_save_ms, title: "Recompiled on unchanged save" };
+  }
+  return { text: "—", val: null, title: undefined };
+}
+
+function formatEditSave(s: CrystalSession) {
+  if (s.failure) return { text: shortFailure(s.failure) ?? "failed", muted: false, title: s.failure };
+  if (s.mode === "lightweight") {
+    return { text: "No compile", muted: true, title: "AST-only mode skips compiler runs" };
+  }
+  const sc = s.save_cycle;
+  if (!sc) return { text: "—", muted: true, title: undefined };
+  if (sc.edit_save_ms !== null) {
+    return { text: fmtMs(sc.edit_save_ms), muted: false, title: "Compiler refresh on edited save" };
+  }
+  if (sc.edit_save_recompiled === false) {
+    return {
+      text: "No compile",
+      muted: true,
+      title: s.mode === "no_compiler" ? "Compiler disabled" : "Static index does not invoke compiler",
+    };
+  }
+  return { text: "—", muted: true, title: undefined };
+}
+
+const pageDescription = `Compiler-verified ${benchmarks.meta.probes_total.toLocaleString("en-US")}-probe Crystal LSP benchmarks (suite ${benchmarks.meta.suite_version}) and cross-language startup, latency, and memory comparisons for Marmennill.`;
 ---
 
 <SiteLayout
   title="Benchmarks — Marmennill"
-  description="Compiler-verified 760-probe Crystal LSP benchmarks and cross-language startup, latency, and memory comparisons for Marmennill."
+  description={pageDescription}
   currentPath="/benchmarks/"
 >
   <section class="mx-auto max-w-7xl px-5 pt-12 pb-16 sm:px-8 sm:pt-16">
     <header class="max-w-3xl space-y-3">
       <h1 class="type-page font-semibold tracking-tight text-ink">Benchmarks</h1>
       <p class="type-intro text-neutral-700">
-        Marmennill {benchmarks.meta.version} (commit <code class="inline-code">{benchmarks.meta.commit}</code>,
-        Crystal {benchmarks.meta.crystal}, {benchmarks.meta.date}).
+        Marmennill {benchmarks.meta.version} (commit{" "}<code class="inline-code">{benchmarks.meta.commit}</code>, Crystal{" "}
+        {benchmarks.meta.crystal}, {benchmarks.meta.date}).
       </p>
       <p class="type-meta text-neutral-600">
-        {benchmarks.meta.probes_total} randomly sampled compiler-verified probes across 4 Crystal
-        projects (seed {benchmarks.meta.seed}, suite {benchmarks.meta.suite_version}), plus
-        startup, latency, and process-tree memory runs across 6 languages.
+        {benchmarks.meta.probes_total.toLocaleString("en-US")} randomly sampled compiler-verified
+        probes across 4 Crystal projects (suite {benchmarks.meta.suite_version}, seed{" "}
+        {benchmarks.meta.seed}), plus startup, latency, and process-tree memory runs across 6
+        languages.
       </p>
     </header>
 
@@ -69,9 +176,11 @@ const xlangBest = {
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div class="space-y-1">
           <h2 class="type-title font-semibold text-ink">Crystal LSP comparison</h2>
-          <p class="type-meta text-neutral-600">
-            190 probes per project: 35 definitions, 25 type definitions, 35 hovers, 20 reference
-            sets, 25 completions, 15 rename previews, 15 inlay hints, and 20 unsaved edits.
+          <p class="type-meta max-w-3xl text-neutral-600">
+            {benchmarks.meta.probes_total.toLocaleString("en-US")} probes across four repositories
+            (318 on LavinMQ, Marmennill, and crystal-db; 311 on Kemal) testing 18 standard LSP
+            providers, prepareRename, completion ranking, broken-syntax recovery, cross-file
+            unsaved edits, and non-symbol checks.
           </p>
         </div>
 
@@ -89,7 +198,7 @@ const xlangBest = {
       </div>
 
       <div
-        class="flex flex-nowrap items-center gap-6 overflow-x-auto border-b border-neutral-200"
+        class="flex flex-nowrap items-center gap-6 overflow-x-auto overflow-y-hidden border-b border-neutral-200"
         role="tablist"
         aria-label="Crystal benchmark project"
       >
@@ -104,8 +213,8 @@ const xlangBest = {
               data-bench-tab={proj.id}
               class={
                 idx === 0
-                  ? "type-meta -mb-px shrink-0 cursor-pointer border-b-2 border-ink pb-2.5 font-semibold whitespace-nowrap text-ink"
-                  : "type-meta -mb-px shrink-0 cursor-pointer border-b-2 border-transparent pb-2.5 whitespace-nowrap text-neutral-600 hover:text-ink"
+                  ? "type-meta shrink-0 cursor-pointer border-b-2 border-ink pb-2.5 font-semibold whitespace-nowrap text-ink"
+                  : "type-meta shrink-0 cursor-pointer border-b-2 border-transparent pb-2.5 whitespace-nowrap text-neutral-600 hover:text-ink"
               }
             >
               {proj.title}{" "}
@@ -113,57 +222,315 @@ const xlangBest = {
             </button>
           ))
         }
+        <button
+          type="button"
+          role="tab"
+          id="bench-tab-all"
+          aria-selected="false"
+          aria-controls="bench-panel-all"
+          data-bench-tab="all"
+          class="type-meta shrink-0 cursor-pointer border-b-2 border-transparent pb-2.5 whitespace-nowrap text-neutral-600 hover:text-ink"
+        >
+          All projects{" "}
+          <span class="text-neutral-600">({benchmarks.meta.probes_total.toLocaleString("en-US")})</span>
+        </button>
+      </div>
+
+      <div
+        id="bench-panel-all"
+        role="tabpanel"
+        aria-labelledby="bench-tab-all"
+        data-bench-panel="all"
+        class="hidden space-y-8"
+      >
+        <div class="grid gap-6 lg:grid-cols-2">
+          <div class="rounded-xs border border-neutral-300 bg-paper p-5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-neutral-300 pb-2.5">
+              <h3 class="type-meta font-semibold text-ink">
+                Saved-file accuracy under 200 ms
+              </h3>
+              <span class="type-meta text-neutral-600">
+                Out of {benchmarks.meta.steady_total.toLocaleString("en-US")} queries
+              </span>
+            </div>
+            <div class="mt-4 space-y-3">
+              {
+                overviewSteadyBars.map((row) => (
+                  <div class="space-y-1">
+                    <div class="flex items-baseline justify-between gap-3">
+                      <span
+                        class="type-meta truncate font-mono text-ink"
+                        title={`${row.hits.toLocaleString("en-US")}/${row.total.toLocaleString("en-US")} under 200 ms`}
+                      >
+                        {row.col.shortLabel}
+                      </span>
+                      <span
+                        class={
+                          row.col.isMarmennill
+                            ? "type-meta shrink-0 font-semibold tabular-nums text-ink"
+                            : "type-meta shrink-0 tabular-nums text-ink"
+                        }
+                      >
+                        {fmtPct(row.hits, row.total)}
+                      </span>
+                    </div>
+                    <div class="bar-track h-2.5 w-full overflow-hidden rounded-xs">
+                      <div class={`h-full ${row.col.barTone}`} style={`width: ${row.valPct.toFixed(1)}%`} />
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="rounded-xs border border-neutral-300 bg-paper p-5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-neutral-300 pb-2.5">
+              <h3 class="type-meta font-semibold text-ink">
+                Edit-based accuracy
+              </h3>
+              <span class="type-meta text-neutral-600">
+                Out of {benchmarks.meta.dirty_total} edit probes
+              </span>
+            </div>
+            <div class="mt-4 space-y-3">
+              {
+                overviewDirtyBars.map((row) => (
+                  <div class="space-y-1">
+                    <div class="flex items-baseline justify-between gap-3">
+                      <span
+                        class="type-meta truncate font-mono text-ink"
+                        title={`${row.hits}/${row.total} correct`}
+                      >
+                        {row.col.shortLabel}
+                      </span>
+                      <span
+                        class={
+                          row.col.isMarmennill
+                            ? "type-meta shrink-0 font-semibold tabular-nums text-ink"
+                            : "type-meta shrink-0 tabular-nums text-ink"
+                        }
+                      >
+                        {fmtPct(row.hits, row.total)}
+                      </span>
+                    </div>
+                    <div class="bar-track h-2.5 w-full overflow-hidden rounded-xs">
+                      <div class={`h-full ${row.col.barTone}`} style={`width: ${row.valPct.toFixed(1)}%`} />
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+
+        <FeatureScorecard
+          heading="Feature accuracy across all four repositories"
+          subtitle="Select any category to inspect individual features. Hover any cell for raw hit counts."
+          projects={benchmarks.crystal}
+          columns={crystalColumns}
+        />
+
+        <div class="grid gap-6 lg:grid-cols-2">
+          <div class="rounded-xs border border-neutral-300 bg-paper p-5">
+            <div class="space-y-0.5 border-b border-neutral-300 pb-2.5">
+              <h3 class="type-meta font-semibold text-ink">
+                First open vs. cached reopen (Marmennill)
+              </h3>
+              <p class="type-meta text-neutral-600">
+                Empty cache vs. reopening with a saved disk snapshot.
+              </p>
+            </div>
+            <div class="mt-4 divide-y divide-neutral-200">
+              {cacheReopenGroups.map((group, idx) => (
+                <div class={idx === 0 ? "pb-3.5" : "py-3.5"}>
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <span class="type-meta font-semibold text-ink">
+                      {group.title}{" "}
+                      <span class="font-normal text-neutral-600">({group.note})</span>
+                    </span>
+                    {group.badge && (
+                      <span class="type-meta shrink-0 font-semibold tabular-nums text-ink">
+                        {group.badge}
+                      </span>
+                    )}
+                  </div>
+                  <div class="mt-2 space-y-1.5">
+                    {group.bars.map((bar) => (
+                      <div class="grid grid-cols-[9.5rem_minmax(0,1fr)_4.5rem] items-center gap-3">
+                        <span class="type-meta truncate text-right font-mono text-neutral-700">
+                          {bar.label}
+                        </span>
+                        <div class="bar-track h-2.5 w-full overflow-hidden rounded-xs">
+                          <div
+                            class={bar.emphasize ? "h-full bg-ink" : "h-full bg-neutral-400"}
+                            style={`width: ${bar.valuePct.toFixed(1)}%`}
+                          />
+                        </div>
+                        <span
+                          class={
+                            bar.emphasize
+                              ? "type-meta text-right font-semibold tabular-nums text-ink"
+                              : "type-meta text-right tabular-nums text-neutral-700"
+                          }
+                        >
+                          {bar.valueText}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="rounded-xs border border-neutral-300 bg-paper p-5">
+            <div class="space-y-0.5 border-b border-neutral-300 pb-2.5">
+              <h3 class="type-meta font-semibold text-ink">
+                Library configs and optional flags
+              </h3>
+              <p class="type-meta text-neutral-600">
+                Setting an entry point in libraries with no shard.yml target, or enabling Microlite’s --macros flag.
+              </p>
+            </div>
+            <div class="mt-4 divide-y divide-neutral-200">
+              {configFlagGroups.map((group, idx) => (
+                <div class={idx === 0 ? "pb-3.5" : "py-3.5"}>
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <span class="type-meta font-semibold text-ink">{group.title}</span>
+                    <span class="type-meta text-neutral-600">{group.note}</span>
+                  </div>
+                  <div class="mt-2 space-y-1.5">
+                    {group.bars.map((bar) => (
+                      <div class="grid grid-cols-[9.5rem_minmax(0,1fr)_4.5rem] items-center gap-3">
+                        <span class="type-meta truncate text-right font-mono text-neutral-700">
+                          {bar.label}
+                        </span>
+                        <div class="bar-track h-2.5 w-full overflow-hidden rounded-xs">
+                          <div
+                            class={bar.emphasize ? "h-full bg-ink" : "h-full bg-neutral-400"}
+                            style={`width: ${bar.valuePct.toFixed(1)}%`}
+                          />
+                        </div>
+                        <span
+                          class={
+                            bar.emphasize
+                              ? "type-meta text-right font-semibold tabular-nums text-ink"
+                              : "type-meta text-right tabular-nums text-neutral-700"
+                          }
+                        >
+                          {bar.valueText}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
 
       {
-        benchmarks.crystal.map((proj, idx) => {
-          const sessions = proj.sessions;
-          const maxPeak = Math.max(...sessions.map((s) => s.peak_tree_mb ?? 0), 1);
+        benchmarks.crystal.map((proj, projIdx) => {
+          const byLabel = new Map(proj.sessions.map((s) => [s.label, s]));
+          const coldMarm = byLabel.get("marmennill (cold compile)");
+          const coldClear = byLabel.get("clear-ls (cold)");
+          const rawMicro = byLabel.get("microlite");
 
-          const featBest = Object.fromEntries(
-            FEATURE_COLUMNS.map((col) => [
-              col.key,
-              bestNumeric(
-                sessions.map((s) => {
-                  const a = s.accuracy[col.key];
-                  return a ? pct(a.hits, a.total) : null;
-                }),
-                true,
-              ),
-            ]),
+          const pairedRows = crystalColumns
+            .flatMap((col) => {
+              const session = resolveCrystalSession(proj, col.key);
+              if (!session) return [];
+              const coldBuildS =
+                col.key === "marmennill (disk cache)" && coldMarm
+                  ? coldMarm.analysis_s
+                  : col.key === "clear-ls (disk cache)" && coldClear && session.mode !== "configured"
+                    ? coldClear.analysis_s
+                    : session.analysis_s;
+              const coldOpenNote =
+                col.key === "marmennill (disk cache)" && coldMarm
+                  ? `${fmtPct(coldMarm.cold_under_200, coldMarm.cold_total)} cold compile`
+                  : col.key === "clear-ls (disk cache)" && coldClear
+                    ? `${fmtPct(coldClear.cold_under_200, coldClear.cold_total)} cold`
+                    : undefined;
+              const defaultSteadyNote =
+                col.key === "microlite" && session.mode === "configured" && rawMicro
+                  ? `${fmtPct(rawMicro.steady_under_200, rawMicro.steady_total)} default`
+                  : undefined;
+              return [{ col, session, coldBuildS, coldOpenNote, defaultSteadyNote }];
+            });
+
+          const maxPeak = Math.max(
+            ...pairedRows.map((r) => r.session.peak_tree_mb ?? 0),
+            1,
           );
 
           const perfBest = {
-            analysis: bestNumeric(sessions.map((s) => s.analysis_s), false),
-            reopen: bestNumeric(sessions.map((s) => s.reopen_ms), false),
-            steadyFast: bestNumeric(
-              sessions.map((s) => pct(s.steady_under_200, s.steady_total)),
+            coldBuild: bestNumeric(
+              pairedRows.map((r) => (r.session.failure ? null : r.coldBuildS)),
+              false,
+            ),
+            reopen: bestNumeric(
+              pairedRows.map((r) => (r.session.failure ? null : r.session.reopen_ms)),
+              false,
+            ),
+            openingFast: bestNumeric(
+              pairedRows.map((r) =>
+                r.session.failure
+                  ? null
+                  : pct(r.session.cold_under_200, r.session.cold_total),
+              ),
               true,
             ),
-            steadyP50: bestNumeric(sessions.map((s) => s.steady_p50), false),
-            steadyP95: bestNumeric(sessions.map((s) => s.steady_p95), false),
-            dirtyP50: bestNumeric(sessions.map((s) => s.dirty_p50), false),
-            dirtyP95: bestNumeric(sessions.map((s) => s.dirty_p95), false),
-            parentMb: bestNumeric(sessions.map((s) => s.parent_mb), false),
-            peakTreeMb: bestNumeric(sessions.map((s) => s.peak_tree_mb), false),
+            steadyFast: bestNumeric(
+              pairedRows.map((r) =>
+                r.session.failure
+                  ? null
+                  : pct(r.session.steady_under_200, r.session.steady_total),
+              ),
+              true,
+            ),
+            steadyP50: bestNumeric(
+              pairedRows.map((r) => (r.session.failure ? null : r.session.steady_p50)),
+              false,
+            ),
+            steadyP95: bestNumeric(
+              pairedRows.map((r) => (r.session.failure ? null : r.session.steady_p95)),
+              false,
+            ),
+            dirtyP50: bestNumeric(
+              pairedRows.map((r) => (r.session.failure ? null : r.session.dirty_p50)),
+              false,
+            ),
+            dirtyP95: bestNumeric(
+              pairedRows.map((r) => (r.session.failure ? null : r.session.dirty_p95)),
+              false,
+            ),
+            parentMb: bestNumeric(
+              pairedRows.map((r) => (r.session.failure ? null : r.session.parent_mb)),
+              false,
+            ),
+            peakTreeMb: bestNumeric(
+              pairedRows.map((r) => (r.session.failure ? null : r.session.peak_tree_mb)),
+              false,
+            ),
           };
 
-          const barOrder = (mode: string | null, label: string) => {
-            if (mode === "cold_compile") return 0;
-            if (mode === "lightweight") return 1;
-            if (label === "microlite (src/db.cr)") return 2;
-            if (label === "microlite") return 3;
-            return 4;
+          const showTypeDiag = proj.id === "lavinmq" || proj.id === "marmennill";
+          const diagRows = pairedRows.map((r) => ({
+            col: r.col,
+            session: r.session,
+            syntax: formatSyntaxDiag(r.session),
+            typeDiag: formatTypeDiag(r.session),
+            noopSave: formatNoopSave(r.session),
+            editSave: formatEditSave(r.session),
+          }));
+
+          const diagBest = {
+            syntax: bestNumeric(diagRows.map((d) => d.syntax.val), false),
+            typeDiag: bestNumeric(diagRows.map((d) => d.typeDiag.val), false),
+            noopSave: bestNumeric(diagRows.map((d) => d.noopSave.val), false),
           };
-          const shortBarLabel = (s: (typeof sessions)[number]) => {
-            if (s.mode === "cold_compile") return "marmennill (compiled)";
-            if (s.mode === "lightweight") return "marmennill (AST)";
-            if (s.label === "microlite (src/db.cr)") return "microlite (cfg)";
-            return s.label;
-          };
-          const barSessions = sessions
-            .filter((s) => s.mode !== "disk_cache")
-            .sort((a, b) => barOrder(a.mode, a.label) - barOrder(b.mode, b.label));
 
           return (
             <div
@@ -171,39 +538,54 @@ const xlangBest = {
               role="tabpanel"
               aria-labelledby={`bench-tab-${proj.id}`}
               data-bench-panel={proj.id}
-              class={idx === 0 ? "space-y-8" : "hidden space-y-8"}
+              class={projIdx === 0 ? "space-y-8" : "hidden space-y-8"}
             >
               <div class="grid gap-6 lg:grid-cols-2">
                 <div class="rounded-xs border border-neutral-300 bg-paper p-5">
                   <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-neutral-300 pb-2.5">
                     <h3 class="type-meta font-semibold text-ink">
-                      Steady queries correct &lt; 200 ms
+                      Saved-file accuracy under 200 ms
                     </h3>
-                    <span class="type-meta text-neutral-600">Out of 170 steady queries</span>
+                    <span class="type-meta text-neutral-600">
+                      Out of {proj.steady_total} steady queries
+                    </span>
                   </div>
                   <div class="mt-4 space-y-3">
-                    {barSessions.map((s) => {
-                      const val = pct(s.steady_under_200, s.steady_total);
-                      const barTone =
-                        s.mode === "cold_compile"
-                          ? "bg-ink"
-                          : s.mode === "lightweight"
-                            ? "bg-neutral-700"
-                            : s.server === "microlite"
-                              ? "bg-neutral-500"
-                              : "bg-neutral-400";
+                    {pairedRows.map(({ col, session, defaultSteadyNote }) => {
+                      const val = pct(session.steady_under_200, session.steady_total);
+                      const fail = shortFailure(session.failure);
+                      const display =
+                        fail
+                          ? `${col.shortLabel} (${fail})`
+                          : session.mode === "configured"
+                            ? `${col.title} (${session.label.match(/\(([^)]+)\)/)?.[1] ?? "cfg"})`
+                            : col.shortLabel;
                       return (
                         <div class="space-y-1">
                           <div class="flex items-baseline justify-between gap-3">
-                            <span class="type-meta truncate font-mono text-ink" title={s.label}>
-                              {shortBarLabel(s)}
+                            <span
+                              class="type-meta truncate font-mono text-ink"
+                              title={
+                                session.failure ??
+                                (defaultSteadyNote
+                                  ? `${session.label}, ${defaultSteadyNote}`
+                                  : session.label)
+                              }
+                            >
+                              {display}
                             </span>
-                            <span class="type-meta shrink-0 font-semibold tabular-nums text-ink">
-                              {fmtPct(s.steady_under_200, s.steady_total)}
+                            <span
+                              class={
+                                col.isMarmennill
+                                  ? "type-meta shrink-0 font-semibold tabular-nums text-ink"
+                                  : "type-meta shrink-0 tabular-nums text-ink"
+                              }
+                            >
+                              {fmtPct(session.steady_under_200, session.steady_total)}
                             </span>
                           </div>
                           <div class="bar-track h-2.5 w-full overflow-hidden rounded-xs">
-                            <div class={`h-full ${barTone}`} style={`width: ${val.toFixed(1)}%`} />
+                            <div class={`h-full ${col.barTone}`} style={`width: ${val.toFixed(1)}%`} />
                           </div>
                         </div>
                       );
@@ -219,25 +601,26 @@ const xlangBest = {
                     <span class="type-meta text-neutral-600">Solid = steady, striped = peak</span>
                   </div>
                   <div class="mt-4 space-y-3">
-                    {barSessions.map((s) => {
-                      const pMb = s.parent_mb ?? 0;
-                      const pkMb = s.peak_tree_mb ?? pMb;
+                    {pairedRows.map(({ col, session }) => {
+                      const pMb = session.parent_mb ?? 0;
+                      const pkMb = session.peak_tree_mb ?? pMb;
                       const parentW = Math.max(1.5, (100 * pMb) / maxPeak);
                       const peakW = Math.max(parentW, (100 * pkMb) / maxPeak);
+                      const fail = shortFailure(session.failure);
                       return (
                         <div class="space-y-1">
                           <div class="flex items-baseline justify-between gap-3">
-                            <span class="type-meta truncate font-mono text-ink" title={s.label}>
-                              {shortBarLabel(s)}
+                            <span class="type-meta truncate font-mono text-ink" title={session.failure ?? session.label}>
+                              {fail ? `${col.shortLabel} (${fail})` : col.shortLabel}
                             </span>
                             <span class="type-meta shrink-0 tabular-nums text-ink">
-                              {fmtRam(s.parent_mb)} / {fmtRam(s.peak_tree_mb)}
+                              {fmtRam(session.parent_mb)} / {fmtRam(session.peak_tree_mb)}
                             </span>
                           </div>
                           <div class="bar-track relative h-2.5 w-full overflow-hidden rounded-xs">
                             <div
                               class={
-                                s.isMarmennill
+                                col.isMarmennill
                                   ? "bar-peak-primary absolute inset-y-0 left-0"
                                   : "bar-peak-peer absolute inset-y-0 left-0"
                               }
@@ -245,7 +628,7 @@ const xlangBest = {
                             />
                             <div
                               class={
-                                s.isMarmennill
+                                col.isMarmennill
                                   ? "absolute inset-y-0 left-0 bg-ink"
                                   : "absolute inset-y-0 left-0 bg-neutral-600"
                               }
@@ -260,51 +643,6 @@ const xlangBest = {
               </div>
 
               <div class="space-y-2">
-                <h3 class="type-meta font-semibold text-ink">Feature accuracy</h3>
-                <div class="overflow-x-auto rounded-xs border border-neutral-300 bg-white">
-                  <table class="w-full border-collapse text-left">
-                    <thead>
-                      <tr class="border-b border-neutral-300 bg-paper">
-                        <th class="type-meta px-3 py-2.5 font-semibold text-ink">Server</th>
-                        {FEATURE_COLUMNS.map((col) => (
-                          <th class="type-meta px-3 py-2.5 text-right font-semibold whitespace-nowrap text-ink">
-                            {col.label}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody class="divide-y divide-neutral-200">
-                      {sessions.map((s) => (
-                        <tr>
-                          <td class="type-meta px-3 py-2 font-mono whitespace-nowrap text-ink">
-                            {s.label}
-                          </td>
-                          {FEATURE_COLUMNS.map((col) => {
-                            const entry = s.accuracy[col.key];
-                            if (!entry) {
-                              return (
-                                <td class="type-meta px-3 py-2 text-right text-neutral-500">—</td>
-                              );
-                            }
-                            const val = pct(entry.hits, entry.total);
-                            const hl = cellHighlight(val, featBest[col.key], s.isMarmennill);
-                            return (
-                              <td
-                                class={`type-meta px-3 py-2 text-right tabular-nums whitespace-nowrap text-neutral-800 ${hl}`}
-                                title={`${entry.hits}/${entry.total}`}
-                              >
-                                {fmtPct(entry.hits, entry.total)}
-                              </td>
-                            );
-                          })}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
-              <div class="space-y-2">
                 <h3 class="type-meta font-semibold text-ink">
                   Startup, correct-only latency, and memory
                 </h3>
@@ -313,54 +651,79 @@ const xlangBest = {
                     <thead>
                       <tr class="border-b border-neutral-300 bg-paper">
                         <th class="type-meta px-2.5 py-2.5 font-semibold text-ink">Server</th>
-                        <th class="type-meta px-2.5 py-2.5 text-right font-semibold whitespace-nowrap text-ink">Analysis</th>
+                        <th class="type-meta px-2.5 py-2.5 text-right font-semibold whitespace-nowrap text-ink">Build</th>
                         <th class="type-meta px-2.5 py-2.5 text-right font-semibold whitespace-nowrap text-ink">Reopen</th>
+                        <th class="type-meta px-2.5 py-2.5 text-right font-semibold whitespace-nowrap text-ink">Open &lt; 200 ms</th>
                         <th class="type-meta px-2.5 py-2.5 text-right font-semibold whitespace-nowrap text-ink">Steady &lt; 200 ms</th>
                         <th class="type-meta px-2.5 py-2.5 text-right font-semibold whitespace-nowrap text-ink">Steady p50</th>
                         <th class="type-meta px-2.5 py-2.5 text-right font-semibold whitespace-nowrap text-ink">Steady p95</th>
-                        <th class="type-meta px-2.5 py-2.5 text-right font-semibold whitespace-nowrap text-ink">Dirty p50</th>
-                        <th class="type-meta px-2.5 py-2.5 text-right font-semibold whitespace-nowrap text-ink">Dirty p95</th>
+                        <th class="type-meta px-2.5 py-2.5 text-right font-semibold whitespace-nowrap text-ink">Edit p50</th>
+                        <th class="type-meta px-2.5 py-2.5 text-right font-semibold whitespace-nowrap text-ink">Edit p95</th>
                         <th class="type-meta px-2.5 py-2.5 text-right font-semibold whitespace-nowrap text-ink">Steady RAM</th>
                         <th class="type-meta px-2.5 py-2.5 text-right font-semibold whitespace-nowrap text-ink">Peak tree</th>
                       </tr>
                     </thead>
                     <tbody class="divide-y divide-neutral-200">
-                      {sessions.map((s) => {
-                        const sf = pct(s.steady_under_200, s.steady_total);
+                      {pairedRows.map(({ col, session, coldBuildS, coldOpenNote, defaultSteadyNote }) => {
+                        const crashed = Boolean(session.failure);
+                        const fail = shortFailure(session.failure);
+                        const of = pct(session.cold_under_200, session.cold_total);
+                        const sf = pct(session.steady_under_200, session.steady_total);
                         return (
                           <tr>
-                            <td class="type-meta px-2.5 py-2 font-mono whitespace-nowrap text-ink">
-                              {s.label}
-                            </td>
-                            <td class={`type-meta px-2.5 py-2 text-right tabular-nums whitespace-nowrap text-neutral-800 ${cellHighlight(s.analysis_s, perfBest.analysis, s.isMarmennill)}`}>
-                              {fmtSec(s.analysis_s)}
-                            </td>
-                            <td class={`type-meta px-2.5 py-2 text-right tabular-nums whitespace-nowrap text-neutral-800 ${cellHighlight(s.reopen_ms, perfBest.reopen, s.isMarmennill)}`}>
-                              {fmtMs(s.reopen_ms)}
+                            <td class="type-meta px-2.5 py-2 font-mono whitespace-nowrap text-ink" title={session.failure ?? session.label}>
+                              {fail ? `${col.shortLabel} (${fail})` : col.shortLabel}
                             </td>
                             <td
-                              class={`type-meta px-2.5 py-2 text-right tabular-nums whitespace-nowrap text-neutral-800 ${cellHighlight(sf, perfBest.steadyFast, s.isMarmennill)}`}
-                              title={`${s.steady_under_200}/${s.steady_total}`}
+                              class={`type-meta px-2.5 py-2 text-right tabular-nums whitespace-nowrap text-neutral-800 ${crashed ? "" : cellHighlight(coldBuildS, perfBest.coldBuild, col.isMarmennill)}`}
+                              title={
+                                col.key === "marmennill (disk cache)" && session.analysis_s !== null
+                                  ? `Warm background refresh: ${fmtSec(session.analysis_s)}`
+                                  : undefined
+                              }
                             >
-                              {fmtPct(s.steady_under_200, s.steady_total)}
+                              {fmtSec(coldBuildS)}
                             </td>
-                            <td class={`type-meta px-2.5 py-2 text-right tabular-nums whitespace-nowrap text-neutral-800 ${cellHighlight(s.steady_p50, perfBest.steadyP50, s.isMarmennill)}`}>
-                              {fmtMs(s.steady_p50)}
+                            <td class={`type-meta px-2.5 py-2 text-right tabular-nums whitespace-nowrap text-neutral-800 ${crashed ? "" : cellHighlight(session.reopen_ms, perfBest.reopen, col.isMarmennill)}`}>
+                              {fmtMs(session.reopen_ms)}
                             </td>
-                            <td class={`type-meta px-2.5 py-2 text-right tabular-nums whitespace-nowrap text-neutral-800 ${cellHighlight(s.steady_p95, perfBest.steadyP95, s.isMarmennill)}`}>
-                              {fmtMs(s.steady_p95)}
+                            <td
+                              class={`type-meta px-2.5 py-2 text-right tabular-nums whitespace-nowrap text-neutral-800 ${crashed ? "" : cellHighlight(of, perfBest.openingFast, col.isMarmennill)}`}
+                              title={
+                                coldOpenNote
+                                  ? `${session.cold_under_200}/${session.cold_total} warm (${coldOpenNote})`
+                                  : `${session.cold_under_200}/${session.cold_total}`
+                              }
+                            >
+                              {fmtPct(session.cold_under_200, session.cold_total)}
                             </td>
-                            <td class={`type-meta px-2.5 py-2 text-right tabular-nums whitespace-nowrap text-neutral-800 ${cellHighlight(s.dirty_p50, perfBest.dirtyP50, s.isMarmennill)}`}>
-                              {fmtMs(s.dirty_p50)}
+                            <td
+                              class={`type-meta px-2.5 py-2 text-right tabular-nums whitespace-nowrap text-neutral-800 ${crashed ? "" : cellHighlight(sf, perfBest.steadyFast, col.isMarmennill)}`}
+                              title={
+                                defaultSteadyNote
+                                  ? `${session.steady_under_200}/${session.steady_total} (${defaultSteadyNote})`
+                                  : `${session.steady_under_200}/${session.steady_total}`
+                              }
+                            >
+                              {fmtPct(session.steady_under_200, session.steady_total)}
                             </td>
-                            <td class={`type-meta px-2.5 py-2 text-right tabular-nums whitespace-nowrap text-neutral-800 ${cellHighlight(s.dirty_p95, perfBest.dirtyP95, s.isMarmennill)}`}>
-                              {fmtMs(s.dirty_p95)}
+                            <td class={`type-meta px-2.5 py-2 text-right tabular-nums whitespace-nowrap text-neutral-800 ${crashed ? "" : cellHighlight(session.steady_p50, perfBest.steadyP50, col.isMarmennill)}`}>
+                              {fmtMs(session.steady_p50)}
                             </td>
-                            <td class={`type-meta px-2.5 py-2 text-right tabular-nums whitespace-nowrap text-neutral-800 ${cellHighlight(s.parent_mb, perfBest.parentMb, s.isMarmennill)}`}>
-                              {fmtRam(s.parent_mb)}
+                            <td class={`type-meta px-2.5 py-2 text-right tabular-nums whitespace-nowrap text-neutral-800 ${crashed ? "" : cellHighlight(session.steady_p95, perfBest.steadyP95, col.isMarmennill)}`}>
+                              {fmtMs(session.steady_p95)}
                             </td>
-                            <td class={`type-meta px-2.5 py-2 text-right tabular-nums whitespace-nowrap text-neutral-800 ${cellHighlight(s.peak_tree_mb, perfBest.peakTreeMb, s.isMarmennill)}`}>
-                              {fmtRam(s.peak_tree_mb)}
+                            <td class={`type-meta px-2.5 py-2 text-right tabular-nums whitespace-nowrap text-neutral-800 ${crashed ? "" : cellHighlight(session.dirty_p50, perfBest.dirtyP50, col.isMarmennill)}`}>
+                              {fmtMs(session.dirty_p50)}
+                            </td>
+                            <td class={`type-meta px-2.5 py-2 text-right tabular-nums whitespace-nowrap text-neutral-800 ${crashed ? "" : cellHighlight(session.dirty_p95, perfBest.dirtyP95, col.isMarmennill)}`}>
+                              {fmtMs(session.dirty_p95)}
+                            </td>
+                            <td class={`type-meta px-2.5 py-2 text-right tabular-nums whitespace-nowrap text-neutral-800 ${crashed ? "" : cellHighlight(session.parent_mb, perfBest.parentMb, col.isMarmennill)}`}>
+                              {fmtRam(session.parent_mb)}
+                            </td>
+                            <td class={`type-meta px-2.5 py-2 text-right tabular-nums whitespace-nowrap text-neutral-800 ${crashed ? "" : cellHighlight(session.peak_tree_mb, perfBest.peakTreeMb, col.isMarmennill)}`}>
+                              {fmtRam(session.peak_tree_mb)}
                             </td>
                           </tr>
                         );
@@ -369,23 +732,103 @@ const xlangBest = {
                   </table>
                 </div>
               </div>
+
+              <div class="space-y-2">
+                <h3 class="type-meta font-semibold text-ink">
+                  Diagnostics and save cycles
+                </h3>
+                <div class="overflow-x-auto rounded-xs border border-neutral-300 bg-white">
+                  <table class="w-full border-collapse text-left">
+                    <thead>
+                      <tr class="border-b border-neutral-300 bg-paper">
+                        <th class="type-meta px-3 py-2.5 font-semibold text-ink">Server</th>
+                        <th class="type-meta px-3 py-2.5 text-right font-semibold whitespace-nowrap text-ink">Unsaved syntax</th>
+                        {showTypeDiag && (
+                          <th class="type-meta px-3 py-2.5 text-right font-semibold whitespace-nowrap text-ink">Type error diag</th>
+                        )}
+                        <th class="type-meta px-3 py-2.5 text-right font-semibold whitespace-nowrap text-ink">No-op save</th>
+                        <th class="type-meta px-3 py-2.5 text-right font-semibold whitespace-nowrap text-ink">Edited save</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-neutral-200">
+                      {diagRows.map(({ col, session, syntax, typeDiag, noopSave, editSave }) => (
+                        <tr>
+                          <td class="type-meta px-3 py-2 font-mono whitespace-nowrap text-ink" title={session.failure ?? session.label}>
+                            {col.shortLabel}
+                          </td>
+                          <td
+                            class={`type-meta px-3 py-2 text-right tabular-nums whitespace-nowrap text-neutral-800 ${cellHighlight(syntax.val, diagBest.syntax, col.isMarmennill)}`}
+                            title={syntax.title}
+                          >
+                            {syntax.text}
+                          </td>
+                          {showTypeDiag && (
+                            <td
+                              class={`type-meta px-3 py-2 text-right tabular-nums whitespace-nowrap text-neutral-800 ${cellHighlight(typeDiag.val, diagBest.typeDiag, col.isMarmennill)}`}
+                              title={typeDiag.title}
+                            >
+                              {typeDiag.text}
+                            </td>
+                          )}
+                          <td
+                            class={`type-meta px-3 py-2 text-right tabular-nums whitespace-nowrap text-neutral-800 ${cellHighlight(noopSave.val, diagBest.noopSave, col.isMarmennill)}`}
+                            title={noopSave.title}
+                          >
+                            {noopSave.text}
+                          </td>
+                          <td
+                            class={`type-meta px-3 py-2 text-right tabular-nums whitespace-nowrap ${editSave.muted ? "text-neutral-500" : "text-neutral-800"}`}
+                            title={editSave.title}
+                          >
+                            {editSave.text}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <FeatureScorecard
+                heading="Feature accuracy"
+                subtitle="Select any category to inspect individual features. Hover any cell for raw hit counts."
+                projects={[proj]}
+                columns={crystalColumns}
+              />
             </div>
           );
         })
       }
 
       <p class="type-meta text-neutral-600">
-        Latency percentiles count verified correct replies only; empty, wrong, or error responses do
-        not enter latency distributions. Hover any percentage cell for raw hit counts.
+        Main columns use warm disk cache and configured library entry points where supported.
+        Latency percentiles count verified correct replies only, and crashed runs do not enter
+        winner highlights. Hover any percentage cell for raw hit counts.
       </p>
+
+      <div class="pt-4">
+        <CapabilityMatrix
+          id="crystal-capabilities"
+          heading="Crystal LSP capabilities and binary size"
+          subtitle="Providers advertised on initialize and release binary size on disk. Select any category to inspect individual capabilities."
+          footnote={
+            crystalCapsComplete
+              ? "Tracks all 26 standard LSP providers. Hover any capability name for its LSP provider key."
+              : "Six providers not captured in the initial v2 snapshot are marked Pending until the rerun finishes. Hover any capability name for its LSP provider key."
+          }
+          servers={benchmarks.crystalCapabilities}
+          showLanguage={false}
+          showBinarySize={true}
+        />
+      </div>
     </div>
 
     <div id="cross-language" class="mt-16 space-y-6 border-t border-neutral-200 pt-12">
       <div class="space-y-1">
         <h2 class="type-title font-semibold text-ink">Cross-language comparison</h2>
         <p class="type-meta text-neutral-600">
-          Seven production codebases across six languages, measuring cold and warm readiness,
-          verified steady and dirty latency, and process-tree memory.
+          Seven production codebases across six languages (27.5k–37.4k nonblank LOC each), measuring
+          cold and warm readiness, verified steady and dirty latency, and process-tree memory.
         </p>
       </div>
 
@@ -402,7 +845,7 @@ const xlangBest = {
                 return (
                   <div class="space-y-1">
                     <div class="flex items-baseline justify-between gap-3">
-                      <span class="type-meta truncate text-ink" title={`${row.fullServer} on ${row.project} (${row.language}, ${fmtLoc(row.nonblank_loc)} nonblank LOC)`}>
+                      <span class="type-meta truncate text-ink" title={`${row.fullServer} on ${row.repo} (${row.language}, ${fmtLoc(row.nonblank_loc)} nonblank LOC)`}>
                         <span class="font-mono">{row.server}</span>{" "}
                         <span class="text-neutral-600">({row.projectLabel}, {fmtLoc(row.nonblank_loc)})</span>
                       </span>
@@ -442,7 +885,7 @@ const xlangBest = {
                 return (
                   <div class="space-y-1">
                     <div class="flex items-baseline justify-between gap-3">
-                      <span class="type-meta truncate text-ink" title={`${row.fullServer} on ${row.project} (${row.language}, ${fmtLoc(row.nonblank_loc)} nonblank LOC)`}>
+                      <span class="type-meta truncate text-ink" title={`${row.fullServer} on ${row.repo} (${row.language}, ${fmtLoc(row.nonblank_loc)} nonblank LOC)`}>
                         <span class="font-mono">{row.server}</span>{" "}
                         <span class="text-neutral-600">({row.projectLabel}, {fmtLoc(row.nonblank_loc)})</span>
                       </span>
@@ -503,7 +946,7 @@ const xlangBest = {
             {
               xlang.map((row) => (
                 <tr>
-                  <td class="type-meta px-2.5 py-2 whitespace-nowrap text-ink" title={`${row.fullServer} on ${row.project} (${row.language}, ${fmtLoc(row.nonblank_loc)} nonblank LOC)`}>
+                  <td class="type-meta px-2.5 py-2 whitespace-nowrap text-ink" title={`${row.fullServer} on ${row.repo}@${row.sha} (${row.language}, ${fmtLoc(row.nonblank_loc)} nonblank LOC)`}>
                     <span class="font-mono">{row.server}</span>{" "}
                     <span class="text-neutral-600">({row.projectLabel}, {fmtLoc(row.nonblank_loc)})</span>
                   </td>
@@ -550,181 +993,74 @@ const xlangBest = {
         ceilings.
       </p>
 
-      <div id="capabilities" class="space-y-3 pt-4">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div class="space-y-1">
-            <h3 class="type-subsection font-semibold text-ink">Advertised LSP capabilities</h3>
-            <p class="type-meta text-neutral-600">
-              Providers advertised during initialization in the {benchmarks.meta.version} cross-language run. Select any category to inspect individual capabilities.
-            </p>
-          </div>
-          <button
-            type="button"
-            data-cap-toggle-all
-            class="type-meta cursor-pointer text-neutral-600 underline underline-offset-4 hover:text-ink"
-          >
-            Expand all
-          </button>
-        </div>
-
-        <div class="overflow-x-auto rounded-xs border border-neutral-300 bg-white">
-          <table class="w-full min-w-[57rem] table-fixed border-collapse text-left">
-            <colgroup>
-              <col class="w-52" />
-              {capabilityServers.map(() => <col />)}
-            </colgroup>
-            <thead>
-              <tr class="divide-x divide-neutral-200 border-b border-neutral-300 bg-paper">
-                <th class="type-meta px-3 py-2.5 font-semibold text-ink">Category</th>
-                {
-                  capabilityServers.map((srv) => (
-                    <th
-                      class={
-                        srv.isMarmennill
-                          ? "type-meta bg-paper px-2 py-2.5 text-center font-normal whitespace-nowrap text-ink"
-                          : "type-meta px-2 py-2.5 text-center font-normal whitespace-nowrap text-ink"
-                      }
-                      title={srv.version}
-                    >
-                      <span class="block font-mono text-ink">{srv.server}</span>
-                      <span class="block text-neutral-600">{srv.language}</span>
-                    </th>
-                  ))
-                }
-              </tr>
-            </thead>
-            <tbody>
-              {
-                CAPABILITY_GROUPS.map((group, groupIdx) => {
-                  const groupTotal = group.items.length;
-                  const topBorder = groupIdx === 0 ? "" : "border-t border-neutral-300";
-                  return (
-                    <>
-                      <tr
-                        data-cap-group-row={group.id}
-                        class={`cursor-pointer divide-x divide-neutral-200 bg-white transition-colors hover:bg-clipping ${topBorder}`}
-                      >
-                        <th
-                          scope="row"
-                          data-cap-head={group.id}
-                          class="type-meta px-3 py-2.5 font-semibold whitespace-nowrap text-ink"
-                        >
-                          <button
-                            type="button"
-                            aria-expanded="false"
-                            data-cap-toggle={group.id}
-                            class="inline-flex cursor-pointer items-center gap-2 text-left font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-                          >
-                            <span
-                              class="cap-chevron text-neutral-600"
-                              aria-hidden="true"
-                            ></span>
-                            <span>{group.category}</span>
-                          </button>
-                        </th>
-                        {capabilityServers.map((srv) => {
-                          const set = capabilitySets.get(srv.server);
-                          const count = group.items.filter((item) => set?.has(item.key)).length;
-                          const colSurface = srv.isMarmennill ? "bg-paper/70" : "";
-                          return (
-                            <td
-                              class={`type-meta px-3 py-2.5 text-center font-semibold tabular-nums whitespace-nowrap text-ink ${colSurface}`}
-                            >{count}<span class="font-normal text-neutral-500">/{groupTotal}</span></td>
-                          );
-                        })}
-                      </tr>
-                      {group.items.map((item, itemIdx) => (
-                        <tr
-                          data-cap-child={group.id}
-                          class={`hidden divide-x divide-neutral-200 bg-clipping transition-colors hover:bg-paper ${itemIdx === 0 ? "border-t border-neutral-300" : "border-t border-neutral-200"}`}
-                        >
-                          <td
-                            class="cap-child-rail type-meta py-1.5 pr-3 pl-8 whitespace-nowrap text-neutral-700"
-                            title={`${item.key}Provider`}
-                          >
-                            {item.label}
-                          </td>
-                          {capabilityServers.map((srv) => {
-                            const supported = capabilitySets.get(srv.server)?.has(item.key) ?? false;
-                            const colSurface = srv.isMarmennill ? "bg-paper/70" : "";
-                            return (
-                              <td
-                                class={`type-meta px-3 py-1.5 text-center whitespace-nowrap ${colSurface} ${supported ? "font-medium text-ink" : "text-neutral-400"}`}
-                              >
-                                {supported ? "Yes" : "—"}
-                              </td>
-                            );
-                          })}
-                        </tr>
-                      ))}
-                    </>
-                  );
-                })
-              }
-            </tbody>
-            <tfoot>
-              <tr class="divide-x divide-neutral-200 border-t-2 border-neutral-300 bg-paper">
-                <th scope="row" class="type-meta px-3 py-2.5 font-semibold text-ink">
-                  Total advertised
-                </th>
-                {
-                  capabilityServers.map((srv) => (
-                    <td class="type-meta px-3 py-2.5 text-center font-semibold tabular-nums text-ink">{srv.providers.length}<span class="font-normal text-neutral-500">/{totalCapabilities}</span></td>
-                  ))
-                }
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-
-        <p class="type-meta text-neutral-600">
-          All six servers also push diagnostics automatically; Marmennill added Implementation
-          support in commit <code class="inline-code">f06e301</code> after this run. Hover any
-          capability name for its LSP provider key.
-        </p>
+      <div class="pt-4">
+        <CapabilityMatrix
+          id="capabilities"
+          heading="Advertised LSP capabilities"
+          subtitle={`Providers advertised during initialization in the ${benchmarks.meta.version} cross-language run. Select any category to inspect individual capabilities.`}
+          footnote="All six servers also push diagnostics automatically. Hover any capability name for its LSP provider key."
+          servers={benchmarks.capabilities}
+          showLanguage={true}
+          showBinarySize={false}
+        />
       </div>
     </div>
 
-    <div id="cli" class="mt-16 space-y-4 border-t border-neutral-200 pt-12">
+    <div id="cli" class="mt-16 space-y-5 border-t border-neutral-200 pt-12">
       <div class="space-y-1">
         <h2 class="type-title font-semibold text-ink">One-shot CLI</h2>
         <p class="type-meta text-neutral-600">
-          Same cursor position in separate processes: <code class="inline-code">marmennill query hover</code>
-          reusing the disk snapshot cache against stock <code class="inline-code">crystal tool context</code>.
+          Single CLI query after opening the repo once:{" "}
+          <code class="inline-code">marmennill query hover</code> against stock{" "}
+          <code class="inline-code">crystal tool context</code> (lower is better).
         </p>
       </div>
 
-      <div class="overflow-x-auto rounded-xs border border-neutral-300 bg-white">
-        <table class="w-full border-collapse text-left">
-          <thead>
-            <tr class="border-b border-neutral-300 bg-paper">
-              <th class="type-meta px-3 py-2.5 font-semibold text-ink">Project</th>
-              <th class="type-meta px-3 py-2.5 font-semibold text-ink">Cursor</th>
-              <th class="type-meta px-3 py-2.5 text-right font-semibold whitespace-nowrap text-ink">marmennill query hover</th>
-              <th class="type-meta px-3 py-2.5 text-right font-semibold whitespace-nowrap text-ink">crystal tool context</th>
-              <th class="type-meta px-3 py-2.5 text-right font-semibold whitespace-nowrap text-ink">Ratio</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-neutral-200">
-            {
-              benchmarks.cli.map((row) => (
-                <tr>
-                  <td class="type-meta px-3 py-2 font-mono whitespace-nowrap text-ink">{row.project}</td>
-                  <td class="type-meta px-3 py-2 font-mono whitespace-nowrap text-neutral-700">{row.cursor}</td>
-                  <td class="type-meta bg-mark px-3 py-2 text-right font-semibold tabular-nums whitespace-nowrap text-ink">
-                    {fmtMs(row.hover_ms)}
-                  </td>
-                  <td class="type-meta px-3 py-2 text-right tabular-nums whitespace-nowrap text-neutral-700">
-                    {fmtMs(row.context_ms)}
-                  </td>
-                  <td class="type-meta px-3 py-2 text-right tabular-nums whitespace-nowrap text-neutral-700">
-                    {row.ratio !== null ? `${row.ratio.toFixed(1)}×` : "—"}
-                  </td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
+      <div class="grid gap-5 md:grid-cols-2">
+        {
+          benchmarks.cli.map((row) => {
+            const hoverW = Math.max(1.5, (100 * row.hover_ms) / maxCliMs);
+            const ctxW = row.context_ms ? Math.max(1.5, (100 * row.context_ms) / maxCliMs) : 0;
+            return (
+              <div class="rounded-xs border border-neutral-300 bg-paper p-5">
+                <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-neutral-300 pb-2.5">
+                  <span class="type-meta font-semibold text-ink">
+                    {row.project}{" "}
+                    <span class="font-normal text-neutral-600">({formatCliCacheNote(row)})</span>
+                  </span>
+                  {row.ratio !== null && (
+                    <span class="type-meta shrink-0 font-semibold tabular-nums text-ink">
+                      {row.ratio.toFixed(1)}× faster
+                    </span>
+                  )}
+                </div>
+                <div class="mt-3.5 space-y-2">
+                  <div class="grid grid-cols-[10.5rem_minmax(0,1fr)_4.5rem] items-center gap-3">
+                    <span class="type-meta truncate font-mono text-ink">marmennill query</span>
+                    <div class="bar-track h-2.5 w-full overflow-hidden rounded-xs">
+                      <div class="h-full bg-ink" style={`width: ${hoverW.toFixed(1)}%`} />
+                    </div>
+                    <span class="type-meta text-right font-semibold tabular-nums text-ink">
+                      {fmtMs(row.hover_ms)}
+                    </span>
+                  </div>
+                  <div class="grid grid-cols-[10.5rem_minmax(0,1fr)_4.5rem] items-center gap-3">
+                    <span class="type-meta truncate font-mono text-neutral-700">crystal tool context</span>
+                    <div class="bar-track h-2.5 w-full overflow-hidden rounded-xs">
+                      <div class="h-full bg-neutral-400" style={`width: ${ctxW.toFixed(1)}%`} />
+                    </div>
+                    <span class="type-meta text-right tabular-nums text-neutral-700">
+                      {fmtMs(row.context_ms)}
+                    </span>
+                  </div>
+                </div>
+                <p class="type-meta mt-3 truncate font-mono text-neutral-600" title={row.cursor}>
+                  {row.cursor}
+                </p>
+              </div>
+            );
+          })
+        }
       </div>
     </div>
 
@@ -823,8 +1159,8 @@ const xlangBest = {
           const isSelected = tab.getAttribute("data-bench-tab") === id;
           tab.setAttribute("aria-selected", String(isSelected));
           tab.className = isSelected
-            ? "type-meta -mb-px shrink-0 cursor-pointer border-b-2 border-ink pb-2.5 font-semibold whitespace-nowrap text-ink"
-            : "type-meta -mb-px shrink-0 cursor-pointer border-b-2 border-transparent pb-2.5 whitespace-nowrap text-neutral-600 hover:text-ink";
+            ? "type-meta shrink-0 cursor-pointer border-b-2 border-ink pb-2.5 font-semibold whitespace-nowrap text-ink"
+            : "type-meta shrink-0 cursor-pointer border-b-2 border-transparent pb-2.5 whitespace-nowrap text-neutral-600 hover:text-ink";
         }
         for (const panel of panels) {
           panel.classList.toggle("hidden", panel.getAttribute("data-bench-panel") !== id);
@@ -838,55 +1174,58 @@ const xlangBest = {
         });
       }
 
-      const capRows = [...document.querySelectorAll("[data-cap-group-row]")];
-      const toggleAllBtn = document.querySelector("[data-cap-toggle-all]");
+      const tables = [...document.querySelectorAll("[data-expand-table]")];
+      for (const container of tables) {
+        const groupRows = [...container.querySelectorAll("[data-expand-group-row]")];
+        const toggleAllBtn = container.querySelector("[data-expand-toggle-all]");
 
-      function setCapGroup(id, expanded) {
-        const btn = document.querySelector(`[data-cap-toggle="${id}"]`);
-        const head = document.querySelector(`[data-cap-head="${id}"]`);
-        const children = document.querySelectorAll(`[data-cap-child="${id}"]`);
-        if (btn) btn.setAttribute("aria-expanded", String(expanded));
-        if (head) {
-          head.classList.toggle("cap-head-open", expanded);
+        function setGroup(id, expanded) {
+          const btn = container.querySelector(`[data-expand-toggle="${id}"]`);
+          const head = container.querySelector(`[data-expand-head="${id}"]`);
+          const children = container.querySelectorAll(`[data-expand-child="${id}"]`);
+          if (btn) btn.setAttribute("aria-expanded", String(expanded));
+          if (head) head.classList.toggle("cap-head-open", expanded);
+          for (const row of children) {
+            row.classList.toggle("hidden", !expanded);
+          }
         }
-        for (const row of children) {
-          row.classList.toggle("hidden", !expanded);
+
+        function syncToggleAllLabel() {
+          if (!toggleAllBtn) return;
+          const allOpen = groupRows.every((row) => {
+            const id = row.getAttribute("data-expand-group-row");
+            const btn = container.querySelector(`[data-expand-toggle="${id}"]`);
+            return btn?.getAttribute("aria-expanded") === "true";
+          });
+          toggleAllBtn.textContent = allOpen ? "Collapse all" : "Expand all";
         }
-      }
 
-      function syncToggleAllLabel() {
-        if (!toggleAllBtn) return;
-        const allOpen = capRows.every((row) => {
-          const id = row.getAttribute("data-cap-group-row");
-          const btn = document.querySelector(`[data-cap-toggle="${id}"]`);
-          return btn?.getAttribute("aria-expanded") === "true";
-        });
-        toggleAllBtn.textContent = allOpen ? "Collapse all" : "Expand all";
-      }
+        for (const row of groupRows) {
+          const id = row.getAttribute("data-expand-group-row");
+          if (!id) continue;
+          row.addEventListener("click", () => {
+            const btn = container.querySelector(`[data-expand-toggle="${id}"]`);
+            const expanded = btn?.getAttribute("aria-expanded") === "true";
+            setGroup(id, !expanded);
+            syncToggleAllLabel();
+          });
+        }
 
-      for (const row of capRows) {
-        const id = row.getAttribute("data-cap-group-row");
-        if (!id) continue;
-        row.addEventListener("click", () => {
-          const btn = document.querySelector(`[data-cap-toggle="${id}"]`);
-          const expanded = btn?.getAttribute("aria-expanded") === "true";
-          setCapGroup(id, !expanded);
+        toggleAllBtn?.addEventListener("click", () => {
+          const allOpen = groupRows.every((row) => {
+            const id = row.getAttribute("data-expand-group-row");
+            const btn = container.querySelector(`[data-expand-toggle="${id}"]`);
+            return btn?.getAttribute("aria-expanded") === "true";
+          });
+          for (const row of groupRows) {
+            const id = row.getAttribute("data-expand-group-row");
+            if (id) setGroup(id, !allOpen);
+          }
           syncToggleAllLabel();
         });
-      }
 
-      toggleAllBtn?.addEventListener("click", () => {
-        const allOpen = capRows.every((row) => {
-          const id = row.getAttribute("data-cap-group-row");
-          const btn = document.querySelector(`[data-cap-toggle="${id}"]`);
-          return btn?.getAttribute("aria-expanded") === "true";
-        });
-        for (const row of capRows) {
-          const id = row.getAttribute("data-cap-group-row");
-          if (id) setCapGroup(id, !allOpen);
-        }
         syncToggleAllLabel();
-      });
+      }
     })();
   </script>
 </SiteLayout>

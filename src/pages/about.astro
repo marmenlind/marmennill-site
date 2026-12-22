@@ -12,17 +12,18 @@ interface SidenoteEntry {
   quote: QuoteItem;
 }
 
-// Ordered in reading sequence (1–9), alternating along the left and right margins on desktop.
 const sidenoteOrder: Array<{ side: "left" | "right"; quoteIndex: number }> = [
-  { side: "left", quoteIndex: 4 },  // 1: Crystal Forum — crystal simplicity vs Go/Java/C# IDE
-  { side: "right", quoteIndex: 1 }, // 2: HN — dependent on LSPs; fantastic work for what it is
-  { side: "left", quoteIndex: 3 },  // 3: HN — whole-program analysis, hard to cache
-  { side: "right", quoteIndex: 5 }, // 4: HN — apparently impossible due to how the language works
-  { side: "left", quoteIndex: 6 },  // 5: Reddit — syntax highlighting, no refactoring support
-  { side: "right", quoteIndex: 8 }, // 6: GitHub — using Crystal on Windows
-  { side: "left", quoteIndex: 0 },  // 7: HN — hard to jump in and adopt for bigger projects
-  { side: "right", quoteIndex: 2 }, // 8: Reddit — hesitant because LSP/tooling aren't great
-  { side: "left", quoteIndex: 7 },  // 9: Reddit — lack of IDE; prefer languages AI is fluent in
+  { side: "left", quoteIndex: 4 },
+  { side: "right", quoteIndex: 1 },
+  { side: "left", quoteIndex: 3 },
+  { side: "right", quoteIndex: 5 },
+  { side: "right", quoteIndex: 9 },
+  { side: "left", quoteIndex: 6 },
+  { side: "left", quoteIndex: 8 },
+  { side: "right", quoteIndex: 10 },
+  { side: "left", quoteIndex: 0 },
+  { side: "right", quoteIndex: 2 },
+  { side: "left", quoteIndex: 7 },
 ];
 
 const sidenotes: SidenoteEntry[] = sidenoteOrder.map((entry, idx) => ({
@@ -38,8 +39,8 @@ const rightNotes = sidenotes.filter((n) => n.side === "right");
 
 <SiteLayout
   title="Why I Built Marmennill"
-  description="How trying to read LavinMQ without an LSP turned into Marmennill, thanking Crystalline and prior Crystal tooling maintainers, and why an LSP still matters."
-  currentPath="/why/"
+  description="How trying to read LavinMQ without an LSP turned into Marmennill."
+  currentPath="/about/"
 >
   <section class="mx-auto max-w-7xl px-5 pt-12 pb-16 sm:px-8 sm:pt-16">
     <div
@@ -68,13 +69,13 @@ const rightNotes = sidenotes.filter((n) => n.side === "right");
             Why I built Marmennill.
           </h1>
           <p class="type-meta text-neutral-600 xl:hidden">
-            Numbered markers open public Crystal community comments from 2020–2026.
+            Numbered markers open public Crystal community comments from 2022–2026.
           </p>
         </header>
 
         <div class="space-y-5 text-ink">
           <p class="type-body">
-            First of all, I want to thank Julien Elbaz (elbywan) for{" "}
+            Before getting into the details, I want to thank Julien Elbaz (elbywan) for{" "}
             <a
               href="https://github.com/elbywan/crystalline"
               target="_blank"
@@ -87,7 +88,19 @@ const rightNotes = sidenotes.filter((n) => n.side === "right");
               </span>
               <span class="sr-only"> (opens in new tab)</span>
             </a>{" "}
-            and all the other tooling maintainers for the previous work they’ve done.
+            and all the other tooling maintainers for the previous work they’ve done. I also want to note that Marmennill is "just" a passion project of {" "}
+            <a
+              href="https://marmenlind.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-baseline gap-0.5 text-ink hover:text-neutral-700"
+            >
+              <span class="underline underline-offset-4">Olle Marmenlind</span>
+              <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
+                open_in_new
+              </span>
+              <span class="sr-only"> (opens in new tab)</span>
+            </a>{" "} (me) and it's something I work on in my free time. With that said, I've done my best to make something great on top of what previous contributors have already built and I'll do my best to keep it great, but it's not a full-time job for me.
           </p>
 
           <p class="type-body">
@@ -116,7 +129,7 @@ const rightNotes = sidenotes.filter((n) => n.side === "right");
               class="sidenote-ref"
               data-sidenote-ref="1"
               aria-controls="sidenote-1"
-              aria-label="Show clipping 1 (2022, Crystal Forum)"
+              aria-label="Show clipping 1 (2025, Reddit)"
             >1</button></span>{" "}
             The Crystal extension I tried didn’t help much either — go-to-definition usually stalled
             and types stayed{" "}
@@ -165,32 +178,48 @@ const rightNotes = sidenotes.filter((n) => n.side === "right");
           <p class="type-body">
             The result of this process is Marmennill. It’s an LSP that performs full semantic
             analysis with high accuracy while remaining fast with low steady-state memory. It
-            inherits the lightweight AST index and compiler duo from Crystalline but decouples the
+            inherits the AST index and compiler duo from Crystalline but decouples the
             compiler by making it a disposable process and saves the project cache to disk. The
             result of this is that after the compiler subprocess exits, it returns its memory to the
             OS, and because the snapshot is saved to disk, you can reopen a repo and receive
-            compiler-verified answers almost immediately. The lightweight engine inherited from
-            Crystalline has also been extended to be very accurate (~94% go-to-definition on
+            compiler-verified answers almost{" "}
+            <span class="whitespace-nowrap">immediately.<button
+              type="button"
+              class="sidenote-ref"
+              data-sidenote-ref="5"
+              aria-controls="sidenote-5"
+              aria-label="Show clipping 5 (2022, Crystal Forum)"
+            >5</button></span>{" "}
+            The AST analyzer inherited from
+            Crystalline has also been extended to be very accurate (~89% go-to-definition on
             LavinMQ) without the need for compilation. It also handles inferred call chains, macros,
-            and targetless libraries with no entrypoint, reaching 94% go-to-definition and 96% type
+            and targetless libraries with no entrypoint, reaching 100% go-to-definition and 76% type
             definition on <code class="inline-code">crystal-db</code> without compiling. Beyond
             navigation, it adds cross-file references, inlay hints, go-to-implementation, and
             multi-file{" "}
             <span class="whitespace-nowrap">rename<button
               type="button"
               class="sidenote-ref"
-              data-sidenote-ref="5"
-              aria-controls="sidenote-5"
-              aria-label="Show clipping 5 (2024, Reddit)"
-            >5</button>,</span>{" "}
+              data-sidenote-ref="6"
+              aria-controls="sidenote-6"
+              aria-label="Show clipping 6 (2024, Reddit)"
+            >6</button>,</span>{" "}
             and ships natively on Windows alongside Linux and{" "}
             <span class="whitespace-nowrap">macOS.<button
               type="button"
               class="sidenote-ref"
-              data-sidenote-ref="6"
-              aria-controls="sidenote-6"
-              aria-label="Show clipping 6 (2020, GitHub)"
-            >6</button></span>
+              data-sidenote-ref="7"
+              aria-controls="sidenote-7"
+              aria-label="Show clipping 7 (2025, Crystal Forum)"
+            >7</button></span>{" "}
+            I personally prefer developing on Windows myself, even when targeting Linux and running Linux servers, so keeping 1st party support for Windows is a {" "}
+            <span class="whitespace-nowrap">given.<button
+              type="button"
+              class="sidenote-ref"
+              data-sidenote-ref="8"
+              aria-controls="sidenote-8"
+              aria-label="Show clipping 8 (2025, Crystal Forum)"
+            >8</button></span>
           </p>
 
           <p class="type-body">
@@ -199,16 +228,16 @@ const rightNotes = sidenotes.filter((n) => n.side === "right");
             <span class="whitespace-nowrap">language.<button
               type="button"
               class="sidenote-ref"
-              data-sidenote-ref="7"
-              aria-controls="sidenote-7"
-              aria-label="Show clipping 7 (2024, Hacker News)"
-            >7</button><button
+              data-sidenote-ref="9"
+              aria-controls="sidenote-9"
+              aria-label="Show clipping 9 (2024, Hacker News)"
+            >9</button><button
               type="button"
               class="sidenote-ref"
-              data-sidenote-ref="8"
-              aria-controls="sidenote-8"
-              aria-label="Show clipping 8 (2026, Reddit)"
-            >8</button></span>{" "}
+              data-sidenote-ref="10"
+              aria-controls="sidenote-10"
+              aria-label="Show clipping 10 (2026, Reddit)"
+            >10</button></span>{" "}
             My goal here isn’t to be some savior of the community, but I do sincerely hope at least
             someone finds use of this and has a better experience with Crystal.
           </p>
@@ -223,10 +252,10 @@ const rightNotes = sidenotes.filter((n) => n.side === "right");
             <span class="whitespace-nowrap">CLI.<button
               type="button"
               class="sidenote-ref"
-              data-sidenote-ref="9"
-              aria-controls="sidenote-9"
-              aria-label="Show clipping 9 (2025, Reddit)"
-            >9</button></span>{" "}
+              data-sidenote-ref="11"
+              aria-controls="sidenote-11"
+              aria-label="Show clipping 11 (2026, Hacker News)"
+            >11</button></span>{" "}
             Personally, I’m still interested in being able to read and navigate code inside an IDE
             without friction. With the nature of Crystal’s whole-program type inference, it might be
             the case that an LSP helps agents more than it would in, let’s say, Java, but I can’t
@@ -360,6 +389,8 @@ const rightNotes = sidenotes.filter((n) => n.side === "right");
       }
 
       const layoutTop = layout.getBoundingClientRect().top;
+      const article = layout.querySelector("article");
+      const maxBottom = article ? article.getBoundingClientRect().bottom - layoutTop : Infinity;
       const minGap = 16;
 
       columns.forEach((col) => {
@@ -368,19 +399,43 @@ const rightNotes = sidenotes.filter((n) => n.side === "right");
           slot.style.marginTop = "0px";
         });
 
+        const heights = slots.map((slot) => slot.getBoundingClientRect().height);
+        const tops: number[] = [];
         let cursorY = 0;
+
         slots.forEach((slot, idx) => {
           const id = slot.dataset.sidenoteSlot;
           const ref = refs.find((r) => r.dataset.sidenoteRef === id);
-          const slotHeight = slot.getBoundingClientRect().height;
           const desiredTop = ref
-            ? Math.max(0, ref.getBoundingClientRect().top - layoutTop - slotHeight * 0.45)
+            ? Math.max(0, ref.getBoundingClientRect().top - layoutTop - heights[idx] * 0.45)
             : cursorY;
           const minTop = idx === 0 ? 0 : cursorY + minGap;
           const actualTop = Math.max(desiredTop, minTop);
-          const margin = idx === 0 ? actualTop : actualTop - cursorY;
+          tops.push(actualTop);
+          cursorY = actualTop + heights[idx];
+        });
+
+        if (tops.length > 0 && Number.isFinite(maxBottom)) {
+          const last = tops.length - 1;
+          const overflow = tops[last] + heights[last] - maxBottom;
+          if (overflow > 0) {
+            tops[last] = Math.max(0, tops[last] - overflow);
+            for (let i = last - 1; i >= 0; i--) {
+              const limit = tops[i + 1] - minGap - heights[i];
+              if (tops[i] > limit) tops[i] = limit;
+            }
+            if (tops[0] < 0) {
+              const shift = -tops[0];
+              for (let i = 0; i < tops.length; i++) tops[i] += shift;
+            }
+          }
+        }
+
+        let prevBottom = 0;
+        slots.forEach((slot, idx) => {
+          const margin = idx === 0 ? tops[idx] : tops[idx] - prevBottom;
           slot.style.marginTop = `${Math.round(margin)}px`;
-          cursorY = actualTop + slotHeight;
+          prevBottom = tops[idx] + heights[idx];
         });
       });
     }

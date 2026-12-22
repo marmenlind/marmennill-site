@@ -1,0 +1,278 @@
+---
+import {
+  FEATURE_GROUPS,
+  aggregateCompletionRanking,
+  aggregateFeature,
+  aggregateFeatureGroup,
+  aggregatePhase,
+  bestNumeric,
+  cellHighlight,
+  fmtPct,
+  pct,
+  type CrystalColumnSpec,
+  type CrystalProject,
+} from "../lib/benchmarks";
+
+interface Props {
+  heading: string;
+  subtitle?: string;
+  projects: CrystalProject[];
+  columns: CrystalColumnSpec[];
+}
+
+const {
+  heading,
+  subtitle,
+  projects,
+  columns,
+} = Astro.props;
+
+const phaseRows = [
+  {
+    label: "Opening under 200 ms",
+    sub: `${projects.reduce((sum, p) => sum + p.opening_total, 0)} startup queries`,
+    entries: columns.map((col) => {
+      const agg = aggregatePhase(projects, col.key, "cold");
+      return { hits: agg.under200, total: agg.total };
+    }),
+  },
+  {
+    label: "Saved-file under 200 ms",
+    sub: `${projects.reduce((sum, p) => sum + p.steady_total, 0).toLocaleString("en-US")} queries`,
+    entries: columns.map((col) => {
+      const agg = aggregatePhase(projects, col.key, "steady");
+      return { hits: agg.under200, total: agg.total };
+    }),
+  },
+  {
+    label: "Edit-based accuracy",
+    sub: `${projects.reduce((sum, p) => sum + p.dirty_total, 0)} probes`,
+    entries: columns.map((col) => {
+      const agg = aggregatePhase(projects, col.key, "dirty");
+      return { hits: agg.hits, total: agg.total };
+    }),
+  },
+];
+
+const tableMinW = columns.length >= 6 ? "min-w-[58rem]" : "min-w-[48rem]";
+---
+
+<div class="space-y-3" data-expand-table>
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div class="space-y-0.5">
+      <h3 class="type-meta font-semibold text-ink">{heading}</h3>
+      {subtitle && <p class="type-meta text-neutral-600">{subtitle}</p>}
+    </div>
+    <button
+      type="button"
+      data-expand-toggle-all
+      class="type-meta cursor-pointer text-neutral-600 underline underline-offset-4 hover:text-ink"
+    >
+      Expand all
+    </button>
+  </div>
+
+  <div class="overflow-x-auto rounded-xs border border-neutral-300 bg-white">
+    <table class={`w-full ${tableMinW} table-fixed border-collapse text-left`}>
+      <colgroup>
+        <col class="w-64" />
+        {columns.map(() => <col />)}
+      </colgroup>
+      <thead>
+        <tr class="divide-x divide-neutral-200 border-b border-neutral-300 bg-paper">
+          <th class="type-meta px-3 py-2.5 font-semibold text-ink">Feature</th>
+          {
+            columns.map((col) => (
+              <th
+                class={`type-meta px-2 py-2.5 text-center font-normal whitespace-nowrap text-ink ${col.isMarmennill ? "bg-paper" : ""} ${col.groupStart ? "border-l-2 border-neutral-300" : ""}`}
+              >
+                <span class="block font-mono text-ink">{col.title}</span>
+                <span class="block text-neutral-600">{col.modeLabel}</span>
+              </th>
+            ))
+          }
+        </tr>
+      </thead>
+      <tbody>
+        {
+          phaseRows.map((row, rowIdx) => {
+            const vals = row.entries.map((e) => (e.total > 0 ? pct(e.hits, e.total) : null));
+            const best = bestNumeric(vals, true);
+            const rowBorder =
+              rowIdx === phaseRows.length - 1
+                ? "border-b-2 border-neutral-300"
+                : "border-b border-neutral-200";
+            return (
+              <tr class={`divide-x divide-neutral-200 bg-clipping ${rowBorder}`}>
+                <th scope="row" class="type-meta px-3 py-2 font-semibold whitespace-nowrap text-ink">
+                  <span class="block">{row.label}</span>
+                  <span class="block font-normal text-neutral-600">{row.sub}</span>
+                </th>
+                {columns.map((col, idx) => {
+                  const entry = row.entries[idx];
+                  const val = vals[idx];
+                  const hl = cellHighlight(val, best, col.isMarmennill);
+                  const colSurface = !hl && col.isMarmennill ? "bg-paper/70" : "";
+                  const divider = col.groupStart ? "border-l-2 border-neutral-300" : "";
+                  return (
+                    <td
+                      class={`type-meta px-2.5 py-2 text-center tabular-nums whitespace-nowrap text-neutral-800 ${colSurface} ${divider} ${hl}`}
+                      title={`${entry.hits.toLocaleString("en-US")}/${entry.total.toLocaleString("en-US")}`}
+                    >
+                      {fmtPct(entry.hits, entry.total)}
+                    </td>
+                  );
+                })}
+              </tr>
+            );
+          })
+        }
+
+        {
+          FEATURE_GROUPS.map((group, groupIdx) => {
+            const topBorder = groupIdx === 0 ? "" : "border-t border-neutral-300";
+            const groupEntries = columns.map((col) =>
+              aggregateFeatureGroup(projects, col.key, group),
+            );
+            const groupVals = groupEntries.map((e) => (e ? pct(e.hits, e.total) : null));
+            const groupBest = bestNumeric(groupVals, true);
+            const isOpen = group.defaultOpen;
+
+            return (
+              <>
+                <tr
+                  data-expand-group-row={group.id}
+                  class={`cursor-pointer divide-x divide-neutral-200 bg-white transition-colors hover:bg-clipping ${topBorder}`}
+                >
+                  <th
+                    scope="row"
+                    data-expand-head={group.id}
+                    class={`type-meta px-3 py-2.5 font-semibold whitespace-nowrap text-ink ${isOpen ? "cap-head-open" : ""}`}
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={isOpen ? "true" : "false"}
+                      data-expand-toggle={group.id}
+                      class="inline-flex cursor-pointer items-center gap-1.5 text-left font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                    >
+                      <span class="material-symbols-outlined cap-chevron text-base leading-none text-neutral-600" aria-hidden="true">chevron_right</span>
+                      <span>{group.category}</span>
+                    </button>
+                  </th>
+                  {columns.map((col, idx) => {
+                    const entry = groupEntries[idx];
+                    const divider = col.groupStart ? "border-l-2 border-neutral-300" : "";
+                    if (!entry) {
+                      return (
+                        <td
+                          class={`type-meta px-2.5 py-2.5 text-center text-neutral-400 ${col.isMarmennill ? "bg-paper/70" : ""} ${divider}`}
+                        >
+                          —
+                        </td>
+                      );
+                    }
+                    const val = groupVals[idx];
+                    const hl = cellHighlight(val, groupBest, col.isMarmennill);
+                    const colSurface = !hl && col.isMarmennill ? "bg-paper/70" : "";
+                    return (
+                      <td
+                        class={`type-meta px-2.5 py-2.5 text-center font-semibold tabular-nums whitespace-nowrap text-ink ${colSurface} ${divider} ${hl}`}
+                        title={`${entry.hits}/${entry.total} across ${group.category.toLowerCase()}`}
+                      >
+                        {fmtPct(entry.hits, entry.total)}
+                      </td>
+                    );
+                  })}
+                </tr>
+
+                {group.items.map((item, itemIdx) => {
+                  const rowBorder =
+                    itemIdx === 0 ? "border-t border-neutral-300" : "border-t border-neutral-200";
+                  if (item.kind === "completionRank") {
+                    const ranks = columns.map((col) =>
+                      aggregateCompletionRanking(projects, col.key),
+                    );
+                    const mrrVals = ranks.map((r) => (r ? r.mrr : null));
+                    const bestMrr = bestNumeric(mrrVals, true);
+                    return (
+                      <tr
+                        data-expand-child={group.id}
+                        class={`${isOpen ? "" : "hidden"} divide-x divide-neutral-200 bg-clipping transition-colors hover:bg-paper ${rowBorder}`}
+                      >
+                        <td class="cap-child-rail type-meta py-1.5 pr-3 pl-8 whitespace-nowrap text-neutral-700">
+                          {item.label}
+                        </td>
+                        {columns.map((col, idx) => {
+                          const r = ranks[idx];
+                          const divider = col.groupStart ? "border-l-2 border-neutral-300" : "";
+                          if (!r) {
+                            return (
+                              <td
+                                class={`type-meta px-2.5 py-1.5 text-center text-neutral-400 ${col.isMarmennill ? "bg-paper/70" : ""} ${divider}`}
+                              >
+                                —
+                              </td>
+                            );
+                          }
+                          const hl = cellHighlight(r.mrr, bestMrr, col.isMarmennill);
+                          const colSurface = !hl && col.isMarmennill ? "bg-paper/70" : "";
+                          return (
+                            <td
+                              class={`type-meta px-2.5 py-1.5 text-center tabular-nums whitespace-nowrap text-neutral-800 ${colSurface} ${divider} ${hl}`}
+                              title={`Top-1 ${r.top1}/${r.total}, Top-5 ${r.top5}/${r.total}, MRR ${r.mrr.toFixed(3)}`}
+                            >
+                              {fmtPct(r.top1, r.total)} / {fmtPct(r.top5, r.total)}
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    );
+                  }
+
+                  const entries = columns.map((col) =>
+                    aggregateFeature(projects, col.key, item.key),
+                  );
+                  const vals = entries.map((e) => (e ? pct(e.hits, e.total) : null));
+                  const best = bestNumeric(vals, true);
+                  return (
+                    <tr
+                      data-expand-child={group.id}
+                      class={`${isOpen ? "" : "hidden"} divide-x divide-neutral-200 bg-clipping transition-colors hover:bg-paper ${rowBorder}`}
+                    >
+                      <td class="cap-child-rail type-meta py-1.5 pr-3 pl-8 whitespace-nowrap text-neutral-700">
+                        {item.label}
+                      </td>
+                      {columns.map((col, idx) => {
+                        const entry = entries[idx];
+                        const divider = col.groupStart ? "border-l-2 border-neutral-300" : "";
+                        if (!entry) {
+                          return (
+                            <td
+                              class={`type-meta px-2.5 py-1.5 text-center text-neutral-400 ${col.isMarmennill ? "bg-paper/70" : ""} ${divider}`}
+                            >
+                              —
+                            </td>
+                          );
+                        }
+                        const hl = cellHighlight(vals[idx], best, col.isMarmennill);
+                        const colSurface = !hl && col.isMarmennill ? "bg-paper/70" : "";
+                        return (
+                          <td
+                            class={`type-meta px-2.5 py-1.5 text-center tabular-nums whitespace-nowrap text-neutral-800 ${colSurface} ${divider} ${hl}`}
+                            title={`${entry.hits}/${entry.total}`}
+                          >
+                            {fmtPct(entry.hits, entry.total)}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  );
+                })}
+              </>
+            );
+          })
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
