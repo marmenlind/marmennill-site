@@ -143,8 +143,8 @@ const navLinks = [
     </main>
 
     <footer class="border-t border-neutral-300 bg-white">
-      <div class="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <p class="type-meta flex items-center gap-2 text-neutral-600">
+      <div class="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <a href="/" class="type-meta inline-flex items-center gap-2 font-semibold text-ink no-underline">
           <img
             src="/assets/img/mark.svg"
             alt=""
@@ -153,10 +153,33 @@ const navLinks = [
             height="20"
             class="h-5 w-5 shrink-0"
           />
-          <span>Marmennill — Crystal language server, MCP server, and CLI query tool. MIT License.</span>
-        </p>
+          <span>Marmennill</span>
+        </a>
         <div class="flex flex-wrap items-center gap-5">
-          <a href="/about/" class="type-meta text-neutral-700 hover:text-ink hover:underline underline-offset-4">
+          <a
+            href="https://marketplace.visualstudio.com/items?itemName=marmenlind.marmennill"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="type-meta group inline-flex items-center gap-1.5 text-neutral-700 hover:text-ink"
+          >
+            <img
+              src="/assets/img/editors/vscode.svg"
+              alt=""
+              aria-hidden="true"
+              width="14"
+              height="14"
+              class="h-3.5 w-3.5 shrink-0"
+            />
+            <span class="underline-offset-4 group-hover:underline">VS Code</span>
+            <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
+              open_in_new
+            </span>
+            <span class="sr-only"> (opens in new tab)</span>
+          </a>
+          <a href="/benchmarks/" class="type-meta text-neutral-700 underline-offset-4 hover:text-ink hover:underline">
+            Benchmarks
+          </a>
+          <a href="/about/" class="type-meta text-neutral-700 underline-offset-4 hover:text-ink hover:underline">
             About
           </a>
           <a
@@ -165,7 +188,7 @@ const navLinks = [
             rel="noopener noreferrer"
             class="type-meta group inline-flex items-center gap-1 text-neutral-700 hover:text-ink"
           >
-            <span class="underline-offset-4 group-hover:underline">Documentation</span>
+            <span class="underline-offset-4 group-hover:underline">Docs</span>
             <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
               open_in_new
             </span>
@@ -178,6 +201,18 @@ const navLinks = [
             class="type-meta group inline-flex items-center gap-1 text-neutral-700 hover:text-ink"
           >
             <span class="underline-offset-4 group-hover:underline">Releases</span>
+            <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
+              open_in_new
+            </span>
+            <span class="sr-only"> (opens in new tab)</span>
+          </a>
+          <a
+            href="https://github.com/marmenlind/marmennill"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="type-meta group inline-flex items-center gap-1 text-neutral-700 hover:text-ink"
+          >
+            <span class="underline-offset-4 group-hover:underline">GitHub</span>
             <span class="material-symbols-outlined text-base leading-none" aria-hidden="true">
               open_in_new
             </span>
