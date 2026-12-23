@@ -5,17 +5,21 @@ interface Props {
   title: string;
   description?: string;
   currentPath?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
 }
 
 const {
   title,
   description = "Marmennill is a Crystal language server with built-in MCP and CLI query modes.",
   currentPath = "/",
+  ogImage: ogImagePath = "/assets/og/home.png",
+  ogImageAlt = "Marmennill — A language server for Crystal",
 } = Astro.props;
 
 const siteUrl = "https://marmennill.com";
 const canonical = new URL(currentPath, siteUrl).toString();
-const ogImage = new URL("/assets/img/marmennill.jpg", siteUrl).toString();
+const ogImage = new URL(ogImagePath, siteUrl).toString();
 const ogType = currentPath === "/" ? "website" : "article";
 
 const fontPreloads = [
@@ -56,15 +60,15 @@ const navLinks = [
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1017" />
-    <meta property="og:image:height" content="1260" />
-    <meta property="og:image:alt" content="Public-domain woodcut of a marmennill" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content="Public-domain woodcut of a marmennill" />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     {
       fontPreloads.map((href) => (
         <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />
