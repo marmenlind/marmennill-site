@@ -18,8 +18,8 @@ const lspFeatureGroups = CAPABILITY_GROUPS.map((group) => ({
 }));
 
 const installCommands = {
-  unix: `curl -fsSL https://raw.githubusercontent.com/marmenlind/marmennill/v0.21.0/scripts/install.sh -o install.sh\nsh install.sh --version v0.21.0`,
-  windows: `Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/marmenlind/marmennill/v0.21.0/scripts/install.ps1 -OutFile install.ps1\n.\\install.ps1 -Version v0.21.0`,
+  unix: `curl -fsSL https://raw.githubusercontent.com/marmenlind/marmennill/main/scripts/install.sh -o install.sh\nsh install.sh`,
+  windows: `Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/marmenlind/marmennill/main/scripts/install.ps1 -OutFile install.ps1\n.\\install.ps1`,
 };
 
 const interfaces = [
@@ -342,7 +342,7 @@ const interfaces = [
           </p>
           <div class="flex flex-wrap items-center gap-5">
             <a
-              href="https://github.com/marmenlind/marmennill/releases"
+              href="https://github.com/marmenlind/marmennill/releases/latest"
               target="_blank"
               rel="noopener noreferrer"
               class="type-meta inline-flex items-center gap-1 text-ink hover:text-neutral-700"
